@@ -368,6 +368,27 @@ summary.lnk::-webkit-details-marker{display:none}
 .badge.el-badge.el-wood{--elb:var(--elb-wood)}
 .badge.el-badge.el-earth{--elb:var(--elb-earth)}
 .badge.el-badge.el-metal{--elb:var(--elb-metal)}
+.accs{display:flex;flex-direction:column}
+.acc{border-top:1px solid var(--line)}
+.acc:first-child{border-top:0}
+.acc summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer;min-height:56px}
+.acc summary::-webkit-details-marker{display:none}
+.ico{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ink)}
+.ic1{background:var(--lav)}.ic2,.ic5{background:#f7e9bf}.ic3{background:var(--peach)}.ic4{background:var(--soft2)}.ic6{background:#f9d9e3}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ic2,:root:not([data-theme="light"]) .ic5{background:rgba(240,200,90,0.28)}:root:not([data-theme="light"]) .ic6{background:rgba(240,130,170,0.28)}}
+:root[data-theme="dark"] .ic2,:root[data-theme="dark"] .ic5{background:rgba(240,200,90,0.28)}
+:root[data-theme="dark"] .ic6{background:rgba(240,130,170,0.28)}
+.tt{flex:1;min-width:0;display:flex;flex-direction:column}
+.tt b{font-size:15px;line-height:1.4}
+.pre{font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.acc[open] .pre{display:none}
+.cv{color:var(--ink2);font-size:16px;flex:0 0 auto}
+.acc[open] .cv{transform:rotate(180deg)}
+.accb{padding:0 0 14px 52px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.7}
+.accb p{margin:0}
+.bul{margin:0;padding-left:18px}
+.bul li{margin:2px 0}
+.nb.soft{background:var(--soft2);color:var(--ink)}
 .sws{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 4px}
 .sw{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;line-height:1.25;min-width:0;text-align:center}
 .dotc{width:40px;height:40px;border-radius:20px;border:1.5px solid var(--line);display:block;box-shadow:0 4px 10px rgba(0,0,0,0.12)}
@@ -656,7 +677,7 @@ summary.lnk::-webkit-details-marker{display:none}
     var luck = null;
     try { luck = luckCycles(pil.ec, profile.gender, now || new Date()); } catch (e) { luck = null; }
     return {
-      pil: pil, dm: dm, pct: pct, structs: structs, strength: strength, prefs: prefs,
+      pil: pil, dm: dm, pct: pct, structs: structs, strength: strength, prefs: prefs, gender: profile.gender,
       gua: gua, guaDir: guaDirections(gua), luck: luck
     };
   }
@@ -910,6 +931,175 @@ summary.lnk::-webkit-details-marker{display:none}
   var HETU = { 水: [1, 6], 火: [2, 7], 木: [3, 8], 金: [4, 9], 土: [5, 10] };
   function numbersFor(prefs) { return prefs.fav.map(function (e) { return { el: e, n: HETU[e] }; }); }
 
+  // ---------- basic reading of the natal chart: 4 stems + 4 branches (8 characters) ----------
+  var DM_IMG = {
+    甲: 'คุณคือต้นไม้ใหญ่ ยืนตรง รากลึก โตช้าแต่มั่นคง ไม่ชอบก้มหัวให้ใครง่าย ๆ',
+    乙: 'คุณคือเถาวัลย์และดอกไม้ อ่อนโยนและยืดหยุ่น เติบโตได้ในทุกสภาพแวดล้อมโดยอาศัยสิ่งรอบตัวให้เป็นประโยชน์',
+    丙: 'คุณคือดวงอาทิตย์ อบอุ่น เปิดเผย ให้พลังกับคนรอบตัว และชอบอยู่ท่ามกลางแสง',
+    丁: 'คุณคือเปลวเทียน แสงเล็กแต่ส่องทางในที่มืดได้ ละเอียดอ่อน และมีโลกความคิดความรู้สึกที่ลึก',
+    戊: 'คุณคือภูเขา หนักแน่น น่าเชื่อถือ เป็นที่พึ่งของคนอื่น แต่ขยับช้าและเปลี่ยนใจยาก',
+    己: 'คุณคือผืนดินที่เพาะปลูก อ่อนโยน ใส่ใจรายละเอียด คอยเลี้ยงดูผู้อื่น แต่มักเก็บความรู้สึกไว้เอง',
+    庚: 'คุณคือโลหะแข็งอย่างขวานหรือดาบ ตรงไปตรงมา ตัดสินใจเด็ดขาด รักความยุติธรรม แต่บางครั้งแข็งจนฟังดูห้วน',
+    辛: 'คุณคือเพชรพลอย ประณีต รักความงาม ตั้งมาตรฐานสูง และไวต่อคำวิจารณ์',
+    壬: 'คุณคือมหาสมุทรหรือแม่น้ำใหญ่ ใจกว้าง ปรับตัวเก่ง คิดไกล แต่เปลี่ยนทิศทางเร็วและควบคุมยาก',
+    癸: 'คุณคือสายฝนและธารน้ำเล็ก ๆ อ่อนโยนแต่ซึมลึก ไวต่อความรู้สึกและสัญชาตญาณ มักเข้าใจเรื่องที่คนอื่นมองไม่เห็น'
+  };
+  var SEASON_TXT = {
+    spring: 'เกิดในช่วงฤดูใบไม้ผลิ พลังชีวิตกำลังเริ่มต้น คุณจึงมักมีแรงผลักดันที่จะเติบโตและเริ่มสิ่งใหม่',
+    summer: 'เกิดในช่วงฤดูร้อน พลังพุ่งแรง คุณจึงมักกระตือรือร้นและใจร้อน',
+    autumn: 'เกิดในช่วงฤดูใบไม้ร่วง คุณจึงมักละเอียด จริงจัง และชอบจัดระเบียบ',
+    winter: 'เกิดในช่วงฤดูหนาว คุณจึงมักเก็บตัว คิดลึก และระวังก่อนลงมือ'
+  };
+  var MONTH_SEASON = { 寅: 'spring', 卯: 'spring', 辰: 'spring', 巳: 'summer', 午: 'summer', 未: 'summer', 申: 'autumn', 酉: 'autumn', 戌: 'autumn', 亥: 'winter', 子: 'winter', 丑: 'winter' };
+  var STRENGTH_TXT = {
+    'อ่อน': 'พลังของตัวคุณเองค่อนข้างอ่อน จึงไวต่อสภาพแวดล้อม ต้องการตัวหนุนหรือคนสนับสนุน และเหนื่อยง่ายเมื่อเจอแรงกดดันต่อเนื่อง',
+    'กลาง': 'พลังของตัวคุณเองค่อนข้างสมดุล จึงปรับตัวได้ทั้งเป็นผู้นำและผู้ตาม',
+    'แข็ง': 'พลังของตัวคุณเองค่อนข้างแข็ง จึงมั่นใจ ลุยเอง และตัดสินใจเด็ดขาด แต่บางครั้งยึดแนวทางของตัวเองมากไป'
+  };
+  var S_TRAIT = {
+    influence: 'ในดวงมีพลังแรงกดดันและความรับผิดชอบมากที่สุด คุณจึงโตมากับหน้าที่และความคาดหวัง เป็นคนอดทน รับผิดชอบสูง และไม่ยอมแพ้ง่าย ๆ',
+    resource: 'ในดวงมีพลังผู้อุปถัมภ์และการเรียนรู้มากที่สุด คุณจึงชอบคิด ศึกษา และมักมีคนคอยหนุนหลังในเวลาสำคัญ',
+    output: 'ในดวงมีพลังการแสดงออกและความคิดสร้างสรรค์มากที่สุด คุณจึงพูดเก่ง มีไอเดีย และชอบถ่ายทอดสิ่งที่คิด',
+    wealth: 'ในดวงมีพลังเรื่องเงินและความเป็นจริงมากที่สุด คุณจึงมองหาผลลัพธ์ที่จับต้องได้ และรู้จักจัดสรรทรัพยากร',
+    companion: 'ในดวงมีพลังตัวเองและเพื่อนร่วมทางมากที่สุด คุณจึงพึ่งตัวเอง รักอิสระ และคุ้นกับการแข่งขัน'
+  };
+  var S_GOOD = {
+    influence: 'ทำงานภายใต้แรงกดดันได้ดี รับผิดชอบสูง และไม่ทิ้งงานกลางทาง',
+    resource: 'เรียนรู้เร็ว ใจเย็นกับเรื่องยาก และมักมีคนช่วยในเวลาจำเป็น',
+    output: 'สื่อสารและสร้างสรรค์เก่ง มองหาวิธีใหม่ ๆ ได้เสมอ',
+    wealth: 'เป็นนักปฏิบัติ มองผลลัพธ์ชัด และจัดการเงินหรือทรัพยากรได้',
+    companion: 'ยืนด้วยตัวเองได้ มั่นคง และมีเพื่อนร่วมทางที่ไว้ใจได้'
+  };
+  var S_EXCESS = {
+    influence: [35, 'แรงกดดันและความคาดหวังมาก ระวังเครียดสะสมและแบกงานไว้คนเดียว'],
+    output: [30, 'พลังแสดงออกมาก ระวังพูดตรงเกินไปหรือกระจายแรงไปหลายเรื่อง'],
+    resource: [35, 'คิดมากและพึ่งการเตรียมตัว ระวังลังเลหรือรอจนพลาดโอกาส'],
+    companion: [35, 'พลังตัวเองและคู่แข่งมาก ระวังดื้อ แข่งขัน หรือแบ่งทรัพย์ให้คนอื่นง่าย'],
+    wealth: [30, 'ให้น้ำหนักกับเงินและผลลัพธ์มาก ระวังยึดติดจนเครียด']
+  };
+  var S_LACK = {
+    wealth: 'พลังเรื่องเงินในดวงน้อยมาก เงินอาจไหลผ่านมือง่าย ควรมีระบบเก็บออม',
+    resource: 'พลังผู้อุปถัมภ์น้อยมาก มักต้องพึ่งตัวเอง ควรหาพี่เลี้ยงหรือที่ปรึกษา',
+    output: 'พลังแสดงออกน้อยมาก มักเก็บความรู้สึกไว้ ควรฝึกพูดสิ่งที่คิด',
+    influence: 'พลังกรอบและเป้าหมายน้อยมาก อาจขาดแรงผลักดันให้ทำต่อเนื่อง',
+    companion: 'พลังเพื่อนร่วมทางน้อยมาก มักแบกเรื่องคนเดียว ควรสร้างเครือข่ายที่ไว้ใจได้'
+  };
+  var WORK = {
+    正官: 'งานตามระบบหรือองค์กร ที่มีตำแหน่งและหน้าที่ชัดเจน',
+    七杀: 'งานที่ท้าทายและแข่งขันสูง หรือมีอำนาจสั่งการ',
+    食神: 'งานสร้างสรรค์ งานบริการ อาหาร หรือศิลปะ',
+    伤官: 'งานที่คิดนอกกรอบ สื่อสาร เขียน ออกแบบ หรือให้คำปรึกษา',
+    正财: 'งานการเงิน บัญชี หรืองานประจำที่มั่นคง',
+    偏财: 'งานการค้า ธุรกิจ หรืองานที่ต้องเจรจาและพบคนมาก',
+    正印: 'งานวิชาการ การสอน งานเอกสาร หรืองานดูแลคน',
+    偏印: 'งานวิจัย งานเทคนิคเฉพาะทาง หรืองานที่ทำคนเดียวได้',
+    比肩: 'งานทีมหรืองานที่พึ่งตัวเองได้',
+    劫财: 'งานขายหรืองานที่แข่งขันสูง และธุรกิจร่วมทุน'
+  };
+  var W_STRUCT = {
+    influence: 'ภาพรวมในดวงเด่นด้านความรับผิดชอบ คุณทำงานได้ดีที่สุดในบทบาทที่มีเป้าหมายและหน้าที่ชัดเจน',
+    resource: 'ภาพรวมในดวงเด่นด้านความรู้ คุณทำงานได้ดีเมื่อได้เรียนรู้ต่อเนื่องและมีที่ปรึกษา',
+    output: 'ภาพรวมในดวงเด่นด้านการสื่อสารและสร้างสรรค์ คุณทำงานได้ดีเมื่อได้แสดงความคิดของตัวเอง',
+    wealth: 'ภาพรวมในดวงเด่นด้านผลลัพธ์ คุณทำงานได้ดีเมื่อวัดผลได้ชัดเจน',
+    companion: 'ภาพรวมในดวงเด่นด้านความเป็นตัวของตัวเอง คุณทำงานได้ดีเมื่อมีอิสระหรือร่วมงานกับคนที่ไว้ใจ'
+  };
+  var SPOUSE = {
+    正官: 'คนที่เข้ามาในชีวิตรักมักมีระเบียบ รับผิดชอบ และน่าเชื่อถือ',
+    七杀: 'คนที่เข้ามาในชีวิตรักมักเด็ดขาด จริงจัง และมีแรงกดดันอยู่ในตัว',
+    正印: 'คนที่เข้ามาในชีวิตรักมักดูแล ให้คำแนะนำ และเป็นที่พึ่งทางใจ',
+    偏印: 'คนที่เข้ามาในชีวิตรักมักคิดลึก เป็นตัวของตัวเอง และอ่านยาก',
+    食神: 'คนที่เข้ามาในชีวิตรักมักอารมณ์ดี ใจดี และชอบสนุกกับชีวิต',
+    伤官: 'คนที่เข้ามาในชีวิตรักมักพูดตรง มีไอเดีย แต่ชอบวิจารณ์',
+    正财: 'คนที่เข้ามาในชีวิตรักมักใส่ใจชีวิตจริงและความมั่นคงของครอบครัว',
+    偏财: 'คนที่เข้ามาในชีวิตรักมักคล่องแคล่ว เข้าสังคมเก่ง และใจกว้าง',
+    比肩: 'คนที่เข้ามาในชีวิตรักมักเหมือนเพื่อน เท่าเทียม และมีความเป็นตัวเองสูง',
+    劫财: 'คนที่เข้ามาในชีวิตรักมักมีความเป็นตัวเองสูง ชอบแข่ง และไม่ยอมใคร'
+  };
+  var LINK_TXT = {
+    冲: ' ชนกัน สองเรื่องนี้มักดึงกันไปคนละทาง',
+    刑: ' กระทบกัน มักรู้สึกตึงหรือเสียดสีกัน',
+    自刑: ' มีกิ่งซ้ำกัน มักคิดวนหรือกดดันตัวเองซ้ำ ๆ',
+    害: ' ขัดกันเล็กน้อย มักมีเรื่องเข้าใจผิดกัน',
+    破: ' ขัดกันเล็กน้อย แผนมักไม่ราบรื่นนัก'
+  };
+  var LINK_PRI = ['冲', '刑', '自刑', '害', '破'];
+  function natalLinks(pil) {
+    var pairs = [['day', 'hour'], ['month', 'day'], ['year', 'day'], ['year', 'month'], ['month', 'hour'], ['year', 'hour']], out = [];
+    pairs.forEach(function (pr) {
+      if (!pil[pr[0]] || !pil[pr[1]]) return;
+      var rel = branchRelations(pil[pr[0]][1], pil[pr[1]][1]), top = null;
+      LINK_PRI.forEach(function (t) { if (!top && rel.indexOf(t) >= 0) top = t; });
+      if (top) out.push({ a: pr[0], b: pr[1], t: top, text: 'เสา' + PNAME[pr[0]] + ' (' + PMEAN[pr[0]] + ') กับเสา' + PNAME[pr[1]] + ' (' + PMEAN[pr[1]] + ')' + LINK_TXT[top] });
+    });
+    return out.sort(function (x, y) { return LINK_PRI.indexOf(x.t) - LINK_PRI.indexOf(y.t); });
+  }
+  function readChart(nat) {
+    var pil = nat.pil, dm = nat.dm, st = nat.structs, pct = nat.pct, lab = nat.strength.label;
+    var order = STRUCT_ORDER.slice().sort(function (a, b) { return st[b].pct - st[a].pct; });
+    var top = order[0], links = natalLinks(pil);
+    var season = MONTH_SEASON[pil.month[1]], trans = '辰未戌丑'.indexOf(pil.month[1]) >= 0;
+    function names(list) { return list.map(function (s) { return 'พลัง' + STRUCT_TH[s]; }).join('และ'); }
+
+    // 1. who you are
+    var selfParas = [
+      DM_IMG[dm] + ' ' + SEASON_TXT[season] + (trans ? ' เดือนเกิดอยู่ช่วงรอยต่อของฤดู จึงปรับตัวเก่งและมองได้หลายมุม' : ''),
+      STRENGTH_TXT[lab] + ' ' + S_TRAIT[top]
+    ];
+    if (lab === 'อ่อน' && top === 'influence') selfParas.push('เมื่อแรงกดดันมากกว่าพลังของตัวเอง คุณจึงมักแบกภาระหนักและเหนื่อยโดยไม่ค่อยบอกใคร');
+    if (lab === 'แข็ง' && top === 'influence') selfParas.push('พลังของคุณแข็งพอจะรับแรงกดดันได้ จึงเหมาะกับบทบาทผู้นำ');
+
+    // 2. strengths
+    var goods = order.filter(function (s) { return st[s].pct >= 15; }).slice(0, 2);
+    if (!goods.length) goods = [top];
+
+    // 3. cautions: too much, too little, and clashes inside the chart
+    var cautions = [];
+    STRUCT_ORDER.forEach(function (s) { if (st[s].pct >= S_EXCESS[s][0]) cautions.push(S_EXCESS[s][1]); });
+    cautions = cautions.slice(0, 2).concat(STRUCT_ORDER.filter(function (s) { return st[s].pct < 5; }).map(function (s) { return S_LACK[s]; }).slice(0, 2));
+    links.slice(0, 2).forEach(function (l) { cautions.push(l.text); });
+    cautions = cautions.slice(0, 4);
+
+    // 4. career: the month pillar (stem + main hidden stem of the branch)
+    var mp = pil.month, sg = tenGod(dm, mp[0]), bg = tenGod(dm, HIDDEN[mp[1]][0]);
+    var careerParas = [
+      'เสาเดือนคือเสาแห่งงานของคุณ ในดวงเป็นพลัง' + GOD_TH[sg] + (bg !== sg ? 'และ' + GOD_TH[bg] : '') + ' งานที่เหมาะจึงเป็น' + WORK[sg] + (bg !== sg ? ' และ' + WORK[bg] : ''),
+      W_STRUCT[top]
+    ];
+
+    // 5. money
+    var wp = st.wealth.pct, ow = pct['偏财'], zw = pct['正财'], rob = pct['劫财'], outp = pct['食神'] + pct['伤官'];
+    var money = [];
+    if (rob >= 10) money.push('มีพลังคู่แข่งอยู่ในดวง ระวังเสียเงินให้คนอื่นหรือแบ่งผลประโยชน์เกินตัว');
+    if (wp >= 5) money.push(ow > zw ? 'รายได้มักมาหลายทางหรือจากโอกาสนอกงานประจำ' : 'รายได้ประจำและความมั่นคงเป็นฐานหลัก');
+    var vb = VAULT[CONTROLS[STEM_EL[dm][0]]];
+    if (PILLARS.some(function (p) { return pil[p] && pil[p][1] === vb; })) money.push('ในดวงมีคลังทรัพย์ ถ้าตั้งเป้าหมายจะเก็บเงินได้ แต่เมื่อคลังถูกชนจะมีเงินเข้าหรือออกเป็นก้อน');
+    if (outp >= 25) money.push('คุณสร้างเงินจากฝีมือและไอเดียได้ดี');
+    money.push(lab === 'อ่อน' ? 'พลังตัวเองอ่อน จึงไม่เหมาะเสี่ยงสูง ควรวางแผนระยะยาวและมีเงินสำรอง' : lab === 'แข็ง' ? 'พลังตัวเองแข็ง รับความเสี่ยงได้ดีกว่า แต่อย่าลืมกำหนดวงเงิน' : 'พลังตัวเองสมดุล เหมาะกับการกระจายความเสี่ยง');
+
+    // 6. love: day pillar = partner palace; partner star = officer (female) or wealth (male) energy
+    var starPct = nat.gender === 'F' ? st.influence.pct : st.wealth.pct;
+    var spouseGod = tenGod(dm, HIDDEN[pil.day[1]][0]);
+    var dayLinks = links.filter(function (l) { return l.a === 'day' || l.b === 'day'; });
+    var lovePars = [
+      'เสาวันคือเสาคู่ครอง ในดวงเป็นพลัง' + GOD_TH[spouseGod] + ' ' + SPOUSE[spouseGod],
+      starPct >= 25 ? 'พลังคู่ครองในดวงมาก ความรักจึงมีผลกับชีวิตและความรู้สึกของคุณมาก' : starPct < 5 ? 'พลังคู่ครองในดวงมีน้อย ความรักมักมาแบบค่อยเป็นค่อยไป และคุณไม่เร่งรีบ' : 'พลังคู่ครองในดวงพอประมาณ ความรักเป็นส่วนหนึ่งของชีวิต ไม่กลืนชีวิตทั้งหมด'
+    ];
+    if (dayLinks.length) lovePars.push(dayLinks[0].text + ' ความสัมพันธ์จึงอาจมีช่วงปรับตัว ต้องสื่อสารให้ชัด');
+    lovePars.push(lab === 'อ่อน' ? 'คุณต้องการความมั่นคงและคนที่เข้าใจ และไวต่อความรู้สึกของอีกฝ่าย' : lab === 'แข็ง' ? 'คุณมั่นใจและมักเป็นฝ่ายนำ แต่ควรฟังอีกฝ่ายให้มากขึ้น' : 'คุณปรับตัวเข้ากับคู่ได้ดี');
+
+    return {
+      note: 'วิเคราะห์จากตัวอักษรทั้ง 8 ตัวในเสาทั้งสี่',
+      sections: [
+        { id: 'self', title: 'ตัวตนของคุณ', ico: '我', paras: selfParas, list: [] },
+        { id: 'strength', title: 'จุดแข็ง', ico: '強', paras: ['จุดแข็งของคุณมาจาก' + names(goods) + 'ในดวง'], list: goods.map(function (s) { return S_GOOD[s]; }) },
+        { id: 'caution', title: 'สิ่งที่ควรระวัง', ico: '慎', paras: [cautions.length ? 'สิ่งที่ควรระวังมาจากพลังที่มากหรือน้อยเกินไป และการกระทบกันของเสาในดวง' : 'ดวงของคุณค่อนข้างสมดุล ไม่มีพลังใดมากหรือน้อยเกินไปชัดเจน และเสาในดวงไม่กระทบกันเอง'], list: cautions },
+        { id: 'career', title: 'การงาน', ico: '業', paras: careerParas, list: [] },
+        { id: 'money', title: 'การเงิน', ico: '財', paras: [wp < 5 ? 'พลังเรื่องเงินในดวงมีน้อยมาก ความมั่งคั่งของคุณจึงมักมาจากความสามารถและวินัย มากกว่าโชคหรือโอกาสที่ลอยมา' : wp < 15 ? 'พลังเรื่องเงินในดวงมีไม่มาก คุณมีเงินตามกำลังความพยายาม และควรสร้างรายได้เป็นขั้น ๆ' : 'พลังเรื่องเงินในดวงค่อนข้างเด่น คุณมีสัญชาตญาณเรื่องเงินและโอกาสหาเงิน'], list: money.slice(0, 3) },
+        { id: 'love', title: 'ความรักและความสัมพันธ์', ico: '情', paras: lovePars, list: [] }
+      ]
+    };
+  }
+
   // ---------- Thai explanation ----------
   var REL_TH = { 冲: 'ชนกับ', 刑: 'กระทบกับ', 自刑: 'ซ้ำและกระทบกับ', 害: 'ขัดเล็กน้อยกับ', 破: 'ขัดเล็กน้อยกับ', 六合: 'จับคู่กับ' };
   var DO_TEXT = {
@@ -1048,16 +1238,31 @@ summary.lnk::-webkit-details-marker{display:none}
       { tone: 'care', k: 'ทิศไม่ดีของคุณ', v: uniq([DIR_TH[gd.jueMing], DIR_TH[gd.liuSha]]).join(' และ '), codes: uniq([gd.jueMing, gd.liuSha]) }
     ];
 
-    // 5. colours
-    var neutral = ELEMENTS.filter(function (e) { return nat.prefs.fav.indexOf(e) < 0 && nat.prefs.unfav.indexOf(e) < 0; });
+    // 5. colours follow today's elements: favourite elements that match or counter the day come first
+    var fav = nat.prefs.fav, unf = nat.prefs.unfav;
+    var neutral = ELEMENTS.filter(function (e) { return fav.indexOf(e) < 0 && unf.indexOf(e) < 0; });
     function colorsOf(els) { return els.reduce(function (a, e) { return a.concat(COLORS[e].map(function (c) { return { n: c[0], h: c[1] }; })); }, []); }
-    var colors = { emph: colorsOf(nat.prefs.fav), ok: colorsOf(neutral), avoid: colorsOf(nat.prefs.unfav) };
-    if (!nat.prefs.fav.length && !nat.prefs.unfav.length) { colors.ok = []; colors.emph = []; }
+    var dEls = uniq([STEM_EL[tStem][0], BRANCH_EL[tBr]]), emphS = [], cwhy = [], strong = [];
+    dEls.forEach(function (e) {
+      if (fav.indexOf(e) >= 0) { emphS.push(e); cwhy.push('ธาตุ' + EL_TH[e] + 'ของวันเป็นธาตุที่คุณชอบ จึงเน้นสี' + EL_TH[e]); }
+      else if (unf.indexOf(e) >= 0) {
+        strong.push(e);
+        var hp = fav.filter(function (x) { return CONTROLS[x] === e || GEN[e] === x; });
+        hp.forEach(function (x) { emphS.push(x); });
+        cwhy.push('ธาตุ' + EL_TH[e] + 'ของวันเป็นธาตุที่คุณไม่ชอบ' + (hp.length ? ' จึงเลือกสี' + hp.map(function (x) { return EL_TH[x]; }).join('และ') + 'มาช่วยกด' : ' ควรเลี่ยงสีนี้เป็นพิเศษ'));
+      }
+    });
+    var emphEls = fav.filter(function (x) { return emphS.indexOf(x) >= 0; });
+    if (!emphEls.length) emphEls = fav.slice();
+    var colors = { emph: colorsOf(emphEls), ok: colorsOf(fav.filter(function (x) { return emphEls.indexOf(x) < 0; }).concat(neutral)), avoid: colorsOf(unf), why: cwhy, strong: strong };
+    if (!fav.length && !unf.length) { colors.ok = []; colors.emph = []; }
+    var dayNumbers = fav.map(function (e, i) { return { el: e, n: HETU[e], emph: emphEls.indexOf(e) >= 0, i: i }; })
+      .sort(function (a, b) { return (b.emph - a.emph) || (a.i - b.i); }).map(function (o) { return { el: o.el, n: o.n, emph: o.emph }; });
 
     return {
       level: lv, rate: lv.rate, refs: refsFor(nat, f, target, mode || 'day', lv.rate), why: why, zodiac: zodiac,
       chips: spec ? spec.chips : null, doList: spec ? spec.doList : null, avoidList: spec ? spec.avoidList : null,
-      hours: spec ? hoursFor(nat, lunar) : null, almanac: spec ? almanacFor(lunar, lv, spec.birthClash) : null, numbers: numbersFor(nat.prefs), topics: topicStars(nat, f, lv.rate), officer: { th: off[0], desc: off[1], han: lunar.getZhiXing() },
+      hours: spec ? hoursFor(nat, lunar) : null, almanac: spec ? almanacFor(lunar, lv, spec.birthClash) : null, numbers: dayNumbers, topics: topicStars(nat, f, lv.rate), officer: { th: off[0], desc: off[1], han: lunar.getZhiXing() },
       summary: summary, doText: dt[0], avoidText: dt[1], rows2: rows2, b3: b3, dir4: dir4, colors: colors, trace: trace,
       tags: PILLARS.reduce(function (o, p) { o[p] = natal[p] ? pillarTag(f, p) : null; return o; }, {})
     };
@@ -1149,7 +1354,7 @@ summary.lnk::-webkit-details-marker{display:none}
     tenGod: tenGod, branchRelations: branchRelations, mingGua: mingGua, guaDirections: guaDirections,
     validDate: validDate, natalPillars: natalPillars, computeProfiles: computeProfiles,
     buildNatal: buildNatal, dayPillars: dayPillars, analyzeDay: analyzeDay, levelOf: levelOf,
-    explainDay: explainDay, explainYear: explainYear, explainMonth: explainMonth, baziYearOf: baziYearOf, yearPillarOf: yearPillarOf, yearRange: yearRange, yearMonths: yearMonths, monthLevels: monthLevels, structureElements: structureElements,
+    explainDay: explainDay, readChart: readChart, explainYear: explainYear, explainMonth: explainMonth, baziYearOf: baziYearOf, yearPillarOf: yearPillarOf, yearRange: yearRange, yearMonths: yearMonths, monthLevels: monthLevels, structureElements: structureElements,
     BRANCH_EL: BRANCH_EL, branchTh: branchTh, elOfChar: elOfChar, RATE_TH: RATE_TH, STEM_TH2: STEM_TH
   };
 });
@@ -1391,12 +1596,18 @@ summary.lnk::-webkit-details-marker{display:none}
         return '<div class="col' + (on ? ' me' : '') + '">' + (on ? '<span class="chip chip-on">ตอนนี้</span>' : '') + '<span class="small b">อายุ ' + c.ageY + '</span><span class="hz lz">' + hzc(c.gz) + '</span><span class="xs">' + stemLabel(c.gz[0]) + ' · ' + C.ZODIAC_TH[c.gz[1]] + '</span><span class="small">เริ่ม ' + TH_MON[c.startMonth - 1] + ' ' + (c.startYear + 543) + '</span></div>';
       }).join('') + '</div>';
     }
+    var rd = C.readChart(n);
+    var readHtml = '<section class="card"><h2 class="h2">คำอธิบายพื้นฐานดวง</h2><span class="small">' + rd.note + '</span><div class="accs">' + rd.sections.map(function (sc, i) {
+      var body = sc.paras.map(function (p) { return '<p>' + p + '</p>'; }).join('') + (sc.list.length ? '<ul class="bul">' + sc.list.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '');
+      return '<details class="acc"' + (i === 0 ? ' open' : '') + '><summary><span class="ico ic' + (i + 1) + ' hz">' + sc.ico + '</span><span class="tt"><b>' + sc.title + '</b><span class="pre">' + esc(sc.paras[0]) + '</span></span><span class="cv" aria-hidden="true">⌄</span></summary><div class="accb">' + body + '</div></details>';
+    }).join('') + '</div><span class="small">เป็นการอ่านพื้นฐานตามสูตรของแอป ไม่ใช่คำพยากรณ์</span></section>';
     return '<main class="page">' +
       '<header class="hero hero-lg"><div class="ht"><h1>ดวงของฉัน</h1><span class="hz tagz">命盤</span></div><div class="sub">' + profileLine() + '</div>' +
       '<div class="badges"><span class="badge el-badge el-' + ELC[C.elOfChar(n.dm)] + '">ธาตุของคุณ: ' + stemLabel(n.dm) + ' <span class="hz">' + n.dm + '</span></span><span class="badge warn">พลังตัวเอง: ' + n.strength.label + '</span></div></header>' +
       '<div class="stackv">' +
       '<section class="card"><h2 class="h2">เสาทั้งสี่ <span class="small hz">四柱</span></h2><div class="grid4">' + cols + '</div></section>' +
       '<section class="card"><h2 class="h2">พลังที่เด่นในดวง <span class="small">5 โครงสร้าง</span></h2>' + radar(n) + '<span class="small"><b class="t-fav">สีน้ำเงิน</b> = ธาตุที่ชอบ · <b class="t-unf">สีส้ม</b> = ธาตุที่ไม่ชอบ · สีเทา = กลาง</span><div class="sepl"></div><b>สัดส่วน 10 บทบาท</b><div class="bars">' + bars + '</div><span class="small">ปัดเป็นจำนวนเต็ม รวมอาจไม่ถึง 100</span></section>' +
+      readHtml +
       '<section class="card"><h2 class="h2">ทิศส่วนตัวของคุณ <span class="small">กั๋ว ' + n.gua + '</span></h2>' + compass(n) + '<span class="small">ฟ้า = ทิศดี · พีช = ทิศที่ควรเลี่ยง<br>กั๋ว = เลขประจำตัวจากปีเกิดและเพศ<br>มี 8 แบบ (1–4, 6–9) แต่ละแบบมีทิศดี-ร้ายต่างกัน</span></section>' +
       (luck ? '<section class="card"><h2 class="h2">ช่วงวัยจร 10 ปี <span class="small hz">大運</span></h2>' + luck + '<span class="small">เว็บอื่นอาจแสดงปีเริ่มต่างกันเล็กน้อย</span></section>' : '') +
       DISCLAIMER + '</div></main>';
@@ -1469,18 +1680,18 @@ summary.lnk::-webkit-details-marker{display:none}
       (careH.length ? '<div class="row"><b><i class="dotk rt-care"></i>ช่วงระวัง</b>' + hl(careH) + '</div>' : '') +
       '<span class="small">ยามคือช่วง 2 ชั่วโมง ดูจากเสาแต่ละยามเทียบกับดวงคุณ</span>';
     var numsHtml = ex.numbers && ex.numbers.length ? '<div class="nums"><span class="b">เลขเสริมพลัง</span><div class="nrow">' + ex.numbers.map(function (g) {
-      return '<span class="ng"><i class="el-' + ELC[g.el] + '">' + C.EL_TH[g.el] + '</i>' + g.n.map(function (v) { return '<b class="nb">' + v + '</b>'; }).join('') + '</span>';
-    }).join('') + '</div><span class="small">เลขตามธาตุที่ชอบ (河圖)</span></div>' : '';
+      return '<span class="ng"><i class="el-' + ELC[g.el] + '">' + C.EL_TH[g.el] + '</i>' + g.n.map(function (v) { return '<b class="nb' + (g.emph ? '' : ' soft') + '">' + v + '</b>'; }).join('') + '</span>';
+    }).join('') + '</div><span class="small">เลขตามธาตุที่ชอบ (河圖) · วงสีเข้มคือเลขเด่นของวันนี้</span></div>' : '';
     var al = ex.almanac;
     function alRow(rt, label, arr) { return '<div class="row"><b style="flex-basis:116px"><i class="dotk rt-' + rt + '"></i>' + label + '</b><span>' + (arr.length ? arr.join(' · ') : '—') + '</span></div>'; }
     var almHtml = al ? alRow('best', 'เหมาะ', al.yi) + alRow('care', 'ไม่เหมาะ', al.ji) + (al.moved.length ? alRow('mid', 'ไม่เหมาะกับคุณ', al.moved) : '') +
       '<span class="small">ปฏิทินจีนทั่วไปของวัน ไม่ได้ดูดวงเฉพาะคุณ' + (al.moved.length ? '<br>ข้อที่ปฏิทินว่าเหมาะ แต่ขัดกับดวงคุณวันนี้ อยู่แถว "ไม่เหมาะกับคุณ"' : '') + '</span>' : '';
     var col = ex.colors, hasPref = n.prefs.fav.length || n.prefs.unfav.length;
     var colorsHtml = hasPref ?
-      (col.emph.length ? cgroup('ควรใช้', 'rt-best', col.emph, false) : '') +
+      (col.emph.length ? cgroup('ควรใช้วันนี้', 'rt-best', col.emph, false) : '') +
       (col.ok.length ? cgroup('ใช้ได้', '', col.ok, false) : '') +
-      (col.avoid.length ? cgroup('ควรเลี่ยง', 'rt-care', col.avoid, true) : '') +
-      '<span class="small">ใช้กับเสื้อผ้า กระเป๋า หรือพื้นหลังหน้าจอ</span>' :
+      (col.avoid.length ? cgroup('ควรเลี่ยง' + (col.strong.length ? ' (เป็นพิเศษวันนี้: ' + col.strong.map(function (e) { return C.EL_TH[e]; }).join('และ') + ')' : ''), 'rt-care', col.avoid, true) : '') +
+      '<span class="small">' + col.why.join('<br>') + (col.why.length ? '<br>' : '') + 'ใช้กับเสื้อผ้า กระเป๋า หรือพื้นหลังหน้าจอ</span>' :
       '<p>ดวงของคุณค่อนข้างสมดุล ยังไม่มีธาตุที่ต้องเลี่ยงเป็นพิเศษ ถ้าต้องการสีมงคลให้ไปที่ กรอกดวง แล้วเลือกกรอกธาตุที่ชอบเอง</p>';
     return '<main class="page">' +
       '<header class="hero hero-day"><div class="nav"><button type="button" class="rb" aria-label="วันก่อนหน้า" data-act="dayshift" data-v="-1">‹</button>' +
