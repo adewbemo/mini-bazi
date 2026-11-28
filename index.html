@@ -1,0 +1,1726 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ปฏิทินปาจื่อ</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600&family=Noto+Sans+Thai:wght@400;600&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f6f2;--ink:#1f2d57;--ink2:#4a5a85;--card:rgba(255,255,255,0.82);--line:rgba(110,145,225,0.32);
+  --accent:#3558c8;--btn:#3558c8;--btnink:#ffffff;--soft:rgba(214,228,252,0.55);--soft2:rgba(214,228,252,0.9);
+  --peach:#f6d9c6;--peachink:#5a2f17;--peachline:#eec3a6;--lav:#e4defa;
+  --hero:linear-gradient(135deg,#d6e4fc 0%,#b3d9f4 45%,#cdbdf4 100%);
+  --chip:#ffffff;--shadow:0 14px 30px rgba(90,120,220,0.14);--ringfill:rgba(214,228,252,0.35);
+  --bar:rgba(214,228,252,0.6);--input:#ffffff;--tabbg:rgba(255,255,255,0.92);--me:linear-gradient(160deg,#c4d8fa,#cdbdf4);
+  --unf:#b4531f;
+  --mc-best:#3558c8;--mc-good:#6f86ea;--mc-mid:#a58be6;--mc-care:#e9814f;
+  --el-wood:#2e7d32;--elb-wood:#2e7d32;--elb-fire:#d32f2f;--elb-earth:#8b5a2b;--elb-metal:#66728a;--elb-water:#1e63d6;--el-fire:#d32f2f;--el-earth:#8b5a2b;--el-metal:#66728a;--el-water:#1e63d6;
+  --r-best-bg:#3558c8;--r-best-ink:#ffffff;--r-good-bg:#aebcf5;--r-good-ink:#1f2d57;--r-mid-bg:#d3c5f5;--r-mid-ink:#1f2d57;--r-care-bg:#f6d9c6;--r-care-ink:#5a2f17;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1630;--ink:#e8edff;--ink2:#aab6dc;--card:rgba(28,40,82,0.78);--line:rgba(140,170,255,0.28);
+    --accent:#9db8ff;--btn:#3b63d6;--btnink:#ffffff;--soft:rgba(90,120,220,0.22);--soft2:rgba(90,120,220,0.35);
+    --peach:rgba(232,160,120,0.28);--peachink:#ffd9c2;--peachline:rgba(232,160,120,0.45);--lav:rgba(160,140,240,0.28);
+    --hero:linear-gradient(135deg,#27346b 0%,#1d4a78 45%,#3a2f78 100%);
+    --chip:rgba(255,255,255,0.12);--shadow:0 14px 30px rgba(0,0,0,0.35);--ringfill:rgba(90,120,220,0.15);
+    --bar:rgba(90,120,220,0.3);--input:rgba(255,255,255,0.08);--tabbg:rgba(15,22,48,0.92);--me:linear-gradient(160deg,rgba(90,120,220,0.45),rgba(160,140,240,0.4));
+--unf:#ffa070;
+--mc-best:#6f93ff;--mc-good:#8fa5ff;--mc-mid:#b79cff;--mc-care:#ff9d73;
+--el-wood:#6fcf7a;--elb-wood:#35853a;--elb-fire:#cf4040;--elb-earth:#9a6a35;--elb-metal:#66728a;--elb-water:#3b73d9;--el-fire:#ff8a80;--el-earth:#d9a066;--el-metal:#d5dcec;--el-water:#7fb0ff;
+--r-best-bg:#3b63d6;--r-best-ink:#ffffff;--r-good-bg:rgba(120,150,255,0.42);--r-good-ink:#e8edff;--r-mid-bg:rgba(170,140,240,0.42);--r-mid-ink:#f0eaff;--r-care-bg:rgba(232,160,120,0.32);--r-care-ink:#ffd9c2;
+
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1630;--ink:#e8edff;--ink2:#aab6dc;--card:rgba(28,40,82,0.78);--line:rgba(140,170,255,0.28);
+  --accent:#9db8ff;--btn:#3b63d6;--btnink:#ffffff;--soft:rgba(90,120,220,0.22);--soft2:rgba(90,120,220,0.35);
+  --peach:rgba(232,160,120,0.28);--peachink:#ffd9c2;--peachline:rgba(232,160,120,0.45);--lav:rgba(160,140,240,0.28);
+  --hero:linear-gradient(135deg,#27346b 0%,#1d4a78 45%,#3a2f78 100%);
+  --chip:rgba(255,255,255,0.12);--shadow:0 14px 30px rgba(0,0,0,0.35);--ringfill:rgba(90,120,220,0.15);
+  --bar:rgba(90,120,220,0.3);--input:rgba(255,255,255,0.08);--tabbg:rgba(15,22,48,0.92);--me:linear-gradient(160deg,rgba(90,120,220,0.45),rgba(160,140,240,0.4));
+--unf:#ffa070;
+--mc-best:#6f93ff;--mc-good:#8fa5ff;--mc-mid:#b79cff;--mc-care:#ff9d73;
+--el-wood:#6fcf7a;--elb-wood:#35853a;--elb-fire:#cf4040;--elb-earth:#9a6a35;--elb-metal:#66728a;--elb-water:#3b73d9;--el-fire:#ff8a80;--el-earth:#d9a066;--el-metal:#d5dcec;--el-water:#7fb0ff;
+--r-best-bg:#3b63d6;--r-best-ink:#ffffff;--r-good-bg:rgba(120,150,255,0.42);--r-good-ink:#e8edff;--r-mid-bg:rgba(170,140,240,0.42);--r-mid-ink:#f0eaff;--r-care-bg:rgba(232,160,120,0.32);--r-care-ink:#ffd9c2;
+
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Thai','Inter',sans-serif;font-size:14px;line-height:1.5;padding-bottom:86px}
+*{box-sizing:border-box}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.page{max-width:480px;margin:0 auto}
+.hz{font-family:'Noto Serif SC','Songti SC',serif;font-weight:600}
+.small{font-size:12px;color:var(--ink2)}
+.xs{font-size:12px}
+.b{font-weight:600}
+h1,h2{font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:600;margin:0}
+p{margin:0}
+.hero{position:relative;overflow:hidden;padding:36px 20px 24px;background:var(--hero);border-radius:0 0 32px 32px;display:flex;flex-direction:column;gap:10px;color:var(--ink)}
+.hero h1{font-size:28px;line-height:1.25}
+.ht{display:flex;align-items:center;gap:10px}
+.tagz{font-size:13px;background:rgba(255,255,255,0.7);border-radius:12px;padding:2px 10px;color:#3558c8;align-self:flex-start}
+.sub{font-size:14px}
+.hero .small{color:var(--ink)}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:var(--btn);color:var(--btnink);border-radius:16px;padding:4px 12px;font-size:13px;font-weight:600}
+.badge.warn{background:var(--peach);color:var(--peachink)}
+.stack{position:absolute;right:46px;top:62px;width:120px;height:84px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg);pointer-events:none}
+.stack i{position:absolute;left:0;top:0;width:120px;height:84px;border-radius:12px;border:1.5px solid rgba(110,145,225,0.5);
+  background:linear-gradient(135deg,#5b8ce6,#a9d4f3 60%,#c5b8f3) 8px 8px/104px 34px no-repeat,linear-gradient(#7a88ad,#7a88ad) 8px 52px/60px 6px no-repeat,rgba(255,255,255,0.55)}
+.stack i:nth-child(2){transform:translateZ(26px);background-color:rgba(255,255,255,0.65)}
+.stack i:nth-child(3){transform:translateZ(52px);border-color:rgba(232,160,120,0.8);background:linear-gradient(135deg,#f6d9c6,#e8b494) 8px 8px/104px 34px no-repeat,linear-gradient(#7a88ad,#7a88ad) 8px 52px/70px 6px no-repeat,rgba(255,255,255,0.75)}
+.stackv{padding:16px 16px 24px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:12px}
+.hd{display:flex;align-items:center;gap:10px}
+.hd h2,.h2{font-size:17px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.hd h2{display:block}
+.no{width:28px;height:28px;border-radius:14px;background:var(--btn);color:var(--btnink);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;flex:0 0 28px}
+.row{display:flex;gap:10px}.row b{flex:0 0 100px;font-weight:600}
+.btn2{align-self:flex-start;min-height:44px;padding:0 18px;border:1.5px solid var(--accent);border-radius:22px;background:transparent;color:var(--accent);font-weight:600;font-size:13px;display:inline-flex;align-items:center;list-style:none;cursor:pointer}
+summary.btn2::-webkit-details-marker{display:none}
+.trace ul{margin:10px 0 0;padding-left:18px;font-size:13px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.col{border-radius:16px;background:var(--soft);padding:10px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
+.col.me{background:var(--me);border:1.5px solid var(--accent)}
+.hanzi{font-family:'Noto Serif SC','Songti SC',serif;font-weight:600;font-size:30px;line-height:1.1}
+.lz{font-size:16px}
+.chip{font-size:11px;line-height:1.3;background:var(--chip);border-radius:10px;padding:2px 7px}
+.chip-on{background:var(--btn);color:var(--btnink)}
+.dash{width:70%;border-top:1px dashed var(--line);margin:4px 0}
+.pr{display:flex;flex-direction:column;gap:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.pchip{background:var(--soft2);border-radius:16px;padding:5px 14px;font-weight:600}
+.pchip.warn{background:var(--peach);color:var(--peachink)}
+.sepl{border-top:1px solid var(--line);margin:2px 0}
+.bars{display:flex;flex-direction:column;gap:9px}
+.brow{display:grid;grid-template-columns:132px 1fr 58px;gap:8px;align-items:center;font-size:13px}
+.bar{height:12px;border-radius:6px;background:var(--bar);overflow:hidden}
+.bar i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#3558c8,#7aa4ee)}
+.bv{text-align:right}
+.radar{display:block}
+.radar .ring0{fill:var(--ringfill);stroke:var(--line)}
+.radar .ring{fill:none;stroke:var(--line);stroke-width:1}
+.radar .data{fill:url(#radarFill);stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round}
+.radar .dot{fill:var(--accent);stroke:var(--bg);stroke-width:1.5}
+.radar .rl{fill:var(--ink2);font-size:12px;font-weight:600}
+.radar .rv{fill:var(--ink2);font-size:11px}
+.radar .rl.fav,.radar .rv.fav{fill:var(--accent)}
+.cell{border-radius:14px;padding:8px 6px;min-height:0;height:100%;overflow:hidden;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:12px;line-height:1.35}
+.cell b{font-size:13px}
+.cell.g{background:var(--soft2)}.cell.gs{background:var(--me)}
+.cell.bd{background:var(--peach);color:var(--peachink)}.cell.bds{background:var(--peachline);color:var(--peachink)}
+.cell.ctr{background:var(--btn);color:var(--btnink);justify-content:center}.cell.ctr b{font-size:18px}
+.mini{flex:1;border-radius:16px;border:1.5px solid var(--line);background:var(--card);padding:8px 2px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.mini.on{background:var(--btn);border-color:var(--btn);color:var(--btnink)}.mini.on .small{color:var(--btnink)}
+.mz{font-size:20px}.cz{font-size:17px}
+.tg{font-size:11px;line-height:1.3;border-radius:10px;padding:2px 8px;margin-top:2px}
+.trio,.cmp{display:flex;gap:6px}
+.trio{gap:8px;margin-top:2px}
+.hero .mini{background:rgba(255,255,255,0.7);color:#1f2d57}.hero .mini .small{color:#1f2d57}
+.hero .mini.on{background:var(--btn);color:var(--btnink)}
+.hero .mini.on .small{color:var(--btnink)}
+.cmpwrap{display:flex;flex-direction:column;gap:6px}
+.nav{display:flex;align-items:center;gap:8px}
+.ct{flex-grow:1;text-align:center}
+.dt{font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:600;font-size:20px;line-height:1.3}
+.rb{width:44px;height:44px;border:1.5px solid rgba(53,88,200,0.5);border-radius:22px;background:rgba(255,255,255,0.7);color:#3558c8;font-size:20px}
+.jump{display:flex;align-items:center;gap:8px;justify-content:center}
+.in{height:48px;width:100%;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font-size:16px;font-family:inherit;color:var(--ink);background:var(--input)}
+.in.sm{height:40px;width:auto;font-size:14px}
+.in:disabled{opacity:0.5}
+.inrow{display:flex;gap:6px;align-items:center}
+.inrow .in{min-width:0;padding:0 10px}
+.pickbtn{position:relative;flex:0 0 52px;height:48px;border-radius:14px;background:var(--soft2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--accent);overflow:hidden}
+.pickbtn.dis{opacity:0.5}
+.pickbtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;font-size:16px}
+.pickbtn input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:10px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.lb,.fld label{font-weight:600;font-size:13px}
+.seg{display:flex;gap:8px;align-items:center}
+.pill{height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--input);color:var(--ink);font-weight:600;font-size:14px;flex:1;padding:0 8px}
+.pill.big{height:46px;font-size:15px}
+.pill.on{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.chk{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.3}
+.chk input{width:20px;height:20px;margin:0;flex:0 0 20px}
+.chk.grow{flex:2}
+.panel{background:var(--soft);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.ph{font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:600;font-size:14px}
+.elrow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.elchip{min-height:64px;border-radius:14px;border:1.5px solid var(--line);background:var(--input);padding:6px 2px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px}
+.elchip b{font-size:11px;font-weight:600}
+.elchip.s1{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.elchip.s2{background:var(--peach);color:var(--peachink);border-color:var(--peachline)}
+.err{background:var(--peach);color:var(--peachink);border-radius:12px;padding:10px 12px;font-size:13px}
+.foot{margin:14px 24px 0;font-size:12px;color:var(--ink2);text-align:center}
+.stackv .foot{margin:0;text-align:left}
+.dow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px;font-weight:600;color:var(--ink2)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.lg{display:flex;align-items:center;gap:6px;font-size:12px}
+.el-wood{color:var(--el-wood)}.el-fire{color:var(--el-fire)}.el-earth{color:var(--el-earth)}.el-metal{color:var(--el-metal)}.el-water{color:var(--el-water)}
+.vol{gap:10px}
+.vt{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lvw{font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:600;font-size:20px;border-radius:18px;padding:4px 16px}
+.scale{display:flex;gap:6px}
+.rs{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rseg{display:block;width:100%;height:10px;border-radius:5px;opacity:0.4}
+.rseg.on{opacity:1;height:14px;outline:2px solid var(--ink);outline-offset:1px}
+.rl2{font-size:12px;color:var(--ink2)}.rl2.on{font-weight:600;color:var(--ink)}
+.c.t{outline:2.5px solid var(--ink);outline-offset:1.5px}
+.c b{font-size:15px;font-weight:600;line-height:1.3}
+.c i{font-style:normal;font-size:10px;line-height:1.25}
+.rt-best{--rbg:var(--r-best-bg);--rink:var(--r-best-ink)}
+.rt-good{--rbg:var(--r-good-bg);--rink:var(--r-good-ink)}
+.rt-mid{--rbg:var(--r-mid-bg);--rink:var(--r-mid-ink)}
+.rt-care{--rbg:var(--r-care-bg);--rink:var(--r-care-ink)}
+.c{height:70px;border-radius:14px;border:1.5px solid var(--rbg,var(--line));background:var(--rbg,var(--card));color:var(--rink,var(--ink));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0}
+.lvw{background:var(--rbg);color:var(--rink)}
+.rseg{background:var(--rbg)}
+.dotk{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--rbg);border:1.5px solid var(--line);margin-right:6px;vertical-align:-1px;flex:0 0 12px}
+.dotk.tdot{background:transparent;border:0;outline:2px solid var(--ink);outline-offset:-1px}
+.legend{display:flex;flex-direction:column;gap:6px}
+.lgrow{display:flex;align-items:center;font-size:13px;line-height:1.4}
+.lgrow b{margin-right:6px;white-space:nowrap}
+.sumbox{background:var(--rbg);color:var(--rink);border-radius:16px;padding:12px 14px}
+.bl{border-left:5px solid var(--rbg,var(--line));padding-left:10px}
+.kt{display:inline-block;font-size:11px;font-weight:600;background:var(--rbg);color:var(--rink);border-radius:10px;padding:0 8px;margin-right:6px}
+.hero-day{padding:24px 16px 14px;gap:8px;border-radius:0 0 24px 24px}
+.hero-day .dt{font-size:18px}
+.trio .mini{padding:3px 2px;border-radius:12px;gap:0}
+.trio .mz{font-size:15px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:92px;gap:6px}
+.tg{background:var(--rbg);color:var(--rink)}
+.hero-in{position:relative;overflow:hidden;padding:48px 24px 70px;gap:12px;border-radius:0 0 38px 38px}
+.hero-in h1{font-size:38px;line-height:1.15}
+.hero-in .sub{position:relative}
+.orb{position:absolute;border-radius:50%;filter:blur(26px);opacity:0.8;pointer-events:none}
+.orb.o1{width:190px;height:190px;right:-50px;top:-50px;background:radial-gradient(circle at 30% 30%,#9fc2ff,#7a8cf0)}
+.orb.o2{width:140px;height:140px;right:54px;top:78px;background:radial-gradient(circle at 40% 40%,#ffd9c4,#f6b79b)}
+.orb.o3{width:130px;height:130px;left:-40px;bottom:-40px;background:radial-gradient(circle,#c9b8ff,#a7c8ff)}
+.hero-in .tagz,.hero-in h1,.hero-in .sub,.chips-in{position:relative}
+.chips-in{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.chips-in span{background:var(--chip);border-radius:14px;padding:3px 12px;font-size:12px;font-weight:600}
+.form{margin:-40px 16px 0;position:relative;padding:20px;gap:16px;border-radius:28px}
+.rowc{display:flex;gap:10px;align-items:center}
+.rowc .segc{flex:1}
+.rowc .chk{flex:1.3}
+.segc{display:flex;gap:4px;background:var(--soft);border-radius:16px;padding:4px}
+.sg{flex:1;height:40px;border:0;border-radius:12px;background:transparent;color:var(--ink2);font-weight:600;font-size:14px}
+.sg.on{background:var(--chip);color:var(--accent);box-shadow:0 2px 8px rgba(40,60,140,0.18)}
+.adv{background:var(--soft);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.adv summary{font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:600;font-size:14px;cursor:pointer;min-height:24px}
+.adv[open] summary{margin-bottom:10px}
+.cta{height:56px;width:100%;border:0;border-radius:28px;background:linear-gradient(135deg,#3558c8,#6a7ff0);color:#ffffff;font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:600;font-size:17px;box-shadow:0 10px 24px rgba(53,88,200,0.35)}
+.mean{font-size:11px;color:var(--ink2);margin-top:-2px}
+.col.me .mean{color:var(--ink)}
+.t-fav{color:var(--accent)}.t-unf{color:var(--unf)}
+.radar .rl.unf,.radar .rv.unf{fill:var(--unf)}
+.tg.none{background:var(--chip);color:var(--ink);border:1.5px solid var(--r-good-bg);padding:1px 8px}
+.arrs{display:flex;gap:4px}
+.arr{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--chip);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:600}
+.cg{display:flex;flex-direction:column;gap:8px}
+.chiph{align-self:flex-start;font-size:12px;font-weight:600;border-radius:12px;padding:2px 12px;background:var(--rbg,var(--soft2));color:var(--rink,var(--ink))}
+.sw.avoid .dotc{position:relative}
+.sw.avoid .dotc::after{content:'';position:absolute;left:50%;top:-4px;width:2px;height:calc(100% + 8px);background:var(--ink);transform:rotate(45deg)}
+.zg{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:6px 8px}
+.zl{display:flex;align-items:center;font-size:12px;font-weight:600;line-height:1.3}
+.zc{display:flex;gap:6px;flex-wrap:wrap}
+.zchip{display:inline-flex;align-items:baseline;gap:4px;padding:3px 10px;border-radius:12px;background:var(--rbg);color:var(--rink);font-size:12px;line-height:1.4}
+.zchip b{font-size:12.5px}
+.zchip i{font-style:normal;font-size:11px;opacity:0.85}
+.zchip em{font-style:normal;font-size:10px;font-weight:600;border-radius:8px;padding:0 6px;background:var(--chip);color:var(--ink)}
+.zchip.mine{outline:2px solid var(--ink);outline-offset:1px}
+.ztri{border-radius:12px;padding:5px 10px;font-size:12px;background:var(--rbg);color:var(--rink)}
+.m-best{--mc:var(--mc-best)}.m-good{--mc:var(--mc-good)}.m-mid{--mc:var(--mc-mid)}.m-care{--mc:var(--mc-care)}
+.why{display:block;margin-top:2px}
+.vol{gap:6px;padding:10px 14px}
+.lvw{font-size:16px;padding:2px 14px}
+.rseg{height:6px}
+.rseg.on{height:10px;outline-width:1.5px}
+.rs{gap:3px}
+.rl2{font-size:11px}
+.stackd{padding-top:12px;gap:10px}
+.hero-day{padding:14px 16px 12px;gap:6px}
+.datepick{position:relative;display:inline-block}
+.jumpin{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;font-size:16px}
+.jumpin::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.caret{font-size:12px;opacity:0.7}
+.tbtn{border:1.5px solid var(--accent);background:transparent;color:var(--accent);border-radius:12px;padding:0 8px;font-size:11px;min-height:26px;font-weight:600}
+.trio .l1{display:flex;align-items:baseline;gap:4px}
+.trio .mini{padding:3px 2px}
+.cmp .mini{padding:4px 2px;gap:1px}
+.cmp .mini .small{font-size:10.5px}
+.cmp .cz{font-size:15px}
+.cmp .tg{font-size:10.5px;margin-top:1px}
+.cmpwrap{gap:4px}
+.cmpwrap .b{font-size:13px}
+.card.tight{padding:14px;gap:8px}
+.card.tight .hd h2{font-size:16px}
+.sumbox{padding:10px 12px;font-size:14px}
+.lnk{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600;min-height:32px;display:inline-flex;align-items:center;list-style:none}
+summary.lnk::-webkit-details-marker{display:none}
+.tl3{display:flex;flex-direction:column;gap:8px}
+.trow3{display:grid;grid-template-columns:124px 1fr;gap:8px;align-items:center}
+.trow3 b{font-size:13px}
+.bar1{height:12px;border-radius:6px;background:var(--bar);overflow:hidden}
+.bar1 i{display:block;height:100%;border-radius:6px;background:var(--mc)}
+.dg{display:flex;flex-direction:column;gap:6px}
+.dgh{display:flex;align-items:center;font-size:12px;font-weight:600;margin-top:2px}
+.drow{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:16px;background:var(--rbg);color:var(--rink)}
+.dname{font-size:15px;font-weight:600;line-height:1.3}
+.dtags{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
+.dtag{font-size:11px;background:var(--chip);color:var(--ink);border-radius:9px;padding:0 8px;line-height:1.5}
+.dg{gap:4px}
+.drow{gap:8px;padding:5px 10px;border-radius:12px;flex-wrap:wrap}
+.drow .arr{width:22px;height:22px;flex:0 0 22px;font-size:13px}
+.drow .dname{font-size:14px}
+.drow .dtags{margin:0 0 0 auto;gap:4px}
+.drow .dtag{font-size:10.5px}
+.row b.dl{flex:0 0 auto;white-space:nowrap;min-width:76px}
+.hero-day .vol{margin-top:4px}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mt{height:56px;border-radius:14px;border:1.5px solid var(--rbg);background:var(--rbg);color:var(--rink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;padding:0}
+.mt b{font-size:14px;line-height:1.3}
+.mt span{font-size:11px;line-height:1.3}
+.mt.t{outline:2.5px solid var(--ink);outline-offset:1.5px}
+.tabs{gap:2px;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+.tab{font-size:12.5px;max-width:96px}
+.rb{border:0;border-radius:0;background:transparent;color:var(--ink);font-size:30px;font-weight:600;line-height:1}
+.hero-day{height:132px;box-sizing:border-box;padding:14px 16px 12px;gap:6px;overflow:hidden;border-radius:0 0 24px 24px}
+.hero-day .nav{height:50px}
+.hero-day .ct{height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+.hero-day .dt{height:24px;line-height:24px;white-space:nowrap;font-size:18px}
+.sub2{height:26px;max-width:100%;display:flex;align-items:center;justify-content:center;gap:6px;overflow:hidden;font-size:12px}
+.subt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub2 .tbtn{flex:0 0 auto;white-space:nowrap}
+.hero-day .trio{height:46px;margin-top:0}
+.hero-day .trio .mini{height:46px;justify-content:center;padding:0 2px}
+.hl{font-size:15px;font-weight:600;line-height:1.5}
+.hdr{margin-left:auto}
+.cmpin{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.cmpin .b{font-size:13px}
+.band{border-radius:16px;padding:10px 14px;background:var(--rbg);color:var(--rink);display:flex;flex-direction:column;gap:2px}
+.band .big{font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:600;font-size:34px;line-height:1.2}
+.band .sm{font-size:13px;line-height:1.45}
+.sub2{overflow:visible}
+.tbtn{height:24px;min-height:0;box-sizing:border-box;padding:0 10px;line-height:1;display:inline-flex;align-items:center;margin:0}
+.hero-in{padding:22px 20px 44px;gap:4px;border-radius:0 0 32px 32px}
+.hero-in h1{font-size:30px;line-height:1.2}
+.hero-in .sub{max-width:none;font-size:13px}
+.form{margin:-30px 16px 0;padding:14px;gap:10px;border-radius:24px}
+.form .in{height:44px}
+.form .pickbtn{height:44px}
+.form .segc{padding:3px}
+.form .sg{height:36px;font-size:13px}
+.form .elchip{min-height:48px;padding:4px 2px}
+.form .panel{padding:10px 12px;gap:8px}
+.form .adv{padding:8px 12px}
+.form .adv summary{min-height:28px}
+.lbl{flex:0 0 36px}
+.panel .rowc .ph{flex:0 0 auto}
+.hero-lg{height:148px;box-sizing:border-box;padding:18px 20px;gap:8px;justify-content:center;overflow:hidden}
+.ht .tagz{align-self:center}
+.form{margin:-14px 16px 0}
+.frow{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;align-items:center}
+.fctl{display:flex;gap:8px;align-items:center;min-width:0}
+.fctl .inrow{flex:1;min-width:0}
+.fctl .in{padding:0 8px}
+.fctl .pickbtn{flex:0 0 40px;width:40px}
+.fctl .segc{flex:0 0 104px}
+.fctl .chk{flex:0 0 auto;white-space:nowrap}
+.hero-day{height:148px;padding:0 16px;gap:8px;justify-content:center}
+.stackd{padding-top:16px;gap:16px}
+.card.first{padding:16px;gap:12px}
+.form{margin:16px 16px 0;padding:16px;gap:10px}
+.row.one{align-items:center}
+.row.one span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.row.one{align-items:flex-start}
+.row.one span{white-space:normal;overflow:visible;text-overflow:clip}
+.row.one .ln{display:block}
+.fctl .chk{flex:0 0 104px;white-space:normal;line-height:1.25}
+.cnts{display:flex;gap:6px;flex-wrap:wrap}
+.cn{border-radius:12px;padding:2px 10px;font-size:12px;background:var(--rbg);color:var(--rink)}
+.trace li.ref{list-style:none;margin:8px 0 0 -18px;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:13px;line-height:1.5}
+.trace li.ref.note{background:transparent;padding:2px 10px;color:var(--ink2);font-size:12px}
+.rf{display:inline-block;font-size:11px;font-weight:600;background:var(--btn);color:var(--btnink);border-radius:8px;padding:0 6px;margin-right:2px}
+.hero{clip-path:inset(0 round 0 0 32px 32px);-webkit-clip-path:inset(0 round 0 0 32px 32px);isolation:isolate}
+.hero-day,.hero-lg,.hero-in{border-radius:0 0 32px 32px}
+.tgs{display:flex;gap:6px;flex-wrap:wrap}
+.tgc{font-size:12px;font-weight:600;border-radius:12px;padding:2px 10px;background:var(--rbg);color:var(--rink)}
+.lst{min-width:0}
+.lst .ln{display:block}
+.nums{display:flex;flex-direction:column;gap:6px}
+.nrow{display:flex;gap:12px;flex-wrap:wrap}
+.ng{display:inline-flex;align-items:center;gap:6px;font-size:12px}
+.nb{width:30px;height:30px;border-radius:50%;background:var(--btn);color:var(--btnink);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.mt{cursor:default}
+.lst .ln{position:relative;padding-left:12px}
+.lst .ln::before{content:'•';position:absolute;left:0;color:var(--ink2)}
+.badge.el-badge{background:var(--chip);border:1.5px solid currentColor}
+.badges .badge.el-badge .hz{font-weight:600}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:2px 12px 0;line-height:1.25}
+.badge.el-badge{background:var(--elb);color:#ffffff;border:0}
+.badge.el-badge.el-water{--elb:var(--elb-water)}
+.badge.el-badge.el-fire{--elb:var(--elb-fire)}
+.badge.el-badge.el-wood{--elb:var(--elb-wood)}
+.badge.el-badge.el-earth{--elb:var(--elb-earth)}
+.badge.el-badge.el-metal{--elb:var(--elb-metal)}
+.sws{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 4px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;line-height:1.25;min-width:0;text-align:center}
+.dotc{width:40px;height:40px;border-radius:20px;border:1.5px solid var(--line);display:block;box-shadow:0 4px 10px rgba(0,0,0,0.12)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--tabbg);border-top:1.5px solid var(--line)}
+.tab{flex:1;max-width:120px;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:24px;color:var(--ink2);text-decoration:none;font-weight:600;font-size:13px}
+.tab.on{background:var(--btn);color:var(--btnink)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.7/lunar.js"></script>
+<script>
+// core.js: pure logic. Works in the browser (needs global Solar from lunar-javascript) and in Node (require).
+(function (root, factory) {
+  if (typeof module !== 'undefined' && module.exports) module.exports = factory(require('lunar-javascript'));
+  else root.BaziCore = factory({ Solar: root.Solar, Lunar: root.Lunar });
+})(this, function (LJ) {
+  'use strict';
+
+  // ---------- tables ----------
+  var STEMS = '甲乙丙丁戊己庚辛壬癸';
+  var BRANCHES = '子丑寅卯辰巳午未申酉戌亥';
+  var PILLARS = ['year', 'month', 'day', 'hour'];
+  var ELEMENTS = ['木', '火', '土', '金', '水'];
+  var STEM_EL = {
+    甲: ['木', 1], 乙: ['木', 0], 丙: ['火', 1], 丁: ['火', 0], 戊: ['土', 1],
+    己: ['土', 0], 庚: ['金', 1], 辛: ['金', 0], 壬: ['水', 1], 癸: ['水', 0]
+  };
+  var GEN = { 木: '火', 火: '土', 土: '金', 金: '水', 水: '木' };
+  var CONTROLS = { 木: '土', 火: '金', 土: '水', 金: '木', 水: '火' };
+  var HIDDEN = {
+    子: '癸', 丑: '己癸辛', 寅: '甲丙戊', 卯: '乙', 辰: '戊乙癸', 巳: '丙庚戊',
+    午: '丁己', 未: '己丁乙', 申: '庚壬戊', 酉: '辛', 戌: '戊辛丁', 亥: '壬甲'
+  };
+  var STEM_HE = ['甲己', '乙庚', '丙辛', '丁壬', '戊癸'];
+  var STEM_CLASH = ['甲庚', '乙辛', '丙壬', '丁癸'];
+  var LIU_HE = ['子丑', '寅亥', '卯戌', '辰酉', '巳申', '午未'];
+  var SAN_HE = { 水: '申子辰', 木: '亥卯未', 火: '寅午戌', 金: '巳酉丑' };
+  var HAI = ['子未', '丑午', '寅巳', '卯辰', '申亥', '酉戌'];
+  var PO = ['子酉', '丑辰', '寅亥', '卯午', '巳申', '未戌'];
+  var XING_GROUPS = ['寅巳申', '丑戌未'];
+  var XING_PAIRS = ['子卯'];
+  var SELF_XING = '辰午酉亥';
+  var VAULT = { 水: '辰', 火: '戌', 金: '丑', 木: '未' };
+  var GODS = ['比肩', '劫财', '食神', '伤官', '偏财', '正财', '七杀', '正官', '偏印', '正印'];
+
+  // ---------- Thai labels ----------
+  var EL_TH = { 木: 'ไม้', 火: 'ไฟ', 土: 'ดิน', 金: 'ทอง', 水: 'น้ำ' };
+  var STEM_TH = {
+    甲: 'ไม้หยาง', 乙: 'ไม้หยิน', 丙: 'ไฟหยาง', 丁: 'ไฟหยิน', 戊: 'ดินหยาง',
+    己: 'ดินหยิน', 庚: 'ทองหยาง', 辛: 'ทองหยิน', 壬: 'น้ำหยาง', 癸: 'น้ำหยิน'
+  };
+  var ANIMAL_TH = {
+    子: 'หนู', 丑: 'วัว', 寅: 'เสือ', 卯: 'กระต่าย', 辰: 'มังกร', 巳: 'งู',
+    午: 'ม้า', 未: 'แพะ', 申: 'ลิง', 酉: 'ไก่', 戌: 'สุนัข', 亥: 'หมู'
+  };
+  var ZODIAC_TH = {
+    子: 'ชวด', 丑: 'ฉลู', 寅: 'ขาล', 卯: 'เถาะ', 辰: 'มะโรง', 巳: 'มะเส็ง',
+    午: 'มะเมีย', 未: 'มะแม', 申: 'วอก', 酉: 'ระกา', 戌: 'จอ', 亥: 'กุน'
+  };
+  var GOD_TH = {
+    比肩: 'ตัวคุณเอง', 劫财: 'คู่แข่ง', 食神: 'ผู้สร้างสรรค์', 伤官: 'ผู้กล้าพูด', 偏财: 'ทรัพย์จร',
+    正财: 'ทรัพย์ประจำ', 七杀: 'แรงกดดัน', 正官: 'ระเบียบ', 偏印: 'ผู้อุปถัมภ์นอกกรอบ', 正印: 'ผู้อุปถัมภ์'
+  };
+  var GOD_DESC = {
+    比肩: 'วันนี้เด่นเรื่องเพื่อนและทีม มีคนช่วย แต่ระวังเรื่องแบ่งเงินหรือแบ่งหน้าที่กัน',
+    劫财: 'วันนี้อาจมีคนมาแย่งหรือแข่งด้วย ระวังเสียเงินให้คนอื่นหรือเปรียบเทียบกัน',
+    食神: 'วันนี้ผ่อนคลาย ไอเดียลื่น เหมาะทำงานสร้างสรรค์ กินดี และดูแลตัวเอง',
+    伤官: 'วันนี้พูดตรงและความคิดแรง ไอเดียดี แต่อาจเผลอพูดจนขัดใจคนอื่น',
+    偏财: 'วันนี้มีโอกาสเรื่องเงินนอกเหนือจากงานประจำ และใช้เงินง่ายขึ้นด้วย',
+    正财: 'วันนี้เด่นเรื่องเงินและงานประจำ เหมาะกับการทำงานเป็นระบบ',
+    七杀: 'วันนี้มีแรงกดดันและงานเร่ง ต้องรับมือหนักกว่าปกติ',
+    正官: 'วันนี้เกี่ยวกับกฎระเบียบ หัวหน้า และหน้าที่ที่ต้องรับผิดชอบ',
+    偏印: 'วันนี้เหมาะเรียนรู้สิ่งใหม่ ๆ แต่ระวังคิดมากเกินไป',
+    正印: 'วันนี้มีคนช่วยหนุน เหมาะกับเอกสาร การเรียน และการพักใจให้สงบ'
+  };
+  var BRANCH_EL = { 子: '水', 丑: '土', 寅: '木', 卯: '木', 辰: '土', 巳: '火', 午: '火', 未: '土', 申: '金', 酉: '金', 戌: '土', 亥: '水' };
+  var BRANCH_YANG = { 子: 1, 丑: 0, 寅: 1, 卯: 0, 辰: 1, 巳: 0, 午: 1, 未: 0, 申: 1, 酉: 0, 戌: 1, 亥: 0 };
+  var RATE_TH = { best: 'ดีมาก', good: 'ดี', mid: 'กลาง', care: 'ระวัง' };
+  function elOfChar(ch) { return STEM_EL[ch] ? STEM_EL[ch][0] : BRANCH_EL[ch]; }
+  function branchTh(b) { return EL_TH[BRANCH_EL[b]] + (BRANCH_YANG[b] ? 'หยาง' : 'หยิน'); }
+  var STRUCT_TH = { companion: 'เพื่อนร่วมทาง', output: 'ผู้สร้างสรรค์', wealth: 'ผู้จัดการทรัพย์', influence: 'แรงกดดัน', resource: 'ผู้อุปถัมภ์' };
+  var STRUCT_ORDER = ['companion', 'output', 'wealth', 'influence', 'resource']; // clockwise from top, as in the reference chart
+  var GOD_STRUCT = {
+    比肩: 'companion', 劫财: 'companion', 食神: 'output', 伤官: 'output', 偏财: 'wealth', 正财: 'wealth',
+    七杀: 'influence', 正官: 'influence', 偏印: 'resource', 正印: 'resource'
+  };
+  var PNAME = { year: 'ปี', month: 'เดือน', day: 'วัน', hour: 'ยาม' };
+  var PMEAN = {
+    year: 'ครอบครัวและผู้ใหญ่',
+    month: 'งาน',
+    day: 'ตัวคุณและคนใกล้ชิด',
+    hour: 'อนาคตและลูกน้อง'
+  };
+  var OFFICER = {
+    建: ['เจี้ยน', 'เหมาะเริ่มต้นสิ่งใหม่ ยื่นเรื่อง รับตำแหน่ง ไม่เหมาะขุดดินหรือรื้อซ่อม'],
+    除: ['ฉู', 'เหมาะเคลียร์ของเก่า ทำความสะอาด ดูแลสุขภาพ'],
+    满: ['หม่าน', 'เหมาะฉลองและรับทรัพย์ ไม่เหมาะเริ่มโครงการใหญ่'],
+    平: ['ผิง', 'วันกลาง ๆ เหมาะงานทั่วไปและซ่อมแซมเล็กน้อย'],
+    定: ['ติ้ง', 'เหมาะตัดสินใจ ลงนาม และนัดหมายสำคัญ'],
+    执: ['จื๋อ', 'เหมาะสรุปงานและปิดดีล ไม่เหมาะย้ายที่หรือเดินทางไกล'],
+    破: ['พั่ว', 'เหมาะรื้อของเก่า ไม่เหมาะเริ่มเรื่องสำคัญ'],
+    危: ['เวย์', 'ระวังความเสี่ยง ไม่เหมาะเสี่ยงหรือปีนที่สูง'],
+    成: ['เฉิง', 'เหมาะทำเรื่องให้สำเร็จ ทำสัญญา เปิดกิจการ'],
+    收: ['โซว', 'เหมาะเก็บเกี่ยว เก็บหนี้ รับผลงาน ไม่เหมาะเริ่มของใหม่'],
+    开: ['ไคร', 'เหมาะเปิดทาง เริ่มงานใหม่ ติดต่อคนใหม่'],
+    闭: ['ปี้', 'เหมาะพักและเก็บงาน ไม่เหมาะเปิดเรื่องใหม่']
+  };
+  var TRI_DIR = {
+    艮: 'ตะวันออกเฉียงเหนือ', 坤: 'ตะวันตกเฉียงใต้', 震: 'ตะวันออก', 巽: 'ตะวันออกเฉียงใต้',
+    乾: 'ตะวันตกเฉียงเหนือ', 兑: 'ตะวันตก', 坎: 'เหนือ', 离: 'ใต้'
+  };
+  var TRI_CODE = { 艮: 'NE', 坤: 'SW', 震: 'E', 巽: 'SE', 乾: 'NW', 兑: 'W', 坎: 'N', 离: 'S' };
+  var HAN_CODE = { 北: 'N', 南: 'S', 东: 'E', 西: 'W' };
+  var HAN_DIR = { 北: 'เหนือ', 南: 'ใต้', 东: 'ตะวันออก', 西: 'ตะวันตก' };
+  var DIR_TH = {
+    N: 'เหนือ', NE: 'ตะวันออกเฉียงเหนือ', E: 'ตะวันออก', SE: 'ตะวันออกเฉียงใต้',
+    S: 'ใต้', SW: 'ตะวันตกเฉียงใต้', W: 'ตะวันตก', NW: 'ตะวันตกเฉียงเหนือ'
+  };
+  var COLORS = {
+    木: [['เขียว', '#2e7d32'], ['เขียวอ่อน', '#8bc34a']],
+    火: [['แดง', '#d32f2f'], ['ส้ม', '#f28c28'], ['ชมพู', '#e86aa6'], ['ม่วง', '#7b3fa0']],
+    土: [['เหลือง', '#e6c229'], ['น้ำตาล', '#8b5a2b'], ['เบจ', '#e8dcc2']],
+    金: [['ขาว', '#ffffff'], ['เงิน', '#c0c0c0'], ['ทอง', '#d4af37'], ['เทา', '#9e9e9e']],
+    水: [['ดำ', '#000000'], ['น้ำเงินเข้ม', '#0b1f4d'], ['น้ำเงิน', '#1565c0']]
+  };
+
+  // ---------- helpers ----------
+  function inList(list, a, b) { return list.indexOf(a + b) >= 0 || list.indexOf(b + a) >= 0; }
+  function idx(c) { return BRANCHES.indexOf(c); }
+
+  function tenGod(dm, other) {
+    var d = STEM_EL[dm], o = STEM_EL[other];
+    var diff = (ELEMENTS.indexOf(o[0]) - ELEMENTS.indexOf(d[0]) + 5) % 5;
+    var rows = [['比肩', '劫财'], ['食神', '伤官'], ['偏财', '正财'], ['七杀', '正官'], ['偏印', '正印']];
+    return rows[diff][d[1] === o[1] ? 0 : 1];
+  }
+
+  function branchRelations(a, b) {
+    var r = [];
+    if (inList(LIU_HE, a, b)) r.push('六合');
+    if (Math.abs(idx(a) - idx(b)) === 6) r.push('冲');
+    if (inList(HAI, a, b)) r.push('害');
+    if (inList(PO, a, b)) r.push('破');
+    if (a !== b) {
+      if (inList(XING_PAIRS, a, b)) r.push('刑');
+      else if (XING_GROUPS.some(function (g) { return g.indexOf(a) >= 0 && g.indexOf(b) >= 0; })) r.push('刑');
+      Object.keys(SAN_HE).forEach(function (el) {
+        var g = SAN_HE[el];
+        if (g.indexOf(a) >= 0 && g.indexOf(b) >= 0) r.push('半三合' + el);
+      });
+    } else if (SELF_XING.indexOf(a) >= 0) r.push('自刑');
+    return r;
+  }
+
+  // ---------- Ming Gua ----------
+  var GUA_DIR = { 1: 'N', 2: 'SW', 3: 'E', 4: 'SE', 6: 'NW', 7: 'W', 8: 'NE', 9: 'S' };
+  var GUA_PAIRS = {
+    shengQi: [[6, 7], [1, 4], [8, 2], [3, 9]],
+    tianYi: [[6, 8], [1, 3], [4, 9], [2, 7]],
+    yanNian: [[6, 2], [1, 9], [3, 4], [8, 7]],
+    jueMing: [[6, 9], [1, 2], [3, 7], [4, 8]],
+    wuGui: [[6, 3], [1, 8], [4, 2], [9, 7]],
+    liuSha: [[6, 1], [8, 3], [2, 9], [4, 7]],
+    huoHai: [[6, 4], [1, 7], [8, 9], [3, 2]]
+  };
+  function mingGua(year, gender) {
+    var yy = year % 100;
+    function reduce(n) { while (n > 9) n = String(n).split('').reduce(function (a, c) { return a + (+c); }, 0); return n; }
+    var g = gender === 'M' ? reduce(year < 2000 ? 100 - yy : 99 - yy) : reduce(year < 2000 ? yy - 4 : yy + 6);
+    if (g === 0) g = 9;
+    if (g === 5) g = gender === 'M' ? 2 : 8;
+    return g;
+  }
+  function guaDirections(gua) {
+    var out = { fuWei: GUA_DIR[gua] };
+    Object.keys(GUA_PAIRS).forEach(function (star) {
+      var p = GUA_PAIRS[star].filter(function (x) { return x.indexOf(gua) >= 0; })[0];
+      out[star] = GUA_DIR[p[0] === gua ? p[1] : p[0]];
+    });
+    return out;
+  }
+
+  // ---------- chart building ----------
+  function validDate(y, m, d) {
+    if (!(y >= 1900 && y <= 2100 && m >= 1 && m <= 12 && d >= 1)) return false;
+    return d <= new Date(y, m, 0).getDate();
+  }
+
+  function natalPillars(p) {
+    var h = p.unknownTime ? 12 : p.hh, mi = p.unknownTime ? 0 : p.mm;
+    var lunar = LJ.Solar.fromYmdHms(p.y, p.m, p.d, h, mi, 0).getLunar();
+    var ec = lunar.getEightChar();
+    ec.setSect(p.sect23 ? 1 : 2);
+    return {
+      year: ec.getYear(), month: ec.getMonth(), day: ec.getDay(),
+      hour: p.unknownTime ? null : ec.getTime(), lunar: lunar, ec: ec
+    };
+  }
+
+  var SPLIT = { 1: [1], 2: [0.7, 0.3], 3: [0.6, 0.3, 0.1] };
+  // Weighting fitted to the reference website: visible stem = 5, branch = 5 (month branch = 10),
+  // hidden stems split 60/30/10 (70/30 for two stems). Month branch counts double.
+  function computeProfiles(pil) {
+    var dm = pil.day[0];
+    var units = {}, total = 0;
+    GODS.forEach(function (g) { units[g] = 0; });
+    PILLARS.forEach(function (k) {
+      if (!pil[k]) return;
+      units[tenGod(dm, pil[k][0])] += 5; total += 5;
+      var hid = HIDDEN[pil[k][1]], T = k === 'month' ? 10 : 5, sp = SPLIT[hid.length];
+      for (var i = 0; i < hid.length; i++) units[tenGod(dm, hid[i])] += T * sp[i];
+      total += T;
+    });
+    var pct = {};
+    GODS.forEach(function (g) { pct[g] = units[g] / total * 100; });
+    return pct;
+  }
+
+  function structureElements(dmEl) {
+    var inf, res;
+    ELEMENTS.forEach(function (x) { if (CONTROLS[x] === dmEl) inf = x; if (GEN[x] === dmEl) res = x; });
+    return { companion: dmEl, output: GEN[dmEl], wealth: CONTROLS[dmEl], influence: inf, resource: res };
+  }
+
+  function computeStructures(pct, dmEl) {
+    var els = structureElements(dmEl), out = {};
+    STRUCT_ORDER.forEach(function (s) { out[s] = { pct: 0, el: els[s] }; });
+    GODS.forEach(function (g) { out[GOD_STRUCT[g]].pct += pct[g]; });
+    return out;
+  }
+
+  function strengthOf(structs) {
+    var self = structs.companion.pct + structs.resource.pct;
+    return { share: self, label: self < 45 ? 'อ่อน' : self > 55 ? 'แข็ง' : 'กลาง' };
+  }
+
+  // prefs: { fav:[el], unfav:[el], mode }
+  function resolvePrefs(profile, structs, strength) {
+    if (profile.prefMode === 'manual' && profile.manual) {
+      var fav = [], unfav = [];
+      ELEMENTS.forEach(function (e) {
+        if (profile.manual[e] === 1) fav.push(e);
+        if (profile.manual[e] === 2) unfav.push(e);
+      });
+      return { fav: fav, unfav: unfav, mode: 'manual' };
+    }
+    var weak = [structs.resource.el, structs.companion.el];
+    var strong = [structs.output.el, structs.wealth.el, structs.influence.el];
+    if (strength.label === 'อ่อน') return { fav: weak, unfav: strong, mode: 'auto' };
+    if (strength.label === 'แข็ง') return { fav: strong, unfav: weak, mode: 'auto' };
+    return { fav: [], unfav: [], mode: 'auto' };
+  }
+
+  function baziYear(lunar) { // year used by Ming Gua: changes at 立春
+    var s = lunar.getSolar();
+    var li = lunar.getJieQiTable()['立春'];
+    var y = s.getYear();
+    if (li && s.isBefore(li)) y -= 1;
+    return y;
+  }
+
+  function luckCycles(ec, gender, now) {
+    var yun = ec.getYun(gender === 'M' ? 1 : 0);
+    var first = yun.getStartSolar();
+    var list = yun.getDaYun().filter(function (d) { return d.getGanZhi(); });
+    var baseY = first.getYear(), baseM = first.getMonth();
+    var ageY = yun.getStartYear(), ageM = yun.getStartMonth();
+    var nowKey = now.getFullYear() * 12 + now.getMonth();
+    var cycles = list.slice(0, 9).map(function (d, i) {
+      return { gz: d.getGanZhi(), startYear: baseY + 10 * i, startMonth: baseM, ageY: ageY + 10 * i, ageM: ageM };
+    });
+    var cur = -1;
+    cycles.forEach(function (c, i) { if (c.startYear * 12 + c.startMonth - 1 <= nowKey) cur = i; });
+    return { cycles: cycles, current: cur };
+  }
+
+  function buildNatal(profile, now) {
+    var pil = natalPillars(profile);
+    var dm = pil.day[0];
+    var pct = computeProfiles(pil);
+    var structs = computeStructures(pct, STEM_EL[dm][0]);
+    var strength = strengthOf(structs);
+    var prefs = resolvePrefs(profile, structs, strength);
+    var gua = mingGua(baziYear(pil.lunar), profile.gender);
+    var luck = null;
+    try { luck = luckCycles(pil.ec, profile.gender, now || new Date()); } catch (e) { luck = null; }
+    return {
+      pil: pil, dm: dm, pct: pct, structs: structs, strength: strength, prefs: prefs,
+      gua: gua, guaDir: guaDirections(gua), luck: luck
+    };
+  }
+
+  // ---------- day analysis ----------
+  function dayPillars(y, m, d) {
+    var l = LJ.Solar.fromYmdHms(y, m, d, 12, 0, 0).getLunar();
+    return { year: l.getYearInGanZhiExact(), month: l.getMonthInGanZhiExact(), day: l.getDayInGanZhi(), lunar: l };
+  }
+
+  function analyzeDay(natal, target) {
+    var dm = natal.day[0];
+    var tStem = target.day[0], tBr = target.day[1];
+    var f = {
+      dm: dm, dayStemGod: tenGod(dm, tStem),
+      hidden: HIDDEN[tBr].split('').map(function (s) { return { stem: s, god: tenGod(dm, s) }; }),
+      stemRel: [], branchRel: [], tkdc: [], xingComplete: null, vault: null
+    };
+    var present = PILLARS.filter(function (k) { return natal[k]; });
+    present.forEach(function (p) {
+      var ns = natal[p][0], nb = natal[p][1];
+      if (inList(STEM_HE, tStem, ns)) f.stemRel.push({ pillar: p, type: '合', pair: tStem + ns });
+      var sc = inList(STEM_CLASH, tStem, ns);
+      if (sc) f.stemRel.push({ pillar: p, type: '克冲', pair: tStem + ns });
+      var rel = branchRelations(tBr, nb);
+      rel.forEach(function (t) { f.branchRel.push({ pillar: p, type: t, pair: tBr + nb }); });
+      if (sc && rel.indexOf('冲') >= 0) f.tkdc.push(p);
+    });
+    var all = [tBr].concat(present.map(function (p) { return natal[p][1]; }));
+    f.xingComplete = null;
+    XING_GROUPS.forEach(function (g) {
+      if (g.indexOf(tBr) >= 0 && g.split('').every(function (c) { return all.indexOf(c) >= 0; })) f.xingComplete = g;
+    });
+    var wealthEl = CONTROLS[STEM_EL[dm][0]];
+    var vb = VAULT[wealthEl];
+    var hits = f.branchRel.filter(function (r) {
+      return (r.type === '冲' || r.type === '刑') && (tBr === vb || r.pair[1] === vb);
+    });
+    f.vault = { element: wealthEl, branch: vb, opened: hits.length > 0 };
+    return f;
+  }
+
+  function levelOf(f) {
+    var chong = f.branchRel.some(function (b) { return b.type === '冲'; });
+    var xing = f.branchRel.some(function (b) { return b.type === '刑' || b.type === '自刑'; });
+    var minor = f.branchRel.some(function (b) { return b.type === '害' || b.type === '破'; });
+    var help = f.branchRel.some(function (b) { return b.type === '六合'; }) || f.stemRel.some(function (s) { return s.type === '合'; });
+    var level = (f.tkdc.length || f.xingComplete) ? 'H' : (chong || xing) ? 'M' : 'L';
+    var rate = level === 'H' ? 'care' : level === 'M' ? 'mid' : (help && !minor ? 'best' : 'good');
+    return { level: level, rate: rate };
+  }
+
+  // tag per natal pillar for the compare row
+  function pillarTag(f, p) {
+    var tk = f.tkdc.indexOf(p) >= 0;
+    var rel = f.branchRel.filter(function (b) { return b.pillar === p; }).map(function (b) { return b.type; });
+    var stem = f.stemRel.filter(function (s) { return s.pillar === p; }).map(function (s) { return s.type; });
+    var chong = rel.indexOf('冲') >= 0;
+    var bad = rel.some(function (t) { return t === '刑' || t === '自刑' || t === '害' || t === '破'; });
+    var help = rel.indexOf('六合') >= 0 || stem.indexOf('合') >= 0;
+    if (tk) return { t: 'ชนหนัก', k: 'care' };
+    if (chong) return { t: 'ชน', k: 'care' };
+    if (help && bad) return { t: 'ช่วย+กระทบ', k: 'mid' };
+    if (bad) return { t: 'กระทบ', k: 'mid' };
+    if (help) return { t: 'ช่วย', k: 'best' };
+    return { t: 'ปกติ', k: 'none' };
+  }
+
+  function partners(b) {
+    var he = [], san = [], chong = null, hai = [], po = [], xing = [];
+    LIU_HE.forEach(function (p) { if (p.indexOf(b) >= 0) he.push(p.replace(b, '')); });
+    Object.keys(SAN_HE).forEach(function (el) {
+      if (SAN_HE[el].indexOf(b) >= 0) san = SAN_HE[el].split('').filter(function (c) { return c !== b; });
+    });
+    chong = BRANCHES[(idx(b) + 6) % 12];
+    HAI.forEach(function (p) { if (p.indexOf(b) >= 0) hai.push(p.replace(b, '')); });
+    PO.forEach(function (p) { if (p.indexOf(b) >= 0) po.push(p.replace(b, '')); });
+    XING_GROUPS.forEach(function (g) { if (g.indexOf(b) >= 0) xing = xing.concat(g.split('').filter(function (c) { return c !== b; })); });
+    XING_PAIRS.forEach(function (p) { if (p.indexOf(b) >= 0) xing.push(p.replace(b, '')); });
+    return { he: he, san: san, chong: chong, hai: hai, po: po, xing: xing };
+  }
+  function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+  function zodiacList(arr) { return uniq(arr).map(function (c) { return 'ปี' + ZODIAC_TH[c]; }).join(' '); }
+
+  function listPillars(arr) { return arr.map(function (p) { return PNAME[p]; }).join('/'); }
+
+  // ---------- power per topic (1-5 stars) ----------
+  var TOPICS = [
+    { k: 'การงาน', pw: [['month', 1]], god: { 正官: 1, 正印: 0.5, 食神: 0.5, 正财: 0.5, 七杀: -1, 伤官: -0.5, 劫财: -0.5 }, def: 'ทำงานได้ตามปกติ' },
+    { k: 'การเงิน', pw: [['month', 0.5], ['year', 0.5]], god: { 正财: 1, 偏财: 1, 食神: 0.5, 劫财: -1, 比肩: -0.5, 七杀: -0.5 }, vault: true, def: 'เรื่องเงินเป็นไปตามปกติ' },
+    { k: 'ความสัมพันธ์', pw: [['day', 1]], god: { 食神: 0.5, 正印: 0.5, 比肩: 0.5, 伤官: -0.5, 劫财: -0.5, 七杀: -0.5 }, def: 'คนใกล้ชิดเป็นไปตามปกติ' },
+    { k: 'สุขภาพ', pw: [['day', 1]], god: { 食神: 0.5, 正印: 0.5, 七杀: -0.5, 伤官: -0.5 }, def: 'ร่างกายและใจเป็นไปตามปกติ' },
+    { k: 'ครอบครัวและผู้ใหญ่', pw: [['year', 1]], god: { 正印: 1, 正官: 0.5, 偏印: 0.5, 伤官: -0.5, 七杀: -0.5 }, def: 'ครอบครัวและผู้ใหญ่เป็นไปตามปกติ' }
+  ];
+  function pillarEvents(f, p) {
+    var ev = [];
+    var tk = f.tkdc.indexOf(p) >= 0;
+    var rel = f.branchRel.filter(function (b) { return b.pillar === p; }).map(function (b) { return b.type; });
+    var stem = f.stemRel.filter(function (s) { return s.pillar === p; }).map(function (s) { return s.type; });
+    if (tk) ev.push([-2.5, 'ถูกชนหนัก']); else if (rel.indexOf('冲') >= 0) ev.push([-1.5, 'ถูกชน']);
+    if (rel.indexOf('刑') >= 0) ev.push([-1, 'ถูกกระทบ']); else if (rel.indexOf('自刑') >= 0) ev.push([-0.5, 'กระทบเบา ๆ']);
+    if (rel.indexOf('害') >= 0 || rel.indexOf('破') >= 0) ev.push([-0.5, 'มีเรื่องขัดกันเล็กน้อย']);
+    if (rel.indexOf('六合') >= 0) ev.push([1, 'มีตัวช่วยจับคู่']);
+    if (stem.indexOf('合') >= 0) ev.push([0.5, 'มีตัวช่วยจับคู่']);
+    if (stem.indexOf('克冲') >= 0 && !tk) ev.push([-0.25, 'ความคิดขัดกันเล็กน้อย']);
+    return ev;
+  }
+  function topicStars(nat, f, rate) {
+    return TOPICS.map(function (T) {
+      var score = 3, contribs = [];
+      T.pw.forEach(function (pw) {
+        if (!nat.pil[pw[0]]) return;
+        pillarEvents(f, pw[0]).forEach(function (e) {
+          var d = e[0] * pw[1];
+          score += d;
+          contribs.push({ d: d, t: 'เสา' + PNAME[pw[0]] + ' (' + PMEAN[pw[0]] + ') ' + e[1] });
+        });
+      });
+      var g = T.god[f.dayStemGod];
+      if (g) { score += g; contribs.push({ d: g, t: 'พลัง' + GOD_TH[f.dayStemGod] + 'ของวัน' + (g > 0 ? 'ช่วยหนุน' : 'กดดัน') }); }
+      if (T.vault && f.vault.opened) {
+        var weak = nat.strength.label === 'อ่อน', d2 = weak ? -1 : 0.5;
+        score += d2;
+        contribs.push({ d: d2, t: weak ? 'คลังทรัพย์ถูกกระตุ้น ระวังใช้เงินก้อน' : 'คลังทรัพย์ถูกกระตุ้น มีโอกาสเงินเข้า' });
+      }
+      if (rate === 'best') score += 1;
+      contribs.sort(function (a, b) { return Math.abs(b.d) - Math.abs(a.d); });
+      return { k: T.k, stars: Math.max(1, Math.min(5, Math.round(score))), why: contribs.length ? contribs[0].t : T.def };
+    });
+  }
+
+  // ---------- classical references (only rules that were checked against online copies) ----------
+  var REF_GOD = {
+    比肩: 'ตำราเรียกพลังนี้ว่า “พี่น้อง” (兄弟)',
+    劫财: 'ตำราเรียกว่า “ตัวทำเสียทรัพย์” (敗財) และโยงกับการกระทบพ่อและภรรยา',
+    食神: 'ตำราเรียกว่า “ครัวสวรรค์” (天廚) และ “ดาวอายุยืน” (壽星)',
+    伤官: 'ตำราเรียกว่าทรัพย์ถอยและเสียพลัง (退財、耗氣)',
+    偏财: 'ตำราโยงกับ “ภรรยารอง” (偏妻、偏妾)',
+    正财: 'ตำราโยงกับ “ภรรยาหลัก” (正妻)',
+    七杀: 'ตำราเรียกว่า 七殺, 官鬼 และ “ดาวแม่ทัพ” (將星)',
+    正官: 'ตำราเรียกว่า “ยศและเงินเดือน” (祿馬) และ “ดาวเกียรติ” (榮神)',
+    偏印: 'ตำราเรียกว่า 倒食 และ 梟神 (ชื่อโบราณของพลังนี้)',
+    正印: 'ตำราเรียกว่า 印綬 และเปรียบกับคนมีคุณธรรม (正人君子)'
+  };
+  function refsFor(nat, f, target, mode, rate) {
+    var out = [];
+    out.push({ src: '淵海子平', sec: 'หมวดพื้นฐาน', via: 'วิกิซอร์ซ', t: REF_GOD[f.dayStemGod] });
+    var hurt = f.dayStemGod === '伤官' && f.hidden.some(function (h) { return h.god === '正官'; });
+    if (hurt) {
+      out.push({ src: '淵海子平', sec: 'ว่าด้วย傷官', via: 'สำเนาออนไลน์', t: 'ตำราเตือนหนักว่าถ้า 伤官 เจอ 官 จะเดือดร้อนร้อยทาง แต่ในช่วงดวงที่เป็นธาตุหนุน (印) กลับไม่เป็นปัญหา' });
+      out.push({ src: '子平真詮', sec: 'ว่าด้วย傷官 และบทปรับอากาศ (用神配氣候)', via: 'ฉบับอรรถาธิบายออนไลน์', t: 'ไม่ตัดสินตายตัว: แยกรูปแบบที่ใช้ได้ เช่น 伤官配印 และ 伤官用官 ซึ่งต้องมีตัวช่วยด้านทรัพย์หรือตัวหนุน และเหมาะกับดวงโลหะ–น้ำเป็นหลัก ส่วนดวงโลหะ–น้ำที่เจอ 官 อาจกลับดี โดย 官 ช่วยปรับอุณหภูมิของดวง' });
+      out.push({ note: true, t: 'แอปยังไม่ตรวจเงื่อนไขยกเว้นเหล่านี้ จึงเตือนไว้ก่อน' });
+    }
+    if (mode === 'year' && (rate === 'care' || rate === 'mid') && CONTROLS[STEM_EL[nat.pil.day[0]][0]] === STEM_EL[target.day[0]][0]) {
+      out.push({ src: '淵海子平', sec: 'ว่าด้วยไท่ซุ่ย (論太歲吉凶)', via: 'วิกิซอร์ซ', t: 'ปีไท่ซุ่ยเปรียบเหมือนจักรพรรดิประจำปี ไม่ควรล่วงละเมิด ตำราว่าถ้าเสาวันข่มปีนี้ ภัยจะหนัก (ตัวอย่างคือก้านวันข่มก้านปี) แต่ถ้ามีตัวช่วยแก้ตามที่ตำรากำหนด ปีนั้นกลับได้ทรัพย์' });
+      out.push({ note: true, t: 'แอปยังไม่ตรวจตัวช่วยแบบในตำรา ระดับของปีนี้ใช้กฎของแอปเอง' });
+    }
+    return out;
+  }
+
+  // ---------- day-specific advice: headline chips, concrete do / avoid, best hours, almanac, numbers ----------
+  var GOD_DO = {
+    比肩: 'ทำงานเป็นทีม',
+    劫财: 'เก็บเงินให้รัดกุม',
+    食神: 'งานสร้างสรรค์ ดูแลตัวเอง',
+    伤官: 'เสนอไอเดียใหม่ เขียน ออกแบบ',
+    偏财: 'มองหาโอกาสเงินนอกงานประจำ',
+    正财: 'จัดการเงินและงานประจำ',
+    七杀: 'แบ่งงานยากเป็นขั้น ๆ',
+    正官: 'ทำงานตามกฎและหน้าที่',
+    偏印: 'เรียนรู้เรื่องใหม่ ๆ',
+    正印: 'เรียนรู้ ทำเอกสาร พักใจ'
+  };
+  var HELP_DO = {
+    month: 'นัดคุยงานกับเพื่อนร่วมงาน',
+    year: 'ติดต่อผู้ใหญ่หรือครอบครัว',
+    day: 'คุยเรื่องสำคัญกับคนใกล้ชิด',
+    hour: 'วางแผนระยะยาว'
+  };
+  function specificAdvice(nat, f, lv) {
+    var rel = function (types) { return uniq(f.branchRel.filter(function (b) { return types.indexOf(b.type) >= 0; }).map(function (b) { return b.pillar; })); };
+    var chongP = rel(['冲']), xingP = rel(['刑', '自刑']), minorP = rel(['害', '破']);
+    var helpP = uniq(f.stemRel.filter(function (s) { return s.type === '合'; }).map(function (s) { return s.pillar; }).concat(rel(['六合'])));
+    var birthClash = chongP.indexOf('year') >= 0;
+    var hurt = f.dayStemGod === '伤官' && f.hidden.some(function (h) { return h.god === '正官'; });
+    var weak = nat.strength.label === 'อ่อน';
+    var chips = [], avoid = [], doL = [];
+    function chip(t, tone) { chips.push({ t: t, tone: tone }); }
+    if (birthClash) chip('วันชงปีเกิด', 'care');
+    if (f.tkdc.length) chip('ชนหนักทั้งฟ้าและดิน', 'care');
+    if (f.xingComplete) chip('สัตว์ 3 ตัวกระทบกัน', 'care');
+    chongP.filter(function (p) { return p !== 'year'; }).forEach(function (p) { chip('ชนเสา' + PNAME[p], 'care'); });
+    if (!f.xingComplete && xingP.length) chip('กระทบเสา' + listPillars(xingP), 'mid');
+    if (helpP.length) chip('มีตัวช่วย', 'best');
+    if (f.vault.opened) chip('คลังทรัพย์ถูกกระตุ้น', 'mid');
+    if (!chips.length) chip(lv.rate === 'best' ? 'มีตัวช่วย' : 'ไม่มีอะไรมาชน', lv.rate === 'best' ? 'best' : 'good');
+    if (birthClash) avoid.push('เดินทางไกล เปลี่ยนแผนใหญ่');
+    if (hurt) avoid.push('เถียงหัวหน้าหรือผู้มีอำนาจ');
+    if (xingP.length) avoid.push('เซ็นเอกสารโดยไม่อ่านละเอียด');
+    if (chongP.indexOf('month') >= 0) avoid.push('เซ็นสัญญาหรือเปลี่ยนงาน');
+    if (f.vault.opened && weak) avoid.push('ใช้เงินก้อนใหญ่ ลงทุนเสี่ยง');
+    if (chongP.indexOf('day') >= 0) avoid.push('ตัดสินใจเรื่องคนใกล้ชิดตอนโกรธ');
+    if (chongP.indexOf('hour') >= 0) avoid.push('ตัดสินใจเรื่องแผนระยะยาว');
+    if (minorP.length) avoid.push('พูดจนเข้าใจผิดกัน');
+    ['month', 'year', 'day', 'hour'].forEach(function (p) { if (helpP.indexOf(p) >= 0) doL.push(HELP_DO[p]); });
+    doL.push(GOD_DO[f.dayStemGod]);
+    if ((lv.rate === 'care' || lv.rate === 'mid') && doL.length < 2) doL.push(lv.rate === 'care' ? 'ทำงานค้างให้จบทีละอย่าง' : 'ทำตามแผน เผื่อเวลาเพิ่ม');
+    return { chips: chips.slice(0, 3), avoidList: uniq(avoid).slice(0, 4), doList: uniq(doL).slice(0, 3), birthClash: birthClash };
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function hoursFor(nat, lunar) {
+    var s = lunar.getSolar();
+    var natal = { year: nat.pil.year, month: nat.pil.month, day: nat.pil.day, hour: nat.pil.hour };
+    return [23, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21].map(function (h) {
+      var tp = LJ.Solar.fromYmdHms(s.getYear(), s.getMonth(), s.getDay(), h, 30, 0).getLunar().getTimeInGanZhi();
+      var l = levelOf(analyzeDay(natal, { day: tp }));
+      return { branch: tp[1], pillar: tp, label: pad2(h) + '–' + pad2((h + 2) % 24), start: pad2(h) + ':00', end: pad2((h + 1) % 24) + ':59', rate: l.rate };
+    });
+  }
+  // almanac (黃曆) terms -> Thai; [Thai, priority, flags]  B = big life event, T = travel / moving, terms not listed are not shown
+  var AL = {
+    嫁娶: ['แต่งงาน', 1, 'B'], 订盟: ['หมั้นหมาย', 2, 'B'], 纳采: ['สู่ขอ', 3, 'B'], 问名: ['ทาบทามคู่ครอง', 4, 'B'], 纳婿: ['รับลูกเขยเข้าบ้าน', 5, 'B'],
+    开市: ['เปิดกิจการ', 6, 'B'], 交易: ['ซื้อขาย ทำธุรกรรม', 7, 'B'], 立券: ['ทำสัญญา', 8, 'B'], 纳财: ['รับทรัพย์ เก็บเงิน', 9, ''], 置产: ['ซื้อทรัพย์สิน', 10, 'B'],
+    赴任: ['เข้ารับตำแหน่ง', 11, 'B'], 雇佣: ['จ้างงาน', 12, 'B'], 进人口: ['รับคนเข้าบ้านหรือรับคนงาน', 13, 'B'],
+    入宅: ['ย้ายเข้าบ้านใหม่', 14, 'T'], 移徙: ['ย้ายที่อยู่', 15, 'T'], 出行: ['เดินทาง', 16, 'T'], 乘船: ['ขึ้นเรือ', 17, 'T'], 归宁: ['กลับไปเยี่ยมบ้านเดิม', 18, 'T'],
+    分居: ['แยกบ้าน', 19, ''], 词讼: ['ฟ้องร้องหรือขึ้นศาล', 19, ''],
+    求医: ['พบแพทย์', 20, ''], 治病: ['รักษาโรค', 21, ''], 针灸: ['ฝังเข็มรมยา', 22, ''], 经络: ['ปรับเส้นลมปราณ', 23, ''], 探病: ['เยี่ยมไข้', 24, ''],
+    会亲友: ['พบญาติมิตร', 25, ''], 入学: ['เข้าเรียน', 26, ''], 习艺: ['เริ่มเรียนวิชา', 27, ''],
+    祭祀: ['ไหว้บูชา', 30, ''], 祈福: ['ขอพร', 31, ''], 求嗣: ['ขอบุตร', 32, ''], 斋醮: ['ทำพิธีทางศาสนา', 33, ''], 开光: ['พิธีเบิกเนตร', 34, ''], 安香: ['ตั้งหิ้งบูชา', 35, ''], 谢土: ['พิธีขอบคุณเจ้าที่', 36, ''], 解除: ['สะสางเรื่องค้างและล้างเคราะห์', 37, ''],
+    沐浴: ['ชำระร่างกาย', 40, ''], 理发: ['ตัดผม', 41, ''], 整手足甲: ['ตัดเล็บ', 42, ''], 裁衣: ['ตัดเย็บเสื้อผ้า', 43, ''], 冠笄: ['พิธีก้าวสู่วัยผู้ใหญ่', 44, ''],
+    动土: ['ขุดดินเริ่มก่อสร้าง', 50, ''], 起基: ['วางฐานราก', 51, ''], 修造: ['ซ่อมสร้างต่อเติม', 52, ''], 上梁: ['ขึ้นเสาเอกขึ้นคาน', 53, ''], 竖柱: ['ตั้งเสา', 54, ''], 定磉: ['วางฐานเสา', 55, ''], 盖屋: ['สร้างบ้านมุงหลังคา', 56, ''], 作梁: ['ทำคาน', 57, ''], 安门: ['ติดตั้งประตู', 58, ''], 修门: ['ซ่อมประตู', 59, ''],
+    安床: ['ตั้งเตียง', 60, ''], 作灶: ['ทำเตาครัว', 61, ''], 开厕: ['ทำห้องน้ำ', 62, ''], 掘井: ['ขุดบ่อน้ำ', 63, ''], 开池: ['ขุดสระ', 64, ''], 开渠: ['ขุดคลองส่งน้ำ', 65, ''], 筑堤: ['ถมคันดิน', 66, ''], 放水: ['ปล่อยน้ำ', 67, ''], 造桥: ['สร้างสะพาน', 68, ''], 造船: ['ต่อเรือ', 69, ''],
+    造车器: ['ทำยานพาหนะและเครื่องมือ', 70, ''], 造仓: ['สร้างยุ้งฉาง', 71, ''], 开仓: ['เปิดคลังสินค้า', 72, ''], 出货财: ['ส่งสินค้าหรือจ่ายเงินออก', 73, ''], 造庙: ['สร้างศาล', 74, ''], 安机械: ['ติดตั้งเครื่องจักร', 75, ''], 挂匾: ['แขวนป้าย', 76, ''], 扫舍: ['ทำความสะอาดบ้านครั้งใหญ่', 77, ''],
+    拆卸: ['รื้อถอน', 78, ''], 破屋: ['รื้อบ้าน', 79, ''], 坏垣: ['รื้อกำแพง', 80, ''], 补垣: ['ซ่อมกำแพง', 81, ''], 塞穴: ['อุดรูรั่ว', 82, ''], 修饰垣墙: ['ตกแต่งกำแพง', 83, ''], 平治道涂: ['ปรับถนนทางเดิน', 84, ''],
+    栽种: ['ปลูกต้นไม้', 90, ''], 伐木: ['ตัดไม้', 91, ''], 纳畜: ['รับสัตว์เลี้ยงเข้าบ้าน', 92, ''], 牧养: ['เลี้ยงสัตว์', 93, ''], 造畜稠: ['สร้างคอกสัตว์', 94, ''], 合帐: ['ตัดมุ้งผ้าม่าน', 95, ''], 塑绘: ['ปั้นและวาดรูป', 96, ''], 雕刻: ['แกะสลัก', 97, '']
+  };
+  function almanacFor(lunar, lv, birthClash) {
+    var yiRaw = lunar.getDayYi() || [], jiRaw = lunar.getDayJi() || [];
+    function pick(list) {
+      return list.filter(function (k) { return AL[k]; }).map(function (k) { return { th: AL[k][0], p: AL[k][1], fl: AL[k][2] }; }).sort(function (a, b) { return a.p - b.p; });
+    }
+    var yi = [], moved = [];
+    pick(yiRaw).forEach(function (o) {
+      var mv = (o.fl.indexOf('T') >= 0 && (birthClash || lv.rate === 'care')) || (o.fl.indexOf('B') >= 0 && lv.rate === 'care');
+      (mv ? moved : yi).push(o.th);
+    });
+    var ji = pick(jiRaw).map(function (o) { return o.th; });
+    if (yiRaw.indexOf('诸事不宜') >= 0 || jiRaw.indexOf('诸事不宜') >= 0) ji.unshift('เริ่มเรื่องใหญ่ใด ๆ');
+    return { yi: yi.slice(0, 6), ji: uniq(ji).slice(0, 6), moved: uniq(moved).slice(0, 6) };
+  }
+  var HETU = { 水: [1, 6], 火: [2, 7], 木: [3, 8], 金: [4, 9], 土: [5, 10] };
+  function numbersFor(prefs) { return prefs.fav.map(function (e) { return { el: e, n: HETU[e] }; }); }
+
+  // ---------- Thai explanation ----------
+  var REL_TH = { 冲: 'ชนกับ', 刑: 'กระทบกับ', 自刑: 'ซ้ำและกระทบกับ', 害: 'ขัดเล็กน้อยกับ', 破: 'ขัดเล็กน้อยกับ', 六合: 'จับคู่กับ' };
+  var DO_TEXT = {
+    care: ['ทำงานที่ค้างอยู่ให้จบทีละอย่าง และตรวจรายละเอียดซ้ำ', 'ตัดสินใจเรื่องใหญ่ ใช้เงินก้อนใหญ่ หรือเถียงกับผู้ใหญ่'],
+    mid: ['ทำงานตามปกติ และเผื่อเวลาเพิ่มอีกนิด', 'ตัดสินใจรีบร้อน'],
+    good: ['เริ่มเรื่องที่เตรียมไว้ และนัดหมายตามแผน', 'ไม่มีข้อห้ามเป็นพิเศษ'],
+    best: ['เจรจา นัดพบคนสำคัญ ขอความช่วยเหลือ หรือเริ่มเรื่องที่ตั้งใจไว้', 'ไม่มีข้อห้ามเป็นพิเศษ']
+  };
+
+  function explainDay(nat, target, f, mode) {
+    var natal = nat.pil;
+    var lv = levelOf(f);
+    var tBr = target.day[1];
+    var lunar = target.lunar;
+    var off = OFFICER[lunar.getZhiXing()] || ['', ''];
+    var trace = [];
+    var spec = (mode === 'year' || mode === 'month') ? null : specificAdvice(nat, f, lv);
+
+    var chongP = uniq(f.branchRel.filter(function (b) { return b.type === '冲'; }).map(function (b) { return b.pillar; }));
+    var chongOnly = chongP.filter(function (p) { return f.tkdc.indexOf(p) < 0; });
+    var xingP = uniq(f.branchRel.filter(function (b) { return b.type === '刑' || b.type === '自刑'; }).map(function (b) { return b.pillar; }));
+    var minorP = uniq(f.branchRel.filter(function (b) { return b.type === '害' || b.type === '破'; }).map(function (b) { return b.pillar; }));
+    var heP = uniq(f.branchRel.filter(function (b) { return b.type === '六合'; }).map(function (b) { return b.pillar; }));
+    var stemHeP = f.stemRel.filter(function (s) { return s.type === '合'; }).map(function (s) { return s.pillar; });
+    var stemClP = f.stemRel.filter(function (s) { return s.type === '克冲'; }).map(function (s) { return s.pillar; });
+    var helpP = uniq(stemHeP.concat(heP));
+    var animals3 = f.xingComplete ? f.xingComplete.split('').map(function (c) { return ANIMAL_TH[c]; }).join('–') : '';
+    function means(arr) { return arr.map(function (p) { return PMEAN[p]; }).join(' และ'); }
+
+    // 1. headline first, cause later
+    var summary, why;
+    if (lv.rate === 'care') {
+      var rs = [];
+      if (f.tkdc.length) rs.push('พลังของวันนี้ปะทะกับเสา' + listPillars(f.tkdc) + 'ของคุณโดยตรง (เรื่อง' + means(f.tkdc) + ')');
+      if (f.xingComplete) rs.push('สัตว์ 3 ตัวในดวงคุณ (' + animals3 + ') มารวมกันแล้วกระทบกัน');
+      summary = 'วันนี้ควรระวังเป็นพิเศษสำหรับคุณ ควรเลื่อนเรื่องใหญ่และเก็บงานเดิมให้จบ';
+      why = rs.join(' และ');
+    } else if (lv.rate === 'mid') {
+      var bits = [];
+      if (chongP.length) bits.push('พลังของวันนี้ชนกับเสา' + listPillars(chongP));
+      if (xingP.length) bits.push('กระทบกับเสา' + listPillars(xingP));
+      summary = 'วันนี้มีแรงกระทบบ้างสำหรับคุณ ทำงานตามปกติ แต่เผื่อเวลาและตรวจซ้ำ';
+      why = bits.join(' และ');
+    } else if (lv.rate === 'best') {
+      summary = 'วันนี้เป็นวันดีสำหรับคุณ เหมาะกับเรื่องสำคัญและการขอความช่วยเหลือ';
+      why = 'ไม่มีอะไรมาชนดวง และมีพลังที่ช่วยจับคู่กับเสา' + listPillars(helpP);
+    } else {
+      summary = 'วันนี้ราบรื่นสำหรับคุณ เหมาะกับการทำงานและเริ่มเรื่องที่เตรียมไว้';
+      why = 'ไม่มีอะไรมาชนหรือกระทบดวงของคุณ';
+    }
+    var dt = DO_TEXT[lv.rate];
+
+    // trace (reasons in plain words, Chinese only in brackets)
+    if (f.tkdc.length) trace.push('ชนหนักทั้งฟ้าและดิน (天克地冲) กับเสา' + listPillars(f.tkdc));
+    if (f.xingComplete) trace.push('สัตว์ 3 ตัวกระทบกันครบ (三刑): ' + animals3);
+    f.stemRel.forEach(function (s) {
+      trace.push('ก้านฟ้าของวัน (' + s.pair[0] + ') ' + (s.type === '合' ? 'จับคู่' : 'ชน') + 'กับก้านฟ้าเสา' + PNAME[s.pillar] + ' (' + s.pair[1] + ')');
+    });
+    f.branchRel.forEach(function (b) {
+      var what = b.type.indexOf('半三合') === 0 ? 'รวมกลุ่มพลังธาตุ' + EL_TH[b.type.slice(3)] + 'กับ' : (REL_TH[b.type] || b.type);
+      trace.push('กิ่งดินของวัน (' + b.pair[0] + ' ' + ANIMAL_TH[b.pair[0]] + ') ' + what + 'เสา' + PNAME[b.pillar] + ' (' + b.pair[1] + ' ' + ANIMAL_TH[b.pair[1]] + ')');
+    });
+    if (f.vault.opened) trace.push('คลังทรัพย์ของคุณ (กิ่ง ' + f.vault.branch + ' เก็บธาตุ' + EL_TH[f.vault.element] + ') ถูกกระตุ้น');
+
+    // 2. zodiac rows
+    var pr = partners(tBr);
+    var userYearB = natal.year[1];
+    var rows2 = [];
+    rows2.push({ tone: 'care', k: 'ปีที่ชงวันนี้', v: 'ปี' + ZODIAC_TH[pr.chong] + (pr.chong === userYearB ? ' (ตรงกับปีเกิดของคุณ)' : '') });
+    if (f.xingComplete) rows2.push({ tone: 'care', k: 'สัตว์ 3 ตัวมารวมกัน', v: animals3 + ' ครบพอดีและกระทบกัน' });
+    rows2.push({ tone: 'best', k: 'คนปีที่เข้ากับวันนี้', v: zodiacList(pr.he.concat(pr.san)) });
+    rows2.push({ tone: 'care', k: 'คนปีที่ควรระวัง', v: zodiacList([pr.chong].concat(pr.hai, pr.po, pr.xing)) });
+
+    function zinfo(b) { return { b: b, n: 'ปี' + ZODIAC_TH[b], a: ANIMAL_TH[b], mine: b === userYearB }; }
+    var zodiac = {
+      chong: zinfo(pr.chong), triple: f.xingComplete ? animals3 : null,
+      good: uniq(pr.he.concat(pr.san)).map(zinfo),
+      care: uniq(pr.hai.concat(pr.po, pr.xing)).filter(function (b) { return b !== pr.chong; }).map(zinfo)
+    };
+
+    // 3. bullets: t = headline, d = what it means, c = cause (shown last)
+    var tStem = target.day[0];
+    var b3 = [];
+    // 1) what kind of energy the day carries (its ten-god meaning) 2) how well the day's elements fit the user's favourite elements
+    var GOD_KIND = { 正官: 'good', 正印: 'good', 食神: 'good', 正财: 'good', 比肩: 'good', 偏财: 'mid', 伤官: 'mid', 劫财: 'mid', 偏印: 'mid', 七杀: 'mid' };
+    b3.push({ k: GOD_KIND[f.dayStemGod], t: 'พลังเด่นของวัน: ' + GOD_TH[f.dayStemGod], d: GOD_DESC[f.dayStemGod], c: 'วันนี้เป็นวัน' + STEM_TH[tStem] + ' เทียบกับธาตุหลักของคุณแล้วเป็นพลัง' + GOD_TH[f.dayStemGod] });
+    var favS = nat.prefs.fav, unfS = nat.prefs.unfav;
+    if (favS.length + unfS.length > 0) {
+      var sEl = STEM_EL[tStem][0], bEl = BRANCH_EL[tBr];
+      var st = function (el) { return favS.indexOf(el) >= 0 ? 'f' : unfS.indexOf(el) >= 0 ? 'u' : 'n'; };
+      var pw = function (el) { return st(el) === 'f' ? ' (ชอบ)' : st(el) === 'u' ? ' (ไม่ชอบ)' : ''; };
+      var EL_FIT = {
+        ff: ['best', 'ธาตุของวันตรงกับที่คุณชอบ', 'ก้านและกิ่งของวันเป็นธาตุที่ช่วยหนุนดวงคุณ'],
+        fn: ['good', 'ธาตุของวันค่อนข้างเข้ากับคุณ', 'มีธาตุที่คุณชอบหนุนอยู่หนึ่งด้าน'],
+        fu: ['mid', 'ธาตุของวันมีทั้งชอบและไม่ชอบ', 'ธาตุที่ชอบกับไม่ชอบถ่วงกันอยู่'],
+        nn: ['mid', 'ธาตุของวันไม่ส่งผลชัดเจน', 'ไม่มีธาตุที่คุณชอบหรือไม่ชอบเด่นในวันนี้'],
+        nu: ['mid', 'ธาตุของวันไม่ค่อยเข้ากับคุณ', 'มีธาตุที่คุณไม่ชอบอยู่หนึ่งด้าน'],
+        uu: ['care', 'ธาตุของวันไม่เข้ากับคุณ', 'ก้านและกิ่งของวันเป็นธาตุที่คุณไม่ชอบทั้งคู่']
+      };
+      var fit = EL_FIT[[st(sEl), st(bEl)].sort().join('')];
+      b3.push({ k: fit[0], t: fit[1], d: fit[2], c: 'ธาตุก้านเป็น' + EL_TH[sEl] + pw(sEl) + ' ธาตุกิ่งเป็น' + EL_TH[bEl] + pw(bEl) });
+    }
+    if (f.dayStemGod === '伤官' && f.hidden.some(function (h) { return h.god === '正官'; }))
+      b3.push({ k: 'mid', t: 'อาจเผลอพูดขัดกับผู้ใหญ่', d: 'ถ้าเรื่องเกี่ยวกับหัวหน้าหรือกฎ ลองพิมพ์ข้อความแล้วอ่านซ้ำก่อนกดส่ง', c: 'วันนี้พูดตรงและความคิดแรง และมีเรื่องกฎหรือหัวหน้ามาเกี่ยวด้วย (ตำราเห็นไม่ตรงกันว่าร้ายแค่ไหน ดูที่ ดูเหตุผล)' });
+    if (f.tkdc.length)
+      b3.push({ k: 'care', t: 'เรื่อง' + means(f.tkdc) + ' อาจเปลี่ยนแผน', d: 'ข้อตกลงหรือแผนเดิมอาจถูกแก้ ให้เตรียมแผนสำรองไว้', c: 'พลังของวันนี้ปะทะกับเสา' + listPillars(f.tkdc) + 'ของคุณโดยตรง' });
+    if (chongOnly.length)
+      b3.push({ k: 'mid', t: 'เรื่อง' + means(chongOnly) + ' อาจเปลี่ยนกะทันหัน', d: 'เผื่อเวลาและเตรียมทางเลือกไว้', c: 'พลังของวันนี้ชนกับเสา' + listPillars(chongOnly) + 'ของคุณ' });
+    if (xingP.length)
+      b3.push({ k: f.xingComplete ? 'care' : 'mid', t: 'ระวังความเครียดและความเข้าใจผิด', d: 'อาจรู้สึกอึดอัดหรือปวดท้อง ให้พักและกินให้เป็นเวลา', c: 'พลังกระทบกันในเรื่อง' + means(xingP) });
+    if (minorP.length)
+      b3.push({ k: 'mid', t: 'อาจมีเรื่องกวนใจเล็ก ๆ', d: 'ลองพูดคุยให้ชัดเจนก่อนเข้าใจผิดกัน', c: 'มีเรื่องขัดกันเล็กน้อยกับเสา' + listPillars(minorP) });
+    if (helpP.length)
+      b3.push({ k: 'best', t: 'มีตัวช่วย', d: 'ถ้าคุยกันชัดเจน เรื่องที่เกี่ยวข้องจะคลี่คลายได้', c: 'มีพลังที่ช่วยจับคู่กับเสา' + listPillars(helpP) });
+    if (stemClP.length && !f.tkdc.length)
+      b3.push({ k: 'mid', t: 'ความคิดอาจไม่ตรงกับคนอื่นเล็กน้อย', d: 'ฟังความเห็นอีกฝ่ายก่อนสรุป', c: 'ก้านฟ้าของวันชนกับเสา' + listPillars(stemClP) + ' (เรื่อง' + means(stemClP) + ')' });
+    if (f.vault.opened) {
+      var weak = nat.strength.label === 'อ่อน';
+      b3.push({ k: weak ? 'mid' : 'good', t: 'มีโอกาสเงินหรือค่าใช้จ่ายก้อนโผล่', d: weak ? 'ไม่ควรลงทุนหรือใช้เงินก้อนใหญ่วันนี้' : 'อ่านรายละเอียดให้ครบก่อนตัดสินใจ', c: 'คลังทรัพย์ของคุณถูกกระตุ้น' + (weak ? ' และดวงคุณรับเงินก้อนใหญ่ได้ไม่ค่อยดี' : '') });
+    }
+    if (b3.length === 1) b3.push({ k: 'good', t: 'ไม่มีอะไรชนหรือกระทบดวงคุณ', d: 'ใช้ชีวิตตามปกติได้', c: '' });
+
+    var RANK = { care: 0, mid: 1, good: 2, best: 3 };
+    b3 = b3.map(function (x, i) { return [x, i]; }).sort(function (p, q) { return (RANK[p[0].k] - RANK[q[0].k]) || (p[1] - q[1]); }).map(function (p) { return p[0]; });
+
+    // 4. directions
+    var cai = TRI_DIR[lunar.getDayPositionCai()] || '', xi = TRI_DIR[lunar.getDayPositionXi()] || '';
+    var sha = HAN_DIR[lunar.getDaySha()] || '';
+    var gd = nat.guaDir;
+    var dir4 = [
+      { tone: 'best', k: 'ทิศนำโชคเรื่องเงิน', v: cai, codes: [TRI_CODE[lunar.getDayPositionCai()]] },
+      { tone: 'best', k: 'ทิศนำความสุขสบาย', v: xi, codes: [TRI_CODE[lunar.getDayPositionXi()]] },
+      { tone: 'best', k: 'ทิศอธิษฐาน', v: TRI_DIR[lunar.getDayPositionFu()] || '', codes: [TRI_CODE[lunar.getDayPositionFu()]] },
+      { tone: 'best', k: 'ทิศทรัพย์ของคุณ', v: DIR_TH[gd.shengQi], codes: [gd.shengQi] },
+      { tone: 'care', k: 'ทิศไม่ดีของวันนี้', v: sha, codes: [HAN_CODE[lunar.getDaySha()]] },
+      { tone: 'care', k: 'ทิศไม่ดีของคุณ', v: uniq([DIR_TH[gd.jueMing], DIR_TH[gd.liuSha]]).join(' และ '), codes: uniq([gd.jueMing, gd.liuSha]) }
+    ];
+
+    // 5. colours
+    var neutral = ELEMENTS.filter(function (e) { return nat.prefs.fav.indexOf(e) < 0 && nat.prefs.unfav.indexOf(e) < 0; });
+    function colorsOf(els) { return els.reduce(function (a, e) { return a.concat(COLORS[e].map(function (c) { return { n: c[0], h: c[1] }; })); }, []); }
+    var colors = { emph: colorsOf(nat.prefs.fav), ok: colorsOf(neutral), avoid: colorsOf(nat.prefs.unfav) };
+    if (!nat.prefs.fav.length && !nat.prefs.unfav.length) { colors.ok = []; colors.emph = []; }
+
+    return {
+      level: lv, rate: lv.rate, refs: refsFor(nat, f, target, mode || 'day', lv.rate), why: why, zodiac: zodiac,
+      chips: spec ? spec.chips : null, doList: spec ? spec.doList : null, avoidList: spec ? spec.avoidList : null,
+      hours: spec ? hoursFor(nat, lunar) : null, almanac: spec ? almanacFor(lunar, lv, spec.birthClash) : null, numbers: numbersFor(nat.prefs), topics: topicStars(nat, f, lv.rate), officer: { th: off[0], desc: off[1], han: lunar.getZhiXing() },
+      summary: summary, doText: dt[0], avoidText: dt[1], rows2: rows2, b3: b3, dir4: dir4, colors: colors, trace: trace,
+      tags: PILLARS.reduce(function (o, p) { o[p] = natal[p] ? pillarTag(f, p) : null; return o; }, {})
+    };
+  }
+
+  function monthLevels(nat, y, m) {
+    var n = new Date(y, m, 0).getDate(), out = [];
+    var natal = { year: nat.pil.year, month: nat.pil.month, day: nat.pil.day, hour: nat.pil.hour };
+    for (var d = 1; d <= n; d++) {
+      var tp = dayPillars(y, m, d);
+      var f = analyzeDay(natal, tp);
+      var l = levelOf(f);
+      out.push({ d: d, gz: tp.day, level: l.level, rate: l.rate, tkdc: f.tkdc, xingComplete: f.xingComplete, facts: f });
+    }
+    return out;
+  }
+
+
+  // ---------- yearly view (BaZi year starts at 立春) ----------
+  function baziYearOf(y, m, d) { return baziYear(LJ.Solar.fromYmdHms(y, m, d, 12, 0, 0).getLunar()); }
+  function yearPillarOf(y) { return LJ.Solar.fromYmdHms(y, 6, 30, 12, 0, 0).getLunar().getYearInGanZhiExact(); }
+  function liChun(y) { return LJ.Solar.fromYmdHms(y, 6, 30, 12, 0, 0).getLunar().getJieQiTable()['立春']; }
+  function yearRange(y) {
+    var a = liChun(y), b = liChun(y + 1).next(-1);
+    return { s: { y: a.getYear(), m: a.getMonth(), d: a.getDay() }, e: { y: b.getYear(), m: b.getMonth(), d: b.getDay() } };
+  }
+  function yearMonths(y) { // 12 solar months of the BaZi year, shown as Feb..Jan (pillar read mid-month)
+    var out = [];
+    for (var i = 0; i < 12; i++) {
+      var gm = ((1 + i) % 12) + 1, gy = gm === 1 ? y + 1 : y;
+      out.push({ gy: gy, gm: gm, pillar: LJ.Solar.fromYmdHms(gy, gm, 15, 12, 0, 0).getLunar().getMonthInGanZhiExact() });
+    }
+    return out;
+  }
+  var YEAR_TEXT = {
+    care: ['ปีนี้ควรระวังเป็นพิเศษสำหรับคุณ วางแผนช้า ๆ และไม่เร่งตัดสินใจเรื่องใหญ่', ['วางแผนระยะยาวอย่างรอบคอบ', 'เก็บเงินสำรอง', 'ดูแลสุขภาพ'], ['ลงทุนแบบเร่งรีบ', 'เปลี่ยนงานแบบรีบร้อน', 'ตัดสินใจเรื่องที่ย้อนกลับยาก']],
+    mid: ['ปีนี้มีแรงกระทบบ้างสำหรับคุณ ทำตามแผน แต่เผื่อเวลาและงบสำรอง', ['ทำตามแผน', 'เผื่อเวลาและงบสำรอง'], ['ตัดสินใจเรื่องใหญ่โดยไม่ศึกษา']],
+    good: ['ปีนี้ราบรื่นสำหรับคุณ เหมาะกับการสานต่อและทำตามแผนที่วางไว้', ['สานต่อสิ่งที่ทำอยู่', 'เริ่มโปรเจกต์ที่เตรียมไว้'], ['ไม่มีข้อห้ามเป็นพิเศษ']],
+    best: ['ปีนี้เป็นปีดีสำหรับคุณ เหมาะกับการเริ่มเรื่องใหญ่และขยายโอกาส', ['เริ่มเรื่องใหญ่', 'ขยายเครือข่าย', 'ลงทุนตามแผน'], ['ไม่มีข้อห้ามเป็นพิเศษ']]
+  };
+  var MONTH_TEXT = {
+    care: ['เดือนนี้ควรระวังเป็นพิเศษสำหรับคุณ ควรเผื่อเวลาและไม่เร่งตัดสินใจเรื่องใหญ่', ['ทำงานทีละอย่าง', 'เผื่อเวลาและงบสำรอง', 'ดูแลสุขภาพ'], ['ตัดสินใจเรื่องใหญ่', 'ใช้เงินก้อนใหญ่', 'ขัดแย้งกับผู้ใหญ่']],
+    mid: ['เดือนนี้มีแรงกระทบบ้างสำหรับคุณ ทำตามแผน แต่เผื่อเวลาและตรวจซ้ำ', ['ทำตามแผน', 'เผื่อเวลาและงบสำรอง'], ['ตัดสินใจรีบร้อน']],
+    good: ['เดือนนี้ราบรื่นสำหรับคุณ เหมาะกับการสานต่อและเริ่มเรื่องที่เตรียมไว้', ['สานต่องานที่ทำอยู่', 'เริ่มเรื่องที่เตรียมไว้'], ['ไม่มีข้อห้ามเป็นพิเศษ']],
+    best: ['เดือนนี้เป็นเดือนดีสำหรับคุณ เหมาะกับเรื่องสำคัญและการขอความช่วยเหลือ', ['เริ่มเรื่องสำคัญ', 'เจรจา', 'ขอความช่วยเหลือ'], ['ไม่มีข้อห้ามเป็นพิเศษ']]
+  };
+  // shared by year and month: analyse a whole-period pillar against the natal chart and re-word it
+  function spanExplain(nat, pillar, unit, tbl) {
+    var natal = { year: nat.pil.year, month: nat.pil.month, day: nat.pil.day, hour: nat.pil.hour };
+    var stub = { getZhiXing: function () { return ''; }, getDayPositionCai: function () { return ''; }, getDayPositionXi: function () { return ''; }, getDayPositionFu: function () { return ''; }, getDaySha: function () { return ''; }, getDayYi: function () { return []; }, getDayJi: function () { return []; } };
+    var target = { year: pillar, month: pillar, day: pillar, lunar: stub };
+    var f = analyzeDay(natal, target);
+    var ex = explainDay(nat, target, f, unit === 'ปี' ? 'year' : 'month');
+    var U = unit + 'นี้';
+    function tr(s) { return String(s).replace(/วันนี้เป็นวัน/g, U + 'เป็น' + unit).replace(/วันนี้/g, U).replace(/ของวัน/g, 'ของ' + unit); }
+    var yt = tbl[ex.rate];
+    var b3 = ex.b3.map(function (b) {
+      var d = b.t === 'อาจเผลอพูดขัดกับผู้ใหญ่' ? 'ถ้าเรื่องเกี่ยวกับหัวหน้าหรือกฎ คิดก่อนพูดให้มากขึ้น' : b.d;
+      return { k: b.k, t: tr(b.t), d: tr(d), c: tr(b.c) };
+    });
+    return {
+      rate: ex.rate, summary: yt[0], doText: yt[1].join(' '), avoidText: yt[2].join(' '), doList: yt[1], avoidList: yt[2], why: tr(ex.why),
+      topics: ex.topics.map(function (t) { return { k: t.k, stars: t.stars, why: tr(t.why) }; }),
+      b3: b3, zodiac: ex.zodiac, tags: ex.tags, trace: ex.trace.map(tr), refs: ex.refs
+    };
+  }
+  function explainYear(nat, y) {
+    var yp = yearPillarOf(y);
+    var natal = { year: nat.pil.year, month: nat.pil.month, day: nat.pil.day, hour: nat.pil.hour };
+    var r = spanExplain(nat, yp, 'ปี', YEAR_TEXT);
+    r.year = y; r.yearPillar = yp; r.range = yearRange(y);
+    r.months = yearMonths(y).map(function (m) {
+      var l = levelOf(analyzeDay(natal, { day: m.pillar }));
+      return { gy: m.gy, gm: m.gm, pillar: m.pillar, rate: l.rate };
+    });
+    return r;
+  }
+  function explainMonth(nat, y, m) {
+    var mp = dayPillars(y, m, 15).month;
+    var r = spanExplain(nat, mp, 'เดือน', MONTH_TEXT);
+    r.year = y; r.month = m; r.monthPillar = mp;
+    return r;
+  }
+
+  return {
+    STEMS: STEMS, BRANCHES: BRANCHES, PILLARS: PILLARS, ELEMENTS: ELEMENTS, GODS: GODS,
+    EL_TH: EL_TH, STEM_TH: STEM_TH, ANIMAL_TH: ANIMAL_TH, ZODIAC_TH: ZODIAC_TH, GOD_TH: GOD_TH,
+    STRUCT_TH: STRUCT_TH, STRUCT_ORDER: STRUCT_ORDER, GOD_STRUCT: GOD_STRUCT, PNAME: PNAME, DIR_TH: DIR_TH, HIDDEN: HIDDEN, STEM_EL: STEM_EL,
+    tenGod: tenGod, branchRelations: branchRelations, mingGua: mingGua, guaDirections: guaDirections,
+    validDate: validDate, natalPillars: natalPillars, computeProfiles: computeProfiles,
+    buildNatal: buildNatal, dayPillars: dayPillars, analyzeDay: analyzeDay, levelOf: levelOf,
+    explainDay: explainDay, explainYear: explainYear, explainMonth: explainMonth, baziYearOf: baziYearOf, yearPillarOf: yearPillarOf, yearRange: yearRange, yearMonths: yearMonths, monthLevels: monthLevels, structureElements: structureElements,
+    BRANCH_EL: BRANCH_EL, branchTh: branchTh, elOfChar: elOfChar, RATE_TH: RATE_TH, STEM_TH2: STEM_TH
+  };
+});
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var app = document.getElementById('app');
+  if (typeof Solar === 'undefined' || !window.BaziCore) {
+    app.innerHTML = '<main class="page"><div class="card" style="margin:24px 16px"><h2 class="h2">โหลดไลบรารีปฏิทินไม่สำเร็จ</h2><p>ตรวจสอบอินเทอร์เน็ตแล้วลองรีเฟรชหน้านี้อีกครั้ง</p></div></main>';
+    return;
+  }
+  var C = window.BaziCore;
+
+  var TH_DOW = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+  var TH_MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+  var TH_MON_FULL = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+  var EL_ORDER = ['木', '火', '土', '金', '水'];
+  var KEY = 'bazi.profile.v1';
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function p0(x) { return String(Math.round(x)); }
+  var ELC = { 木: 'wood', 火: 'fire', 土: 'earth', 金: 'metal', 水: 'water' };
+  function hzc(str) { return str.split('').map(function (ch) { return '<span class="el-' + ELC[C.elOfChar(ch)] + '">' + ch + '</span>'; }).join(''); }
+  function loadProfile() { try { var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+  function saveProfile(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* storage unavailable: fine */ } }
+
+  var now = new Date();
+  function todayObj() { var t = new Date(); return { y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate() }; }
+  var state = { profile: loadProfile(), natal: null, sel: todayObj(), mon: { y: now.getFullYear(), m: now.getMonth() + 1 }, draft: null, err: '', lastRoute: '' };
+
+  function emptyManual() { return { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 }; }
+  function draftFrom(p) {
+    if (!p) return { dob: '', tob: '', be: false, unk: false, gender: 'F', sect23: false, prefMode: 'auto', manual: emptyManual() };
+    return {
+      dob: pad(p.d) + '/' + pad(p.m) + '/' + p.y, tob: p.unknownTime ? '' : pad(p.hh) + ':' + pad(p.mm), be: false,
+      unk: !!p.unknownTime, gender: p.gender, sect23: !!p.sect23, prefMode: p.prefMode || 'auto', manual: p.manual || emptyManual()
+    };
+  }
+  state.draft = draftFrom(state.profile);
+  state.yr = (function () { var t0 = todayObj(); return C.baziYearOf(t0.y, t0.m, t0.d); })();
+  function buildNatal() {
+    state.natal = null;
+    if (!state.profile) return;
+    try { state.natal = C.buildNatal(state.profile, new Date()); } catch (e) { state.natal = null; }
+  }
+  buildNatal();
+
+  function dateTh(y, m, d, dow) {
+    var s = d + ' ' + TH_MON[m - 1] + ' ' + (y + 543);
+    return dow ? TH_DOW[new Date(y, m - 1, d).getDay()] + ' ' + s : s;
+  }
+  function natalNat() { var p = state.natal.pil; return { year: p.year, month: p.month, day: p.day, hour: p.hour }; }
+  function stemLabel(s) { return C.STEM_TH[s]; }
+
+  // ---------- shared pieces ----------
+  function hero(title, tag, sub) {
+    return '<header class="hero"><div class="ht"><h1>' + title + '</h1>' + (tag ? '<span class="hz tagz">' + tag + '</span>' : '') + '</div>' + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</header>';
+  }
+  function miniP(label, pil, on) {
+    return '<div class="mini' + (on ? ' on' : '') + '"><span class="l1"><span class="small">' + label + '</span> <span class="hz mz">' + pil + '</span></span><span class="xs">' + stemLabel(pil[0]) + ' · ' + C.ANIMAL_TH[pil[1]] + '</span></div>';
+  }
+  function card1(rate, word, headline, body) {
+    return '<section class="card tight first"><div class="band rt-' + rate + '"><span class="big">' + word + '</span><span class="sm">' + headline + '</span></div>' + body + '</section>';
+  }
+  function lstHtml(arr, fb) { return '<span class="lst">' + (arr && arr.length ? arr : [fb]).map(function (x) { return '<span class="ln">' + x + '</span>'; }).join('') + '</span>'; }
+  function daRowsHtml(doL, doT, avL, avT) {
+    return '<div class="row"><b><i class="dotk rt-best"></i>แนะนำให้ทำ</b>' + lstHtml(doL, doT) + '</div><div class="row"><b><i class="dotk rt-care"></i>ควรเลี่ยง</b>' + lstHtml(avL, avT) + '</div>';
+  }
+  function sec(n, title, body, cls, right) {
+    return '<section class="card' + (cls ? ' ' + cls : '') + '"><div class="hd"><span class="no">' + n + '</span><h2>' + title + '</h2>' + (right ? '<span class="hdr">' + right + '</span>' : '') + '</div>' + body + '</section>';
+  }
+  function tabs(route) {
+    var items = [['chart', 'ดวงของฉัน'], ['day', 'รายวัน'], ['month', 'รายเดือน'], ['year', 'รายปี'], ['input', 'กรอกดวง']];
+    return '<nav class="tabs" aria-label="เมนูหลัก">' + items.map(function (it) {
+      return '<a href="#' + it[0] + '" class="tab' + (route === it[0] ? ' on' : '') + '"' + (route === it[0] ? ' aria-current="page"' : '') + '>' + it[1] + '</a>';
+    }).join('') + '</nav>';
+  }
+  function profileLine() {
+    var p = state.profile;
+    return (p.gender === 'F' ? 'หญิง' : 'ชาย') + ' · ' + dateTh(p.y, p.m, p.d) + (p.unknownTime ? ' · ไม่ทราบเวลาเกิด' : ' · ' + pad(p.hh) + ':' + pad(p.mm) + ' น.');
+  }
+  var DISCLAIMER = '<p class="foot">ปาจื่อใช้เป็นแนวทางสะท้อนตัวเอง ไม่ใช่ข้อเท็จจริงทางวิทยาศาสตร์</p>';
+
+  // ---------- date / time parsing (digits only, or with separators) ----------
+  function parseDob(text, be) {
+    var m = /^\s*(\d{1,2})[\/\-. ](\d{1,2})[\/\-. ](\d{4})\s*$/.exec(text), dd, mm, yy;
+    if (m) { dd = +m[1]; mm = +m[2]; yy = +m[3]; }
+    else {
+      var s = String(text).replace(/\D/g, '');
+      if (s.length !== 8) return null;
+      dd = +s.slice(0, 2); mm = +s.slice(2, 4); yy = +s.slice(4);
+    }
+    return { d: dd, m: mm, y: yy - (be ? 543 : 0) };
+  }
+  function parseTob(text) {
+    var m = /^\s*(\d{1,2})[:.](\d{2})\s*$/.exec(text), h, mi;
+    if (m) { h = +m[1]; mi = +m[2]; }
+    else {
+      var s = String(text).replace(/\D/g, '');
+      if (s.length !== 4) return null;
+      h = +s.slice(0, 2); mi = +s.slice(2);
+    }
+    if (h > 23 || mi > 59) return null;
+    return { h: h, m: mi };
+  }
+  function fmtDobDigits(v) {
+    var s = String(v).replace(/\D/g, '').slice(0, 8);
+    return s.slice(0, 2) + (s.length > 2 ? '/' + s.slice(2, 4) : '') + (s.length > 4 ? '/' + s.slice(4) : '');
+  }
+  function fmtTobDigits(v) {
+    var s = String(v).replace(/\D/g, '').slice(0, 4);
+    return s.slice(0, 2) + (s.length > 2 ? ':' + s.slice(2) : '');
+  }
+  function isoDate(d) {
+    var p = parseDob(d.dob, d.be);
+    return (p && C.validDate(p.y, p.m, p.d)) ? p.y + '-' + pad(p.m) + '-' + pad(p.d) : '';
+  }
+  function isoTime(d) { var p = parseTob(d.tob); return p ? pad(p.h) + ':' + pad(p.m) : ''; }
+
+  // ---------- input view ----------
+  function viewInput() {
+    var d = state.draft;
+    var chips = EL_ORDER.map(function (e) {
+      var st = d.manual[e] || 0;
+      var lab = st === 1 ? 'ชอบ' : st === 2 ? 'ไม่ชอบ' : 'กลาง';
+      return '<button type="button" class="elchip s' + st + '" data-act="elpref" data-el="' + e + '" aria-label="' + C.EL_TH[e] + ' ' + lab + ' (แตะเพื่อเปลี่ยน)">' + C.EL_TH[e] + ' <span class="hz small">' + e + '</span><b>' + lab + '</b></button>';
+    }).join('');
+    return '<main class="page">' +
+      '<header class="hero hero-in hero-lg"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><div class="ht"><h1>ปฏิทินปาจื่อ</h1><span class="hz tagz">八字</span></div><div class="sub">ดูดวงรายวันเป็นภาษาไทยที่เข้าใจง่าย<br>ใส่วันเกิดครั้งเดียว ดูได้ทุกวัน</div></header>' +
+      '<div class="card form">' +
+      '<div class="frow"><label class="lb" for="dob">วันเกิด</label><div class="fctl"><div class="inrow"><input id="dob" class="in" type="text" inputmode="numeric" autocomplete="off" maxlength="10" value="' + esc(d.dob) + '" placeholder="วว/ดด/ปปปป"><span class="pickbtn"><span aria-hidden="true">เลือก</span><input id="dobpick" type="date" min="1900-01-01" max="2100-12-31" value="' + isoDate(d) + '" aria-label="เลือกวันเกิดจากปฏิทิน" data-act="pick"></span></div>' +
+      '<div class="segc"><button type="button" class="sg' + (!d.be ? ' on' : '') + '" data-act="cal" data-v="ce">ค.ศ.</button><button type="button" class="sg' + (d.be ? ' on' : '') + '" data-act="cal" data-v="be">พ.ศ.</button></div></div></div>' +
+      '<div class="frow"><label class="lb" for="tob">เวลาเกิด</label><div class="fctl"><div class="inrow"><input id="tob" class="in" type="text" inputmode="numeric" autocomplete="off" maxlength="5" value="' + esc(d.tob) + '" placeholder="ชช:นน"' + (d.unk ? ' disabled' : '') + '><span class="pickbtn' + (d.unk ? ' dis' : '') + '"><span aria-hidden="true">เลือก</span><input id="tobpick" type="time" value="' + isoTime(d) + '" aria-label="เลือกเวลาเกิด"' + (d.unk ? ' disabled' : '') + ' data-act="pick"></span></div>' +
+      '<label class="chk"><input id="unk" type="checkbox"' + (d.unk ? ' checked' : '') + ' data-act="unk"><span>ไม่ทราบ<br>เวลาเกิด</span></label></div></div>' +
+      '<div class="frow"><span class="lb">เพศ</span><div class="fctl"><div class="segc" style="flex:1"><button type="button" class="sg' + (d.gender === 'F' ? ' on' : '') + '" data-act="gender" data-v="F">หญิง</button><button type="button" class="sg' + (d.gender === 'M' ? ' on' : '') + '" data-act="gender" data-v="M">ชาย</button></div></div></div>' +
+      '<div class="panel"><div class="rowc"><b class="ph">ธาตุที่ชอบ</b><div class="segc"><button type="button" class="sg' + (d.prefMode === 'auto' ? ' on' : '') + '" data-act="prefmode" data-v="auto">ให้แอปเลือก</button><button type="button" class="sg' + (d.prefMode === 'manual' ? ' on' : '') + '" data-act="prefmode" data-v="manual">กรอกเอง</button></div></div>' +
+      (d.prefMode === 'manual' ? '<div class="elrow">' + chips + '</div><span class="small">แตะธาตุเพื่อสลับ: กลาง → ชอบ → ไม่ชอบ</span>' : '<span class="small">แอปเลือกจากสัดส่วนพลังในดวง · ถ้ามีผลจากเว็บอ้างอิง ให้เลือก กรอกเอง</span>') + '</div>' +
+      '<details class="adv"' + (d.sect23 ? ' open' : '') + '><summary>ตั้งค่าขั้นสูง</summary><label class="chk"><input id="sect" type="checkbox"' + (d.sect23 ? ' checked' : '') + '>เริ่มวันใหม่ตอน 23:00 (ไม่เลือก = เที่ยงคืน)</label><span class="small">ยังไม่ปรับเวลาตามสถานที่เกิด</span></details>' +
+      (state.err ? '<div class="err" role="alert">' + esc(state.err) + '</div>' : '') +
+      '<button type="button" class="cta" data-act="submit">คำนวณดวง <span aria-hidden="true">→</span></button></div>' + DISCLAIMER + '</main>';
+  }
+
+  function readForm() {
+    var g = function (id) { return document.getElementById(id); };
+    if (g('dob')) state.draft.dob = g('dob').value;
+    if (g('tob')) state.draft.tob = g('tob').value;
+    if (g('unk')) state.draft.unk = g('unk').checked;
+    if (g('sect')) state.draft.sect23 = g('sect').checked;
+  }
+
+  function submitForm() {
+    readForm();
+    var d = state.draft;
+    var pd = parseDob(d.dob, d.be);
+    if (!pd) { state.err = 'กรอกวันเกิดเป็นตัวเลข 8 หลัก (วันเดือนปี) หรือกดเลือกจากปฏิทิน'; return render(); }
+    var day = pd.d, mon = pd.m, yr = pd.y;
+    if (!C.validDate(yr, mon, day)) { state.err = 'วันเกิดนี้ไม่ถูกต้อง (รองรับปี ค.ศ. 1900–2100) ตรวจสอบว่าเลือก ค.ศ./พ.ศ. ถูกต้องหรือไม่'; return render(); }
+    var hh = 12, mm = 0;
+    if (!d.unk) {
+      var pt = parseTob(d.tob);
+      if (!pt) { state.err = 'กรอกเวลาเกิดเป็นตัวเลข 4 หลัก เช่น 0857 หรือกดเลือกเวลา หรือเลือก ไม่ทราบเวลาเกิด'; return render(); }
+      hh = pt.h; mm = pt.m;
+    }
+    var prof = { y: yr, m: mon, d: day, hh: hh, mm: mm, unknownTime: d.unk, gender: d.gender, sect23: d.sect23, prefMode: d.prefMode, manual: d.manual };
+    try { C.buildNatal(prof, new Date()); } catch (e) { state.err = 'คำนวณดวงไม่สำเร็จ ลองตรวจสอบวันและเวลาอีกครั้ง'; return render(); }
+    state.profile = prof; state.err = ''; saveProfile(prof); buildNatal();
+    state.sel = todayObj(); state.mon = { y: state.sel.y, m: state.sel.m };
+    location.hash = '#day';
+    render();
+  }
+
+  // ---------- chart view ----------
+  function radar(n) {
+    var cx = 163, cy = 135, R = 84;
+    var ang = [-90, -18, 54, 126, 198].map(function (a) { return a * Math.PI / 180; });
+    function pt(i, f) { return [cx + R * f * Math.cos(ang[i]), cy + R * f * Math.sin(ang[i])]; }
+    function fmt(a) { return a[0].toFixed(1) + ',' + a[1].toFixed(1); }
+    function poly(f) { return [0, 1, 2, 3, 4].map(function (i) { return fmt(pt(i, f)); }).join(' '); }
+    var order = C.STRUCT_ORDER;
+    var dataPts = order.map(function (s, i) { return pt(i, Math.min(1, n.structs[s].pct / 50)); });
+    var lab = [[163, 18, 'middle'], [252, 104, 'start'], [218, 222, 'start'], [108, 222, 'end'], [74, 104, 'end']];
+    var out = '<svg viewBox="0 0 326 250" width="100%" role="img" aria-label="กราฟ 5 โครงสร้างพลังในดวง: ' +
+      order.map(function (s) { return C.EL_TH[n.structs[s].el] + ' ' + p0(n.structs[s].pct) + ' เปอร์เซ็นต์'; }).join(', ') + '" class="radar">';
+    out += '<defs><linearGradient id="radarFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8ce6" stop-opacity="0.5"/><stop offset="1" stop-color="#cdbdf4" stop-opacity="0.6"/></linearGradient></defs>';
+    out += '<polygon class="ring0" points="' + poly(1) + '"/>';
+    [0.75, 0.5, 0.25].forEach(function (f) { out += '<polygon class="ring" points="' + poly(f) + '"/>'; });
+    for (var i = 0; i < 5; i++) out += '<line class="ring" x1="163" y1="135" x2="' + pt(i, 1)[0].toFixed(1) + '" y2="' + pt(i, 1)[1].toFixed(1) + '"/>';
+    out += '<polygon class="data" points="' + dataPts.map(fmt).join(' ') + '"/>';
+    dataPts.forEach(function (p) { out += '<circle class="dot" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4.5"/>'; });
+    order.forEach(function (s, i) {
+      var st = n.structs[s], fav = n.prefs.fav.indexOf(st.el) >= 0 ? ' fav' : (n.prefs.unfav.indexOf(st.el) >= 0 ? ' unf' : '');
+      out += '<text class="rl' + fav + '" x="' + lab[i][0] + '" y="' + lab[i][1] + '" text-anchor="' + lab[i][2] + '">' + C.STRUCT_TH[s] + '</text>';
+      out += '<text class="rv' + fav + '" x="' + lab[i][0] + '" y="' + (lab[i][1] + 16) + '" text-anchor="' + lab[i][2] + '">' + C.EL_TH[st.el] + ' · ' + p0(st.pct) + '%</text>';
+    });
+    return out + '</svg>';
+  }
+
+  function compass(n) {
+    var gd = n.guaDir, at = {};
+    ['fuWei', 'shengQi', 'tianYi', 'yanNian', 'jueMing', 'wuGui', 'liuSha', 'huoHai'].forEach(function (k) { at[gd[k]] = k; });
+    var STAR = {
+      fuWei: ['ทิศประจำตัว พัฒนาตน', 'g'], shengQi: ['ทรัพย์ โอกาส', 'gs'], tianYi: ['สุขภาพ ผู้อุปถัมภ์', 'gs'], yanNian: ['ความสัมพันธ์ ความมั่นคง', 'g'],
+      jueMing: ['เสียหายหนัก ควรเลี่ยง', 'bds'], wuGui: ['คนก่อกวน เรื่องกวนใจ', 'bd'], liuSha: ['ทะเลาะ ปัญหาความสัมพันธ์', 'bd'], huoHai: ['อุปสรรค เรื่องกวนใจ', 'bd']
+    };
+    var cells = ['NW', 'N', 'NE', 'W', 'C', 'E', 'SW', 'S', 'SE'].map(function (dir) {
+      if (dir === 'C') return '<div class="cell ctr"><b>กั๋ว ' + n.gua + '</b></div>';
+      var s = STAR[at[dir]];
+      return '<div class="cell ' + s[1] + '"><b>' + C.DIR_TH[dir] + '</b>' + s[0] + '</div>';
+    }).join('');
+    return '<div class="g3">' + cells + '</div>';
+  }
+
+  function viewChart() {
+    var n = state.natal, p = n.pil;
+    var cols = ['hour', 'day', 'month', 'year'].map(function (k) {
+      var pl = p[k];
+      var mean = { year: 'ครอบครัว', month: 'งาน', day: 'ตัวคุณ', hour: 'อนาคต' }[k];
+      if (!pl) return '<div class="col"><span class="small b">' + C.PNAME[k] + '</span><span class="mean">' + mean + '</span><span class="small">ไม่ทราบเวลาเกิด</span></div>';
+      var s = pl[0], b = pl[1], me = k === 'day';
+      var sg = me ? 'ธาตุหลัก' : C.GOD_TH[C.tenGod(n.dm, s)];
+      var bg = C.GOD_TH[C.tenGod(n.dm, C.HIDDEN[b][0])];
+      return '<div class="col' + (me ? ' me' : '') + '"><span class="small b">' + C.PNAME[k] + '</span><span class="mean">' + mean + '</span><span class="hanzi">' + hzc(s) + '</span><span class="xs">' + stemLabel(s) + '</span><span class="chip' + (me ? ' chip-on' : '') + '">' + sg + '</span><span class="dash"></span><span class="hanzi">' + hzc(b) + '</span><span class="xs">' + C.ANIMAL_TH[b] + '</span><span class="xs">' + C.branchTh(b) + '</span><span class="chip">' + bg + '</span></div>';
+    }).join('');
+    var favChips = n.prefs.fav.map(function (e, i) { return '<span class="pchip">' + (i + 1) + ' ' + C.EL_TH[e] + ' <span class="hz small">' + e + '</span></span>'; }).join('') || '<span class="small">ไม่ระบุ</span>';
+    var unfChips = n.prefs.unfav.map(function (e, i) { return '<span class="pchip warn">' + (i + 1) + ' ' + C.EL_TH[e] + ' <span class="hz small">' + e + '</span></span>'; }).join('') || '<span class="small">ไม่ระบุ</span>';
+    var gods = C.GODS.slice().sort(function (a, b) { return n.pct[b] - n.pct[a]; });
+    var bars = gods.map(function (g) {
+      var v = n.pct[g], el = n.structs[C.GOD_STRUCT[g]].el, sc = n.prefs.fav.indexOf(el) >= 0 ? 't-fav' : (n.prefs.unfav.indexOf(el) >= 0 ? 't-unf' : '');
+      return '<div class="brow"><span class="' + sc + '">' + C.GOD_TH[g] + ' <span class="hz small">' + g + '</span></span><div class="bar"><i style="width:' + Math.min(100, v / 30 * 100).toFixed(1) + '%"></i></div><span class="bv">' + p0(v) + '%</span></div>';
+    }).join('');
+    var luck = '';
+    if (n.luck && n.luck.cycles.length) {
+      var cur = Math.max(0, n.luck.current), st = Math.max(0, Math.min(cur - 1, n.luck.cycles.length - 4));
+      luck = '<div class="grid4">' + n.luck.cycles.slice(st, st + 4).map(function (c, i) {
+        var on = (st + i) === n.luck.current;
+        return '<div class="col' + (on ? ' me' : '') + '">' + (on ? '<span class="chip chip-on">ตอนนี้</span>' : '') + '<span class="small b">อายุ ' + c.ageY + '</span><span class="hz lz">' + hzc(c.gz) + '</span><span class="xs">' + stemLabel(c.gz[0]) + ' · ' + C.ZODIAC_TH[c.gz[1]] + '</span><span class="small">เริ่ม ' + TH_MON[c.startMonth - 1] + ' ' + (c.startYear + 543) + '</span></div>';
+      }).join('') + '</div>';
+    }
+    return '<main class="page">' +
+      '<header class="hero hero-lg"><div class="ht"><h1>ดวงของฉัน</h1><span class="hz tagz">命盤</span></div><div class="sub">' + profileLine() + '</div>' +
+      '<div class="badges"><span class="badge el-badge el-' + ELC[C.elOfChar(n.dm)] + '">ธาตุของคุณ: ' + stemLabel(n.dm) + ' <span class="hz">' + n.dm + '</span></span><span class="badge warn">พลังตัวเอง: ' + n.strength.label + '</span></div></header>' +
+      '<div class="stackv">' +
+      '<section class="card"><h2 class="h2">เสาทั้งสี่ <span class="small hz">四柱</span></h2><div class="grid4">' + cols + '</div></section>' +
+      '<section class="card"><h2 class="h2">พลังที่เด่นในดวง <span class="small">5 โครงสร้าง</span></h2>' + radar(n) + '<span class="small"><b class="t-fav">สีน้ำเงิน</b> = ธาตุที่ชอบ · <b class="t-unf">สีส้ม</b> = ธาตุที่ไม่ชอบ · สีเทา = กลาง</span><div class="sepl"></div><b>สัดส่วน 10 บทบาท</b><div class="bars">' + bars + '</div><span class="small">ปัดเป็นจำนวนเต็ม รวมอาจไม่ถึง 100</span></section>' +
+      '<section class="card"><h2 class="h2">ทิศส่วนตัวของคุณ <span class="small">กั๋ว ' + n.gua + '</span></h2>' + compass(n) + '<span class="small">ฟ้า = ทิศดี · พีช = ทิศที่ควรเลี่ยง<br>กั๋ว = เลขประจำตัวจากปีเกิดและเพศ<br>มี 8 แบบ (1–4, 6–9) แต่ละแบบมีทิศดี-ร้ายต่างกัน</span></section>' +
+      (luck ? '<section class="card"><h2 class="h2">ช่วงวัยจร 10 ปี <span class="small hz">大運</span></h2>' + luck + '<span class="small">เว็บอื่นอาจแสดงปีเริ่มต่างกันเล็กน้อย</span></section>' : '') +
+      DISCLAIMER + '</div></main>';
+  }
+
+  // ---------- day view ----------
+  function viewDay() {
+    var n = state.natal, s = state.sel;
+    var tp = C.dayPillars(s.y, s.m, s.d);
+    var f = C.analyzeDay(natalNat(), tp);
+    var ex = C.explainDay(n, tp, f);
+    var t = todayObj();
+    var isToday = t.y === s.y && t.m === s.m && t.d === s.d;
+    function pc(label, pil, on) {
+      return '<div class="mini' + (on ? ' on' : '') + '"><span class="l1"><span class="small">' + label + '</span> <span class="hz mz">' + pil + '</span></span><span class="xs">' + stemLabel(pil[0]) + ' · ' + C.ANIMAL_TH[pil[1]] + '</span></div>';
+    }
+    var cmp = ['hour', 'day', 'month', 'year'].filter(function (k) { return n.pil[k]; }).map(function (k) {
+      var tg = ex.tags[k];
+      return '<div class="mini"><span class="small">' + C.PNAME[k] + ' · ' + C.ANIMAL_TH[n.pil[k][1]] + '</span><span class="hz cz">' + n.pil[k] + '</span><span class="tg ' + (tg.k === 'none' ? 'none' : 'rt-' + tg.k) + '">' + tg.t + '</span></div>';
+    }).join('');
+    var RT = C.RATE_TH;
+    var scale = ['best', 'good', 'mid', 'care'].map(function (r) {
+      var on = r === ex.rate;
+      return '<div class="rs"><span class="rseg rt-' + r + (on ? ' on' : '') + '"></span><span class="rl2' + (on ? ' on' : '') + '">' + RT[r] + '</span></div>';
+    }).join('');
+    var traceHtml = traceBlock;
+    var rows = function (arr, w) { return arr.map(function (r) { return '<div class="row"><b' + (w ? ' style="flex-basis:' + w + 'px"' : '') + '>' + (r.tone ? '<i class="dotk rt-' + r.tone + '"></i>' : '') + r.k + '</b><span>' + r.v + '</span></div>'; }).join(''); };
+    var topicsHtml = '<div class="tl3">' + ex.topics.map(function (t) {
+      var rk = t.stars >= 5 ? 'best' : t.stars === 4 ? 'good' : t.stars === 3 ? 'mid' : 'care';
+      return '<div class="trow3 m-' + rk + '"><b>' + t.k + '</b><div class="bar1" role="img" aria-label="' + t.k + ' ' + t.stars + ' จาก 5"><i style="width:' + (t.stars * 20) + '%"></i></div></div>';
+    }).join('') + '</div><details class="trace"><summary class="lnk">ดูเหตุผล</summary><ul>' + ex.topics.map(function (t) { return '<li><b>' + t.k + '</b> ' + esc(t.why) + '</li>'; }).join('') + '</ul></details>';
+    var b3 = ex.b3.map(function (b) { var kd = b.k && b.k !== 'info'; return '<div class="bl' + (kd ? ' rt-' + b.k : '') + '"><b>' + (kd ? '<span class="kt">' + RT[b.k] + '</span>' : '') + b.t + '</b><br>' + b.d + (b.c ? '<br><span class="small why">' + b.c + '</span>' : '') + '</div>'; }).join('');
+    var ANG = { N: 0, NE: 45, E: 90, SE: 135, S: 180, SW: 225, W: 270, NW: 315 };
+    function zchip(z, rt) { return '<span class="zchip rt-' + rt + (z.mine ? ' mine' : '') + '"><b>' + z.n + '</b><i>' + z.a + '</i>' + (z.mine ? '<em>ปีคุณ</em>' : '') + '</span>'; }
+    function zgroup(label, rt, list) { return list.length ? '<div class="zg"><div class="zl"><i class="dotk rt-' + rt + '"></i>' + label + '</div><div class="zc">' + list.join('') + '</div></div>' : ''; }
+    var Z = ex.zodiac;
+    var zodiacHtml = zgroup('ปีที่ชงวันนี้', 'care', [zchip(Z.chong, 'care')]) +
+      (Z.triple ? '<div class="ztri rt-care">สัตว์ 3 ตัวมารวมกัน: <b>' + Z.triple + '</b></div>' : '') +
+      zgroup('คนปีที่เข้ากับวันนี้', 'good', Z.good.map(function (z) { return zchip(z, 'good'); })) +
+      zgroup('คนปีที่ควรระวัง', 'care', Z.care.map(function (z) { return zchip(z, 'care'); })) +
+      '<span class="small">ใช้ดูคนรอบตัว ไม่ได้ตัดสินคนจากปีเกิด</span>';
+    var DTAG = { 'ทิศนำโชคเรื่องเงิน': 'โชคเรื่องเงิน', 'ทิศนำความสุขสบาย': 'สุขสบาย', 'ทิศอธิษฐาน': 'อธิษฐาน', 'ทิศทรัพย์ของคุณ': 'ทรัพย์ของคุณ', 'ทิศไม่ดีของวันนี้': 'ไม่ดีวันนี้', 'ทิศไม่ดีของคุณ': 'ไม่ดีกับคุณ' };
+    var gm = {}, go = [], bm = {}, bo = [];
+    ex.dir4.forEach(function (r) {
+      var tag = DTAG[r.k] || r.k.replace(/^ทิศ/, ''), good = r.tone === 'best', mp2 = good ? gm : bm, od = good ? go : bo;
+      r.codes.forEach(function (cd) { if (!mp2[cd]) { mp2[cd] = []; od.push(cd); } mp2[cd].push(tag); });
+    });
+    go = go.filter(function (cd) { if (bm[cd]) { bm[cd] = bm[cd].concat(gm[cd]); return false; } return true; });
+    function drows(order, map, rt) {
+      return order.map(function (cd) {
+        return '<div class="drow rt-' + rt + '"><span class="arr" style="transform:rotate(' + ANG[cd] + 'deg)">↑</span><span class="dname">' + C.DIR_TH[cd] + '</span><span class="dtags">' + map[cd].map(function (t) { return '<span class="dtag">' + t + '</span>'; }).join('') + '</span></div>';
+      }).join('');
+    }
+    var dirsHtml = '<div class="dg">' + drows(go, gm, 'good') + drows(bo, bm, 'care') + '</div>';
+    function cgroup(title, cls, list, avoid) {
+      return '<div class="cg"><span class="chiph ' + cls + '">' + title + '</span><div class="sws">' + list.map(function (c) { return '<div class="sw' + (avoid ? ' avoid' : '') + '"><span class="dotc" style="background:' + c.h + '"></span>' + c.n + '</div>'; }).join('') + '</div></div>';
+    }
+    var chipsHtml = ex.chips && ex.chips.length ? '<div class="tgs">' + ex.chips.map(function (c2) { return '<span class="tgc rt-' + c2.tone + '">' + c2.t + '</span>'; }).join('') + '</div>' : '';
+    function lst(arr, fb) { return '<span class="lst">' + (arr && arr.length ? arr : [fb]).map(function (x) { return '<span class="ln">' + x + '</span>'; }).join('') + '</span>'; }
+    var daRows = '<div class="row"><b><i class="dotk rt-best"></i>แนะนำให้ทำ</b>' + lst(ex.doList, ex.doText) + '</div><div class="row"><b><i class="dotk rt-care"></i>ควรเลี่ยง</b>' + lst(ex.avoidList, ex.avoidText) + '</div>';
+    var nowH = new Date().getHours(), curIdx = Math.floor((nowH + 1) / 2) % 12;
+    var hoursHtml = '<div class="mgrid">' + ex.hours.map(function (h, i) {
+      return '<div class="mt rt-' + h.rate + (isToday && i === curIdx ? ' t' : '') + '" aria-label="ยาม' + C.ANIMAL_TH[h.branch] + ' ' + h.start + ' ถึง ' + h.end + ' ระดับ ' + RT[h.rate] + '"><b>' + h.label + '</b><span>' + C.ANIMAL_TH[h.branch] + '</span></div>';
+    }).join('') + '</div>';
+    var bestH = ex.hours.filter(function (h) { return h.rate === 'best'; }), bestLab = 'ดีมาก';
+    if (!bestH.length) { bestH = ex.hours.filter(function (h) { return h.rate === 'good'; }); bestLab = 'ดี'; }
+    var careH = ex.hours.filter(function (h) { return h.rate === 'care'; });
+    function hl(list) { return '<span class="lst">' + list.map(function (h) { return '<span class="ln">' + h.start + '–' + h.end + ' น. · ยาม' + C.ANIMAL_TH[h.branch] + '</span>'; }).join('') + '</span>'; }
+    hoursHtml += (bestH.length ? '<div class="row"><b><i class="dotk rt-' + (bestLab === 'ดีมาก' ? 'best' : 'good') + '"></i>ช่วง' + bestLab + '</b>' + hl(bestH) + '</div>' : '') +
+      (careH.length ? '<div class="row"><b><i class="dotk rt-care"></i>ช่วงระวัง</b>' + hl(careH) + '</div>' : '') +
+      '<span class="small">ยามคือช่วง 2 ชั่วโมง ดูจากเสาแต่ละยามเทียบกับดวงคุณ</span>';
+    var numsHtml = ex.numbers && ex.numbers.length ? '<div class="nums"><span class="b">เลขเสริมพลัง</span><div class="nrow">' + ex.numbers.map(function (g) {
+      return '<span class="ng"><i class="el-' + ELC[g.el] + '">' + C.EL_TH[g.el] + '</i>' + g.n.map(function (v) { return '<b class="nb">' + v + '</b>'; }).join('') + '</span>';
+    }).join('') + '</div><span class="small">เลขตามธาตุที่ชอบ (河圖)</span></div>' : '';
+    var al = ex.almanac;
+    function alRow(rt, label, arr) { return '<div class="row"><b style="flex-basis:116px"><i class="dotk rt-' + rt + '"></i>' + label + '</b><span>' + (arr.length ? arr.join(' · ') : '—') + '</span></div>'; }
+    var almHtml = al ? alRow('best', 'เหมาะ', al.yi) + alRow('care', 'ไม่เหมาะ', al.ji) + (al.moved.length ? alRow('mid', 'ไม่เหมาะกับคุณ', al.moved) : '') +
+      '<span class="small">ปฏิทินจีนทั่วไปของวัน ไม่ได้ดูดวงเฉพาะคุณ' + (al.moved.length ? '<br>ข้อที่ปฏิทินว่าเหมาะ แต่ขัดกับดวงคุณวันนี้ อยู่แถว "ไม่เหมาะกับคุณ"' : '') + '</span>' : '';
+    var col = ex.colors, hasPref = n.prefs.fav.length || n.prefs.unfav.length;
+    var colorsHtml = hasPref ?
+      (col.emph.length ? cgroup('ควรใช้', 'rt-best', col.emph, false) : '') +
+      (col.ok.length ? cgroup('ใช้ได้', '', col.ok, false) : '') +
+      (col.avoid.length ? cgroup('ควรเลี่ยง', 'rt-care', col.avoid, true) : '') +
+      '<span class="small">ใช้กับเสื้อผ้า กระเป๋า หรือพื้นหลังหน้าจอ</span>' :
+      '<p>ดวงของคุณค่อนข้างสมดุล ยังไม่มีธาตุที่ต้องเลี่ยงเป็นพิเศษ ถ้าต้องการสีมงคลให้ไปที่ กรอกดวง แล้วเลือกกรอกธาตุที่ชอบเอง</p>';
+    return '<main class="page">' +
+      '<header class="hero hero-day"><div class="nav"><button type="button" class="rb" aria-label="วันก่อนหน้า" data-act="dayshift" data-v="-1">‹</button>' +
+      '<div class="ct"><span class="datepick"><span class="dt">' + dateTh(s.y, s.m, s.d, true) + ' <span class="caret" aria-hidden="true">▾</span></span><input id="jump" class="jumpin" type="date" min="1900-01-01" max="2100-12-31" value="' + s.y + '-' + pad(s.m) + '-' + pad(s.d) + '" aria-label="เลือกวันที่" data-act="pick"></span>' +
+      '<div class="sub2"><span class="subt">ดวง: ' + profileLine() + '</span>' + (isToday ? '' : '<button type="button" class="tbtn" data-act="today">กลับวันนี้</button>') + '</div></div>' +
+      '<button type="button" class="rb" aria-label="วันถัดไป" data-act="dayshift" data-v="1">›</button></div>' +
+      '<div class="trio">' + pc('วัน', tp.day, true) + pc('เดือน', tp.month, false) + pc('ปี', tp.year, false) + '</div></header>' +
+      '<div class="stackv stackd">' +
+      card1(ex.rate, RT[ex.rate], ex.summary,
+        chipsHtml + daRows +
+        '<span class="small why">' + ex.why + '</span>' + traceHtml(['ตามปฏิทินจีน วันนี้คือวัน' + ex.officer.th + ' (' + ex.officer.han + ') ' + ex.officer.desc].concat(ex.trace), ex.refs) +
+        '<div class="cmpin"><span class="b">เทียบกับเสาในดวงคุณ</span><div class="cmp">' + cmp + '</div></div>') +
+      sec(1, 'พลังรายด้านของวัน', topicsHtml) +
+      sec(2, 'พลังวันนี้ที่จะเจอ', b3) +
+      sec(3, 'ชง / สมพงศ์', zodiacHtml) +
+      sec(4, 'ยามดี–ยามระวัง', hoursHtml) +
+      sec(5, 'ทิศโชคลาภ', dirsHtml, 'tight') +
+      sec(6, 'ปฏิทินจีนของวัน', almHtml) +
+      sec(7, 'สีและเลขมงคล', colorsHtml + numsHtml) +
+      DISCLAIMER + '</div></main>';
+  }
+
+  function refItems(refs) {
+    return (refs || []).map(function (r) {
+      if (r.note) return '<li class="ref note">' + esc(r.t) + '</li>';
+      return '<li class="ref"><span class="rf">ตำรา</span> <b>' + esc(r.src) + '</b> · ' + esc(r.sec) + ' <span class="small">(' + esc(r.via) + ')</span><br>' + esc(r.t) + '</li>';
+    }).join('');
+  }
+  function traceBlock(lines, refs) {
+    return (lines.length || (refs && refs.length)) ? '<details class="trace"><summary class="lnk">ดูเหตุผล</summary><ul>' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + refItems(refs) + '</ul></details>' : '';
+  }
+  function topicsBlock(list) {
+    return '<div class="tl3">' + list.map(function (tp) {
+      var rk = tp.stars >= 5 ? 'best' : tp.stars === 4 ? 'good' : tp.stars === 3 ? 'mid' : 'care';
+      return '<div class="trow3 m-' + rk + '"><b>' + tp.k + '</b><div class="bar1" role="img" aria-label="' + tp.k + ' ' + tp.stars + ' จาก 5"><i style="width:' + (tp.stars * 20) + '%"></i></div></div>';
+    }).join('') + '</div><details class="trace"><summary class="lnk">ดูเหตุผล</summary><ul>' + list.map(function (tp) { return '<li><b>' + tp.k + '</b> ' + esc(tp.why) + '</li>'; }).join('') + '</ul></details>';
+  }
+
+  // ---------- month view ----------
+  function viewMonth() {
+    var n = state.natal, mo = state.mon, RT = C.RATE_TH;
+    var lv = C.monthLevels(n, mo.y, mo.m);
+    var mp = C.dayPillars(mo.y, mo.m, 15);
+    var first = new Date(mo.y, mo.m - 1, 1).getDay();
+    var t = todayObj();
+    var curMonth = t.y === mo.y && t.m === mo.m;
+    var cells = '';
+    for (var i = 0; i < first; i++) cells += '<span></span>';
+    lv.forEach(function (x) {
+      var isT = t.y === mo.y && t.m === mo.m && t.d === x.d;
+      var st = C.STEM_TH[x.gz[0]], an = C.ANIMAL_TH[x.gz[1]];
+      cells += '<button type="button" class="c rt-' + x.rate + (isT ? ' t' : '') + '" data-act="pickday" data-d="' + x.d + '" aria-label="' + x.d + ' ' + TH_MON_FULL[mo.m - 1] + ' ระดับ ' + RT[x.rate] + ' วัน' + st + an + '"><b>' + x.d + '</b><i>' + st + '</i><i>' + an + '</i></button>';
+    });
+    var care = lv.filter(function (x) { return x.rate === 'care'; });
+    var list = care.map(function (x) {
+      var why = [];
+      if (x.tkdc.length) why.push('ชนหนักกับเสา' + x.tkdc.map(function (p) { return C.PNAME[p]; }).join('/'));
+      if (x.xingComplete) why.push(x.xingComplete.split('').map(function (c) { return C.ANIMAL_TH[c]; }).join('–') + ' กระทบกัน');
+      return '<div class="row one"><b class="dl"><i class="dotk rt-care"></i>' + x.d + ' ' + TH_MON[mo.m - 1] + '</b><span>' + why.map(function (w) { return '<span class="ln">' + w + '</span>'; }).join('') + '</span></div>';
+    }).join('');
+    var em = C.explainMonth(n, mo.y, mo.m);
+    var counts = ['best', 'good', 'mid', 'care'].map(function (r) { return '<span class="cn rt-' + r + '"><b>' + lv.filter(function (x) { return x.rate === r; }).length + '</b> ' + RT[r] + '</span>'; }).join('');
+    var overview = '<section class="card"><h2 class="h2">ภาพรวมของเดือน</h2><div class="band rt-' + em.rate + '"><span class="big">' + RT[em.rate] + '</span><span class="sm">' + em.summary + '</span></div>' +
+      '<div class="cnts">' + counts + '</div>' +
+      daRowsHtml(em.doList, em.doText, em.avoidList, em.avoidText) +
+      '<span class="small why">' + em.why + '</span>' + traceBlock(em.trace, em.refs) + topicsBlock(em.topics) + '</section>';
+    var DEF = { best: 'ไม่มีอะไรชน และมีตัวช่วย', good: 'ไม่มีอะไรชน', mid: 'มีการชนหรือกระทบบางส่วน', care: 'ชนกับดวงคุณโดยตรง หรือสัตว์ 3 ตัวกระทบกัน' };
+    var legend = ['best', 'good', 'mid', 'care'].map(function (r) { return '<div class="lgrow"><i class="dotk rt-' + r + '"></i><b>' + RT[r] + '</b> ' + DEF[r] + '</div>'; }).join('') + '<div class="lgrow"><i class="dotk tdot"></i><b>วันนี้</b> กรอบเข้ม</div>';
+    return '<main class="page">' +
+      '<header class="hero hero-day"><div class="nav"><button type="button" class="rb" aria-label="เดือนก่อนหน้า" data-act="monthshift" data-v="-1">‹</button>' +
+      '<div class="ct"><div class="dt">' + TH_MON_FULL[mo.m - 1] + ' ' + (mo.y + 543) + '</div>' +
+      '<div class="sub2"><span class="subt">ดวง: ' + profileLine() + '</span>' + (curMonth ? '' : '<button type="button" class="tbtn" data-act="thismonth">กลับเดือนนี้</button>') + '</div></div>' +
+      '<button type="button" class="rb" aria-label="เดือนถัดไป" data-act="monthshift" data-v="1">›</button></div>' +
+      '<div class="trio">' + miniP('เดือน', mp.month, true) + miniP('ปี', mp.year, false) + '</div></header>' +
+      '<div class="stackv"><section class="card first"><div class="dow"><span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span></div>' +
+      '<div class="cal">' + cells + '</div></section>' +
+      '<section class="card"><h2 class="h2">วันที่ควรระวังเดือนนี้</h2>' + (list || '<p>เดือนนี้ไม่มีวันที่ต้องระวังเป็นพิเศษ</p>') +
+      '</section>' + overview +
+      '<section class="card"><h2 class="h2">ความหมายของสี</h2><div class="legend">' + legend + '</div><span class="small">เกณฑ์ตัวอย่าง · แตะวันที่เพื่อดูรายละเอียด</span></section>' +
+      DISCLAIMER + '</div></main>';
+  }
+
+  // ---------- year view ----------
+  function viewYear() {
+    var n = state.natal, y = state.yr, RT = C.RATE_TH;
+    var ex = C.explainYear(n, y);
+    var t = todayObj(), isCur = y === C.baziYearOf(t.y, t.m, t.d);
+    var rg = ex.range, yp = ex.yearPillar;
+    var fmt = function (o) { return o.d + ' ' + TH_MON[o.m - 1] + ' ' + (o.y + 543); };
+    var scale = ['best', 'good', 'mid', 'care'].map(function (r) {
+      var on = r === ex.rate;
+      return '<div class="rs"><span class="rseg rt-' + r + (on ? ' on' : '') + '"></span><span class="rl2' + (on ? ' on' : '') + '">' + RT[r] + '</span></div>';
+    }).join('');
+    var cmp = ['hour', 'day', 'month', 'year'].filter(function (k) { return n.pil[k]; }).map(function (k) {
+      var tg = ex.tags[k];
+      return '<div class="mini"><span class="small">' + C.PNAME[k] + ' · ' + C.ANIMAL_TH[n.pil[k][1]] + '</span><span class="hz cz">' + n.pil[k] + '</span><span class="tg ' + (tg.k === 'none' ? 'none' : 'rt-' + tg.k) + '">' + tg.t + '</span></div>';
+    }).join('');
+    var trace = traceBlock(ex.trace, ex.refs);
+    var topics = '<div class="tl3">' + ex.topics.map(function (tp) {
+      var rk = tp.stars >= 5 ? 'best' : tp.stars === 4 ? 'good' : tp.stars === 3 ? 'mid' : 'care';
+      return '<div class="trow3 m-' + rk + '"><b>' + tp.k + '</b><div class="bar1" role="img" aria-label="' + tp.k + ' ' + tp.stars + ' จาก 5"><i style="width:' + (tp.stars * 20) + '%"></i></div></div>';
+    }).join('') + '</div><details class="trace"><summary class="lnk">ดูเหตุผล</summary><ul>' + ex.topics.map(function (tp) { return '<li><b>' + tp.k + '</b> ' + esc(tp.why) + '</li>'; }).join('') + '</ul></details>';
+    var tiles = '<div class="mgrid">' + ex.months.map(function (m) {
+      var isNow = isCur && t.y === m.gy && t.m === m.gm;
+      return '<button type="button" class="mt rt-' + m.rate + (isNow ? ' t' : '') + '" data-act="pickmonth" data-y="' + m.gy + '" data-m="' + m.gm + '" aria-label="' + TH_MON_FULL[m.gm - 1] + ' ' + (m.gy + 543) + ' ระดับ ' + RT[m.rate] + '"><b>' + TH_MON[m.gm - 1] + '</b><span>' + RT[m.rate] + '</span></button>';
+    }).join('') + '</div>';
+    var names = function (rate) { return ex.months.filter(function (m) { return m.rate === rate; }).map(function (m) { return TH_MON[m.gm - 1]; }).join(' · '); };
+    var bestN = names('best'), careN = names('care');
+    var monthLists = (bestN ? '<div class="row"><b style="flex-basis:108px"><i class="dotk rt-best"></i>เดือนดีมาก</b><span>' + bestN + '</span></div>' : '') +
+      (careN ? '<div class="row"><b style="flex-basis:108px"><i class="dotk rt-care"></i>เดือนที่ระวัง</b><span>' + careN + '</span></div>' : '');
+    var b3 = ex.b3.map(function (b) { var kd = b.k && b.k !== 'info'; return '<div class="bl' + (kd ? ' rt-' + b.k : '') + '"><b>' + (kd ? '<span class="kt">' + RT[b.k] + '</span>' : '') + b.t + '</b><br>' + b.d + (b.c ? '<br><span class="small why">' + b.c + '</span>' : '') + '</div>'; }).join('');
+    var Z = ex.zodiac;
+    function zchip(z, rt) { return '<span class="zchip rt-' + rt + (z.mine ? ' mine' : '') + '"><b>' + z.n + '</b><i>' + z.a + '</i>' + (z.mine ? '<em>ปีคุณ</em>' : '') + '</span>'; }
+    function zgroup(label, rt, list) { return list.length ? '<div class="zg"><div class="zl"><i class="dotk rt-' + rt + '"></i>' + label + '</div><div class="zc">' + list.join('') + '</div></div>' : ''; }
+    var zodiac = zgroup('ปีที่ชงปีนี้', 'care', [zchip(Z.chong, 'care')]) +
+      zgroup('คนปีที่เข้ากับปีนี้', 'good', Z.good.map(function (z) { return zchip(z, 'good'); })) +
+      zgroup('คนปีที่ควรระวัง', 'care', Z.care.map(function (z) { return zchip(z, 'care'); })) +
+      '<span class="small">ใช้ดูคนรอบตัว ไม่ได้ตัดสินคนจากปีเกิด</span>';
+    return '<main class="page">' +
+      '<header class="hero hero-day"><div class="nav"><button type="button" class="rb" aria-label="ปีก่อนหน้า" data-act="yearshift" data-v="-1">‹</button>' +
+      '<div class="ct"><div class="dt">ปี ' + (y + 543) + '</div>' +
+      '<div class="sub2"><span class="subt">ปีปาจื่อ ' + fmt(rg.s) + ' – ' + fmt(rg.e) + '</span>' + (isCur ? '' : '<button type="button" class="tbtn" data-act="thisyear">กลับปีนี้</button>') + '</div></div>' +
+      '<button type="button" class="rb" aria-label="ปีถัดไป" data-act="yearshift" data-v="1">›</button></div>' +
+      '<div class="trio"><div class="mini on" style="flex:1"><span class="l1"><span class="small">ปี</span> <span class="hz mz">' + yp + '</span></span><span class="xs">' + stemLabel(yp[0]) + ' · ' + C.ANIMAL_TH[yp[1]] + ' (ปี' + C.ZODIAC_TH[yp[1]] + ')</span></div></div>' +
+      '</header>' +
+      '<div class="stackv stackd">' +
+      card1(ex.rate, RT[ex.rate], ex.summary,
+        daRowsHtml(ex.doList, ex.doText, ex.avoidList, ex.avoidText) +
+        '<span class="small why">' + ex.why + '</span>' + trace +
+        '<div class="cmpin"><span class="b">เทียบกับเสาในดวงคุณ</span><div class="cmp">' + cmp + '</div></div>') +
+      sec(1, 'พลังรายด้านของปี', topics) +
+      sec(2, 'ภาพรวมรายเดือน', tiles + monthLists + '<span class="small">แต่ละช่องคือเดือนตามปฏิทินจีน เริ่มราววันที่ 4–8 · แตะเพื่อดูรายวัน</span>') +
+      sec(3, 'พลังปีนี้ที่จะเจอ', b3) +
+      sec(4, 'ชง / สมพงศ์', zodiac) +
+      DISCLAIMER + '</div></main>';
+  }
+
+  // ---------- render / events ----------
+  var ROUTES = ['input', 'chart', 'day', 'month', 'year'];
+  function route() {
+    var r = (location.hash || '').replace('#', '');
+    if (ROUTES.indexOf(r) < 0) r = state.natal ? 'day' : 'input';
+    if (!state.natal && r !== 'input') r = 'input';
+    return r;
+  }
+  function render() {
+    var r = route(), html;
+    try {
+      html = r === 'input' ? viewInput() : r === 'chart' ? viewChart() : r === 'day' ? viewDay() : r === 'year' ? viewYear() : viewMonth();
+    } catch (e) {
+      html = '<main class="page"><div class="card" style="margin:24px 16px"><h2 class="h2">เกิดข้อผิดพลาด</h2><p>แสดงผลไม่สำเร็จ ลองกรอกดวงใหม่อีกครั้ง</p></div></main>';
+    }
+    app.innerHTML = html + tabs(r);
+    if (state.lastRoute !== r) window.scrollTo(0, 0);
+    state.lastRoute = r;
+    document.title = { input: 'กรอกดวง', chart: 'ดวงของฉัน', day: 'ผลรายวัน', month: 'ปฏิทินรายเดือน', year: 'ภาพรวมรายปี' }[r] + ' · ปฏิทินปาจื่อ';
+  }
+
+  var H = {
+    cal: function (el) {
+      readForm();
+      var toBe = el.getAttribute('data-v') === 'be';
+      if (toBe !== state.draft.be) {
+        var s = String(state.draft.dob).replace(/\D/g, '');
+        if (s.length === 8) state.draft.dob = s.slice(0, 2) + '/' + s.slice(2, 4) + '/' + (+s.slice(4) + (toBe ? 543 : -543));
+        state.draft.be = toBe;
+      }
+      render();
+    },
+    unk: function () { readForm(); render(); },
+    gender: function (el) { readForm(); state.draft.gender = el.getAttribute('data-v'); render(); },
+    prefmode: function (el) { readForm(); state.draft.prefMode = el.getAttribute('data-v'); render(); },
+    elpref: function (el) {
+      readForm();
+      var e = el.getAttribute('data-el');
+      state.draft.manual[e] = ((state.draft.manual[e] || 0) + 1) % 3;
+      render();
+    },
+    submit: submitForm,
+    pick: function (el) { if (el.showPicker) { try { el.showPicker(); } catch (e) { /* not supported: native control still works */ } } },
+    dayshift: function (el) {
+      var dt = new Date(state.sel.y, state.sel.m - 1, state.sel.d + (+el.getAttribute('data-v')));
+      state.sel = { y: dt.getFullYear(), m: dt.getMonth() + 1, d: dt.getDate() };
+      render();
+    },
+    today: function () { state.sel = todayObj(); render(); },
+    monthshift: function (el) {
+      var dt = new Date(state.mon.y, state.mon.m - 1 + (+el.getAttribute('data-v')), 1);
+      state.mon = { y: dt.getFullYear(), m: dt.getMonth() + 1 };
+      render();
+    },
+    yearshift: function (el) { state.yr += +el.getAttribute('data-v'); render(); },
+    thisyear: function () { var t1 = todayObj(); state.yr = C.baziYearOf(t1.y, t1.m, t1.d); render(); },
+    thismonth: function () { var t2 = todayObj(); state.mon = { y: t2.y, m: t2.m }; render(); },
+    pickmonth: function (el) {
+      state.mon = { y: +el.getAttribute('data-y'), m: +el.getAttribute('data-m') };
+      if (location.hash === '#month') render(); else location.hash = '#month';
+    },
+    pickday: function (el) {
+      state.sel = { y: state.mon.y, m: state.mon.m, d: +el.getAttribute('data-d') };
+      if (location.hash === '#day') render(); else location.hash = '#day';
+    }
+  };
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el) return;
+    var a = el.getAttribute('data-act');
+    if (a === 'unk') return; // handled by change
+    if (H[a]) H[a](el, e);
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.id === 'dob') { var a = fmtDobDigits(t.value); if (a !== t.value) t.value = a; }
+    if (t.id === 'tob') { var b = fmtTobDigits(t.value); if (b !== t.value) t.value = b; }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t && t.id === 'dobpick' && /^\d{4}-\d{2}-\d{2}$/.test(t.value)) {
+      readForm();
+      var q = t.value.split('-');
+      state.draft.dob = q[2] + '/' + q[1] + '/' + (state.draft.be ? +q[0] + 543 : q[0]);
+      render();
+    }
+    if (t && t.id === 'tobpick' && /^\d{2}:\d{2}/.test(t.value)) {
+      readForm();
+      state.draft.tob = t.value.slice(0, 5);
+      render();
+    }
+    if (t && t.id === 'unk') H.unk();
+    if (t && t.id === 'jump' && /^\d{4}-\d{2}-\d{2}$/.test(t.value)) {
+      var p = t.value.split('-');
+      state.sel = { y: +p[0], m: +p[1], d: +p[2] };
+      render();
+    }
+  });
+  window.addEventListener('hashchange', render);
+  render();
+})();
+
+</script>
+</body>
+</html>
