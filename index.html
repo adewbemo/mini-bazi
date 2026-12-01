@@ -389,6 +389,29 @@ summary.lnk::-webkit-details-marker{display:none}
 .bul{margin:0;padding-left:18px}
 .bul li{margin:2px 0}
 .nb.soft{background:var(--soft2);color:var(--ink)}
+.dtag.pos{background:#aebcf5;color:#1f2d57}
+.t-ind{color:var(--ink2);font-weight:600}
+.ptab{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.4}
+.ptab th,.ptab td{padding:3px 4px;text-align:left;vertical-align:baseline;border:0}
+.ptab th.gl{font-weight:600;white-space:nowrap;width:92px;vertical-align:top}
+.ptab tr.g1 > *{padding-top:10px}
+.ptab tr.g1:first-child > *{padding-top:3px}
+.ptab td.el{font-weight:600;white-space:nowrap;width:68px}
+.ptab td.sh{white-space:nowrap;width:44px}
+.ptab td.sh b{font-weight:600}
+.ptab td.am{color:var(--ink2)}
+.ptab .nt td{font-size:12px;color:var(--ink2);padding:0 4px 4px}
+.t-neu{color:var(--ink2);font-weight:600}
+.ptnote{line-height:1.6}
+button.mini{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+.mini.lk:active{transform:scale(0.97)}
+.mini.lk:focus-visible{outline:2px solid var(--btn);outline-offset:2px}
+.fold{border-top:1px solid var(--line);margin-top:2px}
+button.foldh{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;min-height:56px;margin:0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+.fold.open .cv{transform:rotate(180deg)}
+.foldh:focus-visible{outline:2px solid var(--btn);outline-offset:2px;border-radius:8px}
+.foldb{padding:0 0 12px}
+.foldb[hidden]{display:none}
 .sws{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 4px}
 .sw{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;line-height:1.25;min-width:0;text-align:center}
 .dotc{width:40px;height:40px;border-radius:20px;border:1.5px solid var(--line);display:block;box-shadow:0 4px 10px rgba(0,0,0,0.12)}
@@ -621,26 +644,68 @@ summary.lnk::-webkit-details-marker{display:none}
     return out;
   }
 
+  // own-side strength: companion counts fully, resource at 65% (a resource-heavy chart is not as strong as it looks).
+  // Chosen so that 13 reference charts are classified like the reference site (weights 0.58-0.76 with a cut of 50 all fit).
+  var RESOURCE_WEIGHT = 0.65, STRONG_SCORE = 50;
   function strengthOf(structs) {
-    var self = structs.companion.pct + structs.resource.pct;
-    return { share: self, label: self < 45 ? 'อ่อน' : self > 55 ? 'แข็ง' : 'กลาง' };
+    var raw = structs.companion.pct + structs.resource.pct;
+    var score = structs.companion.pct + RESOURCE_WEIGHT * structs.resource.pct;
+    return { share: raw, score: score, strong: score > STRONG_SCORE, label: score < 40 ? 'อ่อน' : score > STRONG_SCORE ? 'แข็ง' : 'กลาง' };
   }
 
-  // prefs: { fav:[el], unfav:[el], mode }
-  function resolvePrefs(profile, structs, strength) {
+  var INFL_NEEDS_RESOURCE = 20, INFL_VS_SELF = 0.38;
+  // prefs: { fav:[el], unfav:[el], mode, why:[{el, kind, share, rank, text}] }
+  // automatic mode: strong when (companion + 0.65 x resource) is above 50%, otherwise weak (the reference has no middle).
+  // weak: favour companion + resource, avoid output + wealth; the influence element is favoured only when the resource
+  //   element is at least 20% to pass it on (earth feeds metal feeds water), otherwise avoided.
+  // strong: favour output + wealth, avoid companion + resource; the influence element is favoured only when it is
+  //   at least 38% of the own-side share (companion + resource), otherwise avoided.
+  // the influence element that is favoured in a weak chart is an indirect helper (influence -> resource -> own element):
+  //   it stays on the favourite list but is not emphasised in colours and numbers (prefs.indirect).
+  // reason text format: '<share>% <amount word> · <role>'
+  // temperature: hot months (巳午未) need water, cold months (亥子丑) need fire, added to the favourites.
+  // Each list is ranked by the element's share in the chart. (Matches 13 reference charts exactly.)
+  function amountWord(sh) { return sh < 5 ? 'ขาดในดวง' : sh < 15 ? 'ค่อนข้างน้อย' : sh >= 33 ? 'มาก' : sh >= 25 ? 'ค่อนข้างมาก' : 'พอดี'; }
+  function resolvePrefs(profile, structs, strength, pil) {
     if (profile.prefMode === 'manual' && profile.manual) {
-      var fav = [], unfav = [];
+      var mf = [], mu = [];
       ELEMENTS.forEach(function (e) {
-        if (profile.manual[e] === 1) fav.push(e);
-        if (profile.manual[e] === 2) unfav.push(e);
+        if (profile.manual[e] === 1) mf.push(e);
+        if (profile.manual[e] === 2) mu.push(e);
       });
-      return { fav: fav, unfav: unfav, mode: 'manual' };
+      return { fav: mf, unfav: mu, mode: 'manual', why: [], indirect: [] };
     }
-    var weak = [structs.resource.el, structs.companion.el];
-    var strong = [structs.output.el, structs.wealth.el, structs.influence.el];
-    if (strength.label === 'อ่อน') return { fav: weak, unfav: strong, mode: 'auto' };
-    if (strength.label === 'แข็ง') return { fav: strong, unfav: weak, mode: 'auto' };
-    return { fav: [], unfav: [], mode: 'auto' };
+    var strong = strength.strong;
+    var sh = function (k) { return structs[k].pct; };
+    var favK, unfK, indirectK = null;
+    if (strong) { favK = ['output', 'wealth']; unfK = ['companion', 'resource']; (sh('influence') >= INFL_VS_SELF * (sh('companion') + sh('resource')) ? favK : unfK).push('influence'); }
+    else { favK = ['companion', 'resource']; unfK = ['output', 'wealth']; if (sh('resource') >= INFL_NEEDS_RESOURCE) { favK.push('influence'); indirectK = 'influence'; } else unfK.push('influence'); }
+    // temperature: hot months need water, cold months need fire (added to the favourites even if it was on the other side)
+    var mb = pil && pil.month ? pil.month[1] : '';
+    var hot = mb !== '' && '巳午未'.indexOf(mb) >= 0, cold = mb !== '' && '亥子丑'.indexOf(mb) >= 0;
+    var cKey = null;
+    STRUCT_ORDER.forEach(function (k) { if ((hot && structs[k].el === '水') || (cold && structs[k].el === '火')) cKey = k; });
+    var moved = false;
+    if (cKey && unfK.indexOf(cKey) >= 0) { unfK.splice(unfK.indexOf(cKey), 1); favK.push(cKey); moved = true; }
+    var byShare = function (a, b) { return sh(b) - sh(a); };
+    favK.sort(byShare); unfK.sort(byShare);
+    function why(k, kind, i) {
+      var role;
+      if (kind === 'fav') {
+        if (moved && k === cKey) role = 'ปรับอุณหภูมิ ' + (hot ? 'ต้องการน้ำเย็น' : 'ต้องการไฟอุ่น');
+        else {
+          role = strong ? (k === 'influence' ? 'ช่วยคุมพลังตัวเอง' : 'ช่วยระบายพลังตัวเอง') : k === 'influence' ? 'ช่วยทางอ้อม ไม่ต้องเพิ่ม' : 'ช่วยหนุนตัวคุณ';
+          if (k === cKey) role += ' · ปรับอุณหภูมิ';
+        }
+      } else {
+        role = strong ? (k === 'influence' ? 'เบาเกินจะถ่วงตัวคุณ' : 'เสริมตัวคุณที่แข็งอยู่แล้ว') : k === 'influence' ? 'กดตัวคุณ ผู้อุปถัมภ์ยังน้อย' : 'ดึงพลังตัวคุณ';
+      }
+      return { el: structs[k].el, kind: kind, share: sh(k), rank: i + 1, amount: amountWord(sh(k)), role: role, text: Math.round(sh(k)) + '% ' + amountWord(sh(k)) + ' · ' + role };
+    }
+    return {
+      fav: favK.map(function (k) { return structs[k].el; }), unfav: unfK.map(function (k) { return structs[k].el; }), mode: 'auto', indirect: indirectK ? [structs[indirectK].el] : [],
+      why: favK.map(function (k, i) { return why(k, 'fav', i); }).concat(unfK.map(function (k, i) { return why(k, 'unfav', i); }))
+    };
   }
 
   function baziYear(lunar) { // year used by Ming Gua: changes at 立春
@@ -672,7 +737,7 @@ summary.lnk::-webkit-details-marker{display:none}
     var pct = computeProfiles(pil);
     var structs = computeStructures(pct, STEM_EL[dm][0]);
     var strength = strengthOf(structs);
-    var prefs = resolvePrefs(profile, structs, strength);
+    var prefs = resolvePrefs(profile, structs, strength, pil);
     var gua = mingGua(baziYear(pil.lunar), profile.gender);
     var luck = null;
     try { luck = luckCycles(pil.ec, profile.gender, now || new Date()); } catch (e) { luck = null; }
@@ -810,6 +875,8 @@ summary.lnk::-webkit-details-marker{display:none}
   }
 
   // ---------- classical references (only rules that were checked against online copies) ----------
+  // Thai reading (Mandarin) of the classical text names; shown before the Chinese name
+  var SRC_TH = { '淵海子平': 'หยวนไห่จื่อผิง', '子平真詮': 'จื่อผิงเจินเฉวียน', '滴天髓': 'ตีเทียนสุ่ย', '窮通寶鑑': 'ฉยงทงเป่าเจี้ยน' };
   var REF_GOD = {
     比肩: 'ตำราเรียกพลังนี้ว่า “พี่น้อง” (兄弟)',
     劫财: 'ตำราเรียกว่า “ตัวทำเสียทรัพย์” (敗財) และโยงกับการกระทบพ่อและภรรยา',
@@ -817,18 +884,18 @@ summary.lnk::-webkit-details-marker{display:none}
     伤官: 'ตำราเรียกว่าทรัพย์ถอยและเสียพลัง (退財、耗氣)',
     偏财: 'ตำราโยงกับ “ภรรยารอง” (偏妻、偏妾)',
     正财: 'ตำราโยงกับ “ภรรยาหลัก” (正妻)',
-    七杀: 'ตำราเรียกว่า 七殺, 官鬼 และ “ดาวแม่ทัพ” (將星)',
+    七杀: 'ตำราเรียกว่า “แรงกดดัน” (七殺), “ผีเจ้าหน้าที่” (官鬼) และ “ดาวแม่ทัพ” (將星)',
     正官: 'ตำราเรียกว่า “ยศและเงินเดือน” (祿馬) และ “ดาวเกียรติ” (榮神)',
-    偏印: 'ตำราเรียกว่า 倒食 และ 梟神 (ชื่อโบราณของพลังนี้)',
-    正印: 'ตำราเรียกว่า 印綬 และเปรียบกับคนมีคุณธรรม (正人君子)'
+    偏印: 'ตำราเรียกว่า “ครัวคว่ำ” (倒食) และ “เทพนกฮูก” (梟神) ซึ่งเป็นชื่อโบราณของพลังนี้',
+    正印: 'ตำราเรียกว่า “ตราตั้ง” (印綬) และเปรียบกับคนมีคุณธรรม (正人君子)'
   };
   function refsFor(nat, f, target, mode, rate) {
     var out = [];
     out.push({ src: '淵海子平', sec: 'หมวดพื้นฐาน', via: 'วิกิซอร์ซ', t: REF_GOD[f.dayStemGod] });
     var hurt = f.dayStemGod === '伤官' && f.hidden.some(function (h) { return h.god === '正官'; });
     if (hurt) {
-      out.push({ src: '淵海子平', sec: 'ว่าด้วย傷官', via: 'สำเนาออนไลน์', t: 'ตำราเตือนหนักว่าถ้า 伤官 เจอ 官 จะเดือดร้อนร้อยทาง แต่ในช่วงดวงที่เป็นธาตุหนุน (印) กลับไม่เป็นปัญหา' });
-      out.push({ src: '子平真詮', sec: 'ว่าด้วย傷官 และบทปรับอากาศ (用神配氣候)', via: 'ฉบับอรรถาธิบายออนไลน์', t: 'ไม่ตัดสินตายตัว: แยกรูปแบบที่ใช้ได้ เช่น 伤官配印 และ 伤官用官 ซึ่งต้องมีตัวช่วยด้านทรัพย์หรือตัวหนุน และเหมาะกับดวงโลหะ–น้ำเป็นหลัก ส่วนดวงโลหะ–น้ำที่เจอ 官 อาจกลับดี โดย 官 ช่วยปรับอุณหภูมิของดวง' });
+      out.push({ src: '淵海子平', sec: 'ว่าด้วยผู้กล้าพูด (傷官)', via: 'สำเนาออนไลน์', t: 'ตำราเตือนหนักว่าถ้าผู้กล้าพูด (伤官) เจอระเบียบ (官) จะเดือดร้อนร้อยทาง แต่ในช่วงที่มีผู้อุปถัมภ์ (印) หนุน กลับไม่เป็นปัญหา' });
+      out.push({ src: '子平真詮', sec: 'ว่าด้วยผู้กล้าพูด (傷官) และบทปรับอากาศ (用神配氣候)', via: 'ฉบับอรรถาธิบายออนไลน์', t: 'ไม่ตัดสินตายตัว: แยกรูปแบบที่ใช้ได้ เช่น ผู้กล้าพูดคู่ผู้อุปถัมภ์ (伤官配印) และผู้กล้าพูดใช้ระเบียบ (伤官用官) ซึ่งต้องมีตัวช่วยด้านทรัพย์หรือผู้อุปถัมภ์ และเหมาะกับดวงโลหะ–น้ำเป็นหลัก ส่วนดวงโลหะ–น้ำที่เจอระเบียบ (官) อาจกลับดี โดยระเบียบช่วยปรับอุณหภูมิของดวง' });
       out.push({ note: true, t: 'แอปยังไม่ตรวจเงื่อนไขยกเว้นเหล่านี้ จึงเตือนไว้ก่อน' });
     }
     if (mode === 'year' && (rate === 'care' || rate === 'mid') && CONTROLS[STEM_EL[nat.pil.day[0]][0]] === STEM_EL[target.day[0]][0]) {
@@ -1242,21 +1309,26 @@ summary.lnk::-webkit-details-marker{display:none}
     var fav = nat.prefs.fav, unf = nat.prefs.unfav;
     var neutral = ELEMENTS.filter(function (e) { return fav.indexOf(e) < 0 && unf.indexOf(e) < 0; });
     function colorsOf(els) { return els.reduce(function (a, e) { return a.concat(COLORS[e].map(function (c) { return { n: c[0], h: c[1] }; })); }, []); }
+    var ind = nat.prefs.indirect || [], favMain = fav.filter(function (x) { return ind.indexOf(x) < 0; });
     var dEls = uniq([STEM_EL[tStem][0], BRANCH_EL[tBr]]), emphS = [], cwhy = [], strong = [];
     dEls.forEach(function (e) {
-      if (fav.indexOf(e) >= 0) { emphS.push(e); cwhy.push('ธาตุ' + EL_TH[e] + 'ของวันเป็นธาตุที่คุณชอบ จึงเน้นสี' + EL_TH[e]); }
+      if (fav.indexOf(e) >= 0) {
+        if (ind.indexOf(e) >= 0) cwhy.push('ธาตุ' + EL_TH[e] + 'ของวันช่วยทางอ้อม จึงไม่ต้องเน้นสี' + EL_TH[e]);
+        else { emphS.push(e); cwhy.push('ธาตุ' + EL_TH[e] + 'ของวันเป็นธาตุที่คุณชอบ จึงเน้นสี' + EL_TH[e]); }
+      }
       else if (unf.indexOf(e) >= 0) {
         strong.push(e);
-        var hp = fav.filter(function (x) { return CONTROLS[x] === e || GEN[e] === x; });
+        var hp = favMain.filter(function (x) { return CONTROLS[x] === e || GEN[e] === x; });
         hp.forEach(function (x) { emphS.push(x); });
         cwhy.push('ธาตุ' + EL_TH[e] + 'ของวันเป็นธาตุที่คุณไม่ชอบ' + (hp.length ? ' จึงเลือกสี' + hp.map(function (x) { return EL_TH[x]; }).join('และ') + 'มาช่วยกด' : ' ควรเลี่ยงสีนี้เป็นพิเศษ'));
       }
     });
     var emphEls = fav.filter(function (x) { return emphS.indexOf(x) >= 0; });
-    if (!emphEls.length) emphEls = fav.slice();
-    var colors = { emph: colorsOf(emphEls), ok: colorsOf(fav.filter(function (x) { return emphEls.indexOf(x) < 0; }).concat(neutral)), avoid: colorsOf(unf), why: cwhy, strong: strong };
-    if (!fav.length && !unf.length) { colors.ok = []; colors.emph = []; }
-    var dayNumbers = fav.map(function (e, i) { return { el: e, n: HETU[e], emph: emphEls.indexOf(e) >= 0, i: i }; })
+    if (!emphEls.length) emphEls = favMain.length ? favMain.slice() : fav.slice();
+    var baseWhy = (nat.prefs.why || []).filter(function (w) { return w.kind === 'fav' && emphEls.indexOf(w.el) >= 0; }).map(function (w) { return 'ธาตุ' + EL_TH[w.el] + ' ' + w.text; });
+    var colors = { base: baseWhy, emph: colorsOf(emphEls), ok: colorsOf(fav.filter(function (x) { return emphEls.indexOf(x) < 0 && ind.indexOf(x) < 0; }).concat(neutral)), indirect: colorsOf(ind), indirectEls: ind.slice(), avoid: colorsOf(unf), why: cwhy, strong: strong };
+    if (!fav.length && !unf.length) { colors.ok = []; colors.emph = []; colors.indirect = []; }
+    var dayNumbers = fav.filter(function (e) { return ind.indexOf(e) < 0; }).map(function (e, i) { return { el: e, n: HETU[e], emph: emphEls.indexOf(e) >= 0, i: i }; })
       .sort(function (a, b) { return (b.emph - a.emph) || (a.i - b.i); }).map(function (o) { return { el: o.el, n: o.n, emph: o.emph }; });
 
     return {
@@ -1354,7 +1426,7 @@ summary.lnk::-webkit-details-marker{display:none}
     tenGod: tenGod, branchRelations: branchRelations, mingGua: mingGua, guaDirections: guaDirections,
     validDate: validDate, natalPillars: natalPillars, computeProfiles: computeProfiles,
     buildNatal: buildNatal, dayPillars: dayPillars, analyzeDay: analyzeDay, levelOf: levelOf,
-    explainDay: explainDay, readChart: readChart, explainYear: explainYear, explainMonth: explainMonth, baziYearOf: baziYearOf, yearPillarOf: yearPillarOf, yearRange: yearRange, yearMonths: yearMonths, monthLevels: monthLevels, structureElements: structureElements,
+    explainDay: explainDay, amountWord: amountWord, SRC_TH: SRC_TH, readChart: readChart, explainYear: explainYear, explainMonth: explainMonth, baziYearOf: baziYearOf, yearPillarOf: yearPillarOf, yearRange: yearRange, yearMonths: yearMonths, monthLevels: monthLevels, structureElements: structureElements,
     BRANCH_EL: BRANCH_EL, branchTh: branchTh, elOfChar: elOfChar, RATE_TH: RATE_TH, STEM_TH2: STEM_TH
   };
 });
@@ -1384,9 +1456,13 @@ summary.lnk::-webkit-details-marker{display:none}
   function loadProfile() { try { var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
   function saveProfile(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* storage unavailable: fine */ } }
 
+  var UIKEY = 'bazi.ui.v1';
+  function loadUi() { try { var s = localStorage.getItem(UIKEY); var o = s ? JSON.parse(s) : {}; return { el: !!o.el, roles: !!o.roles }; } catch (e) { return { el: false, roles: false }; } }
+  function saveUi() { try { localStorage.setItem(UIKEY, JSON.stringify(state.ui)); } catch (e) { /* storage unavailable: fine */ } }
+
   var now = new Date();
   function todayObj() { var t = new Date(); return { y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate() }; }
-  var state = { profile: loadProfile(), natal: null, sel: todayObj(), mon: { y: now.getFullYear(), m: now.getMonth() + 1 }, draft: null, err: '', lastRoute: '' };
+  var state = { profile: loadProfile(), natal: null, sel: todayObj(), mon: { y: now.getFullYear(), m: now.getMonth() + 1 }, draft: null, err: '', lastRoute: '', ui: loadUi() };
 
   function emptyManual() { return { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 }; }
   function draftFrom(p) {
@@ -1416,9 +1492,11 @@ summary.lnk::-webkit-details-marker{display:none}
   function hero(title, tag, sub) {
     return '<header class="hero"><div class="ht"><h1>' + title + '</h1>' + (tag ? '<span class="hz tagz">' + tag + '</span>' : '') + '</div>' + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</header>';
   }
-  function miniP(label, pil, on) {
-    return '<div class="mini' + (on ? ' on' : '') + '"><span class="l1"><span class="small">' + label + '</span> <span class="hz mz">' + pil + '</span></span><span class="xs">' + stemLabel(pil[0]) + ' · ' + C.ANIMAL_TH[pil[1]] + '</span></div>';
+  function chipHtml(label, pil, on, go, aria) {
+    var inner = '<span class="l1"><span class="small">' + label + '</span> <span class="hz mz">' + pil + '</span></span><span class="xs">' + stemLabel(pil[0]) + ' · ' + C.ANIMAL_TH[pil[1]] + '</span>';
+    return go ? '<button type="button" class="mini lk" data-act="gochip" ' + go + ' aria-label="' + aria + '">' + inner + '</button>' : '<div class="mini' + (on ? ' on' : '') + '">' + inner + '</div>';
   }
+  function miniP(label, pil, on, go, aria) { return chipHtml(label, pil, on, go, aria); }
   function card1(rate, word, headline, body) {
     return '<section class="card tight first"><div class="band rt-' + rate + '"><span class="big">' + word + '</span><span class="sm">' + headline + '</span></div>' + body + '</section>';
   }
@@ -1494,7 +1572,7 @@ summary.lnk::-webkit-details-marker{display:none}
       '<label class="chk"><input id="unk" type="checkbox"' + (d.unk ? ' checked' : '') + ' data-act="unk"><span>ไม่ทราบ<br>เวลาเกิด</span></label></div></div>' +
       '<div class="frow"><span class="lb">เพศ</span><div class="fctl"><div class="segc" style="flex:1"><button type="button" class="sg' + (d.gender === 'F' ? ' on' : '') + '" data-act="gender" data-v="F">หญิง</button><button type="button" class="sg' + (d.gender === 'M' ? ' on' : '') + '" data-act="gender" data-v="M">ชาย</button></div></div></div>' +
       '<div class="panel"><div class="rowc"><b class="ph">ธาตุที่ชอบ</b><div class="segc"><button type="button" class="sg' + (d.prefMode === 'auto' ? ' on' : '') + '" data-act="prefmode" data-v="auto">ให้แอปเลือก</button><button type="button" class="sg' + (d.prefMode === 'manual' ? ' on' : '') + '" data-act="prefmode" data-v="manual">กรอกเอง</button></div></div>' +
-      (d.prefMode === 'manual' ? '<div class="elrow">' + chips + '</div><span class="small">แตะธาตุเพื่อสลับ: กลาง → ชอบ → ไม่ชอบ</span>' : '<span class="small">แอปเลือกจากสัดส่วนพลังในดวง · ถ้ามีผลจากเว็บอ้างอิง ให้เลือก กรอกเอง</span>') + '</div>' +
+      (d.prefMode === 'manual' ? '<div class="elrow">' + chips + '</div><span class="small">แตะธาตุเพื่อสลับ: กลาง → ชอบ → ไม่ชอบ</span>' : '<span class="small">แอปเลือกจากสัดส่วนพลังในดวง · อยากกำหนดเอง ให้เลือก กรอกเอง</span>') + '</div>' +
       '<details class="adv"' + (d.sect23 ? ' open' : '') + '><summary>ตั้งค่าขั้นสูง</summary><label class="chk"><input id="sect" type="checkbox"' + (d.sect23 ? ' checked' : '') + '>เริ่มวันใหม่ตอน 23:00 (ไม่เลือก = เที่ยงคืน)</label><span class="small">ยังไม่ปรับเวลาตามสถานที่เกิด</span></details>' +
       (state.err ? '<div class="err" role="alert">' + esc(state.err) + '</div>' : '') +
       '<button type="button" class="cta" data-act="submit">คำนวณดวง <span aria-hidden="true">→</span></button></div>' + DISCLAIMER + '</main>';
@@ -1548,7 +1626,7 @@ summary.lnk::-webkit-details-marker{display:none}
     out += '<polygon class="data" points="' + dataPts.map(fmt).join(' ') + '"/>';
     dataPts.forEach(function (p) { out += '<circle class="dot" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4.5"/>'; });
     order.forEach(function (s, i) {
-      var st = n.structs[s], fav = n.prefs.fav.indexOf(st.el) >= 0 ? ' fav' : (n.prefs.unfav.indexOf(st.el) >= 0 ? ' unf' : '');
+      var st = n.structs[s], fav = (n.prefs.fav.indexOf(st.el) >= 0 && (n.prefs.indirect || []).indexOf(st.el) < 0) ? ' fav' : (n.prefs.unfav.indexOf(st.el) >= 0 ? ' unf' : '');
       out += '<text class="rl' + fav + '" x="' + lab[i][0] + '" y="' + lab[i][1] + '" text-anchor="' + lab[i][2] + '">' + C.STRUCT_TH[s] + '</text>';
       out += '<text class="rv' + fav + '" x="' + lab[i][0] + '" y="' + (lab[i][1] + 16) + '" text-anchor="' + lab[i][2] + '">' + C.EL_TH[st.el] + ' · ' + p0(st.pct) + '%</text>';
     });
@@ -1585,9 +1663,62 @@ summary.lnk::-webkit-details-marker{display:none}
     var unfChips = n.prefs.unfav.map(function (e, i) { return '<span class="pchip warn">' + (i + 1) + ' ' + C.EL_TH[e] + ' <span class="hz small">' + e + '</span></span>'; }).join('') || '<span class="small">ไม่ระบุ</span>';
     var gods = C.GODS.slice().sort(function (a, b) { return n.pct[b] - n.pct[a]; });
     var bars = gods.map(function (g) {
-      var v = n.pct[g], el = n.structs[C.GOD_STRUCT[g]].el, sc = n.prefs.fav.indexOf(el) >= 0 ? 't-fav' : (n.prefs.unfav.indexOf(el) >= 0 ? 't-unf' : '');
+      var v = n.pct[g], el = n.structs[C.GOD_STRUCT[g]].el, sc = (n.prefs.fav.indexOf(el) >= 0 && (n.prefs.indirect || []).indexOf(el) < 0) ? 't-fav' : (n.prefs.unfav.indexOf(el) >= 0 ? 't-unf' : '');
       return '<div class="brow"><span class="' + sc + '">' + C.GOD_TH[g] + ' <span class="hz small">' + g + '</span></span><div class="bar"><i style="width:' + Math.min(100, v / 30 * 100).toFixed(1) + '%"></i></div><span class="bv">' + p0(v) + '%</span></div>';
     }).join('');
+    var whyOf = function (e) { return (n.prefs.why || []).filter(function (w) { return w.el === e; })[0]; };
+    var shareOf = function (e) { return Object.keys(n.structs).map(function (k) { return n.structs[k]; }).filter(function (x) { return x.el === e; })[0].pct; };
+    var indEls = n.prefs.indirect || [], favMainEls = n.prefs.fav.filter(function (e) { return indEls.indexOf(e) < 0; });
+    var neutralEls = EL_ORDER.filter(function (e) { return n.prefs.fav.indexOf(e) < 0 && n.prefs.unfav.indexOf(e) < 0; });
+    function items(list, cls, rankOn, isInd, fallback) {
+      return list.map(function (e, i) {
+        var w = whyOf(e), role = w ? w.role : (fallback || 'ตั้งเอง');
+        if (isInd) role = role.replace(/^ช่วยทางอ้อม /, '');
+        return { e: e, cls: cls, rank: rankOn ? i + 1 : 0, role: role, amount: w ? w.amount : C.amountWord(shareOf(e)) };
+      });
+    }
+    // three columns per element: name | share | amount. A role that differs from the rest of its group (and the note for the
+    // indirect helper) is written as a small note line right under that element.
+    function baseRole(r) { return r.replace(/ · ปรับอุณหภูมิ$/, ''); }
+    function mainRole(its) {
+      var cnt = {}, best = baseRole(its[0].role);
+      its.forEach(function (it) { var r = baseRole(it.role); cnt[r] = (cnt[r] || 0) + 1; });
+      its.forEach(function (it) { var r = baseRole(it.role); if (cnt[r] > cnt[best]) best = r; });
+      return best;
+    }
+    function noteFor(it, main, indGroup) {
+      var temp = / · ปรับอุณหภูมิ$/.test(it.role);
+      if (indGroup) return 'ตามตำรา ธาตุนี้ช่วยทางอ้อม แต่ถ้ามีมากอยู่แล้วไม่ควรเสริม' + (temp ? ' · ปรับอุณหภูมิ' : '');
+      var parts = [];
+      if (baseRole(it.role) !== main) parts.push(baseRole(it.role));
+      if (temp) parts.push('ปรับอุณหภูมิ');
+      return parts.join(' · ');
+    }
+    // the group label sits on the same line as its first element (one merged cell on the left); notes of the indirect helper
+    // use the full width under their element, other notes sit in the right-hand columns
+    function groupRows(its, cls, label, indGroup) {
+      var main = mainRole(its), out = [], span = 0;
+      its.forEach(function (it, i) {
+        var note = noteFor(it, main, indGroup);
+        out.push('<tr' + (i === 0 ? ' class="g1"' : '') + '>' + (i === 0 ? '<th class="gl ' + cls + '" rowspan="@N@">' + label + '</th>' : '') +
+          '<td class="el ' + it.cls + '">' + (it.rank ? it.rank + ' ' : '') + C.EL_TH[it.e] + ' <span class="hz small">' + it.e + '</span></td><td class="sh"><b>' + p0(shareOf(it.e)) + '%</b></td><td class="am">' + it.amount + '</td></tr>');
+        span++;
+        if (note && indGroup) out.push('<tr class="nt full"><td colspan="4">' + esc(note) + '</td></tr>');
+        else if (note) { out.push('<tr class="nt"><td colspan="3">' + esc(note) + '</td></tr>'); span++; }
+      });
+      return out.join('').replace('@N@', span);
+    }
+    var auto = n.prefs.mode === 'auto', rows = '';
+    if (favMainEls.length) rows += groupRows(items(favMainEls, 't-fav', auto, false), 't-fav', 'ธาตุที่ช่วยคุณ', false);
+    if (indEls.length) rows += groupRows(items(indEls, 't-ind', false, true), 't-ind', 'ช่วยทางอ้อม', true);
+    if (n.prefs.unfav.length) rows += groupRows(items(n.prefs.unfav, 't-unf', auto, false), 't-unf', 'ธาตุที่ควรเลี่ยง', false);
+    if (neutralEls.length) rows += groupRows(items(neutralEls, 't-neu', false, false, 'ไม่ได้ตั้ง'), 't-neu', 'กลาง ๆ', false);
+    function fold(key, title, ico, icc, body) {
+      var open = !state.ui[key];
+      return '<div class="fold' + (open ? ' open' : '') + '"><button type="button" class="foldh" data-act="fold" data-k="' + key + '" aria-expanded="' + (open ? 'true' : 'false') + '"><span class="ico ' + icc + ' hz">' + ico + '</span><span class="tt"><b>' + title + '</b></span><span class="cv" aria-hidden="true">⌄</span></button><div class="foldb"' + (open ? '' : ' hidden') + '>' + body + '</div></div>';
+    }
+    var prefHtml = (n.prefs.fav.length || n.prefs.unfav.length) ? fold('el', 'ธาตุของคุณ', '五行', 'ic2', '<table class="ptab"><tbody>' + rows + '</tbody></table>' +
+      (auto ? '<span class="small ptnote">คำนวณจากสัดส่วนพลังในดวง<br>ถ้าอยากกำหนดเอง ให้ไปที่ กรอกดวง แล้วเลือกกรอกเอง</span>' : '')) : '';
     var luck = '';
     if (n.luck && n.luck.cycles.length) {
       var cur = Math.max(0, n.luck.current), st = Math.max(0, Math.min(cur - 1, n.luck.cycles.length - 4));
@@ -1606,10 +1737,10 @@ summary.lnk::-webkit-details-marker{display:none}
       '<div class="badges"><span class="badge el-badge el-' + ELC[C.elOfChar(n.dm)] + '">ธาตุของคุณ: ' + stemLabel(n.dm) + ' <span class="hz">' + n.dm + '</span></span><span class="badge warn">พลังตัวเอง: ' + n.strength.label + '</span></div></header>' +
       '<div class="stackv">' +
       '<section class="card"><h2 class="h2">เสาทั้งสี่ <span class="small hz">四柱</span></h2><div class="grid4">' + cols + '</div></section>' +
-      '<section class="card"><h2 class="h2">พลังที่เด่นในดวง <span class="small">5 โครงสร้าง</span></h2>' + radar(n) + '<span class="small"><b class="t-fav">สีน้ำเงิน</b> = ธาตุที่ชอบ · <b class="t-unf">สีส้ม</b> = ธาตุที่ไม่ชอบ · สีเทา = กลาง</span><div class="sepl"></div><b>สัดส่วน 10 บทบาท</b><div class="bars">' + bars + '</div><span class="small">ปัดเป็นจำนวนเต็ม รวมอาจไม่ถึง 100</span></section>' +
+      '<section class="card"><h2 class="h2">พลังที่เด่นในดวง <span class="small">5 โครงสร้าง</span></h2>' + radar(n) + '<span class="small"><b class="t-fav">สีน้ำเงิน</b> = ธาตุที่ชอบ · <b class="t-unf">สีส้ม</b> = ธาตุที่ไม่ชอบ · สีเทา = กลาง</span>' + prefHtml + fold('roles', 'สัดส่วน 10 บทบาท', '十神', 'ic3', '<div class="bars">' + bars + '</div><span class="small">ปัดเป็นจำนวนเต็ม รวมอาจไม่ถึง 100</span>') + '</section>' +
       readHtml +
       '<section class="card"><h2 class="h2">ทิศส่วนตัวของคุณ <span class="small">กั๋ว ' + n.gua + '</span></h2>' + compass(n) + '<span class="small">ฟ้า = ทิศดี · พีช = ทิศที่ควรเลี่ยง<br>กั๋ว = เลขประจำตัวจากปีเกิดและเพศ<br>มี 8 แบบ (1–4, 6–9) แต่ละแบบมีทิศดี-ร้ายต่างกัน</span></section>' +
-      (luck ? '<section class="card"><h2 class="h2">ช่วงวัยจร 10 ปี <span class="small hz">大運</span></h2>' + luck + '<span class="small">เว็บอื่นอาจแสดงปีเริ่มต่างกันเล็กน้อย</span></section>' : '') +
+      (luck ? '<section class="card"><h2 class="h2">ช่วงวัยจร 10 ปี <span class="small hz">大運</span></h2>' + luck + '<span class="small">ปีเริ่มอาจต่างกันเล็กน้อยตามวิธีคำนวณ</span></section>' : '') +
       DISCLAIMER + '</div></main>';
   }
 
@@ -1621,9 +1752,9 @@ summary.lnk::-webkit-details-marker{display:none}
     var ex = C.explainDay(n, tp, f);
     var t = todayObj();
     var isToday = t.y === s.y && t.m === s.m && t.d === s.d;
-    function pc(label, pil, on) {
-      return '<div class="mini' + (on ? ' on' : '') + '"><span class="l1"><span class="small">' + label + '</span> <span class="hz mz">' + pil + '</span></span><span class="xs">' + stemLabel(pil[0]) + ' · ' + C.ANIMAL_TH[pil[1]] + '</span></div>';
-    }
+    function pc(label, pil, on, go, aria) { return chipHtml(label, pil, on, go, aria); }
+    var toMonth = 'data-to="month" data-y="' + state.sel.y + '" data-m="' + state.sel.m + '"';
+    var toYear = 'data-to="year" data-yr="' + C.baziYearOf(state.sel.y, state.sel.m, state.sel.d) + '"';
     var cmp = ['hour', 'day', 'month', 'year'].filter(function (k) { return n.pil[k]; }).map(function (k) {
       var tg = ex.tags[k];
       return '<div class="mini"><span class="small">' + C.PNAME[k] + ' · ' + C.ANIMAL_TH[n.pil[k][1]] + '</span><span class="hz cz">' + n.pil[k] + '</span><span class="tg ' + (tg.k === 'none' ? 'none' : 'rt-' + tg.k) + '">' + tg.t + '</span></div>';
@@ -1655,10 +1786,10 @@ summary.lnk::-webkit-details-marker{display:none}
       var tag = DTAG[r.k] || r.k.replace(/^ทิศ/, ''), good = r.tone === 'best', mp2 = good ? gm : bm, od = good ? go : bo;
       r.codes.forEach(function (cd) { if (!mp2[cd]) { mp2[cd] = []; od.push(cd); } mp2[cd].push(tag); });
     });
-    go = go.filter(function (cd) { if (bm[cd]) { bm[cd] = bm[cd].concat(gm[cd]); return false; } return true; });
+    go = go.filter(function (cd) { if (bm[cd]) { bm[cd] = bm[cd].concat(gm[cd].map(function (x) { return { t: x, g: true }; })); return false; } return true; });
     function drows(order, map, rt) {
       return order.map(function (cd) {
-        return '<div class="drow rt-' + rt + '"><span class="arr" style="transform:rotate(' + ANG[cd] + 'deg)">↑</span><span class="dname">' + C.DIR_TH[cd] + '</span><span class="dtags">' + map[cd].map(function (t) { return '<span class="dtag">' + t + '</span>'; }).join('') + '</span></div>';
+        return '<div class="drow rt-' + rt + '"><span class="arr" style="transform:rotate(' + ANG[cd] + 'deg)">↑</span><span class="dname">' + C.DIR_TH[cd] + '</span><span class="dtags">' + map[cd].map(function (t) { return '<span class="dtag' + (t.g ? ' pos' : '') + '">' + (t.g ? t.t : t) + '</span>'; }).join('') + '</span></div>';
       }).join('');
     }
     var dirsHtml = '<div class="dg">' + drows(go, gm, 'good') + drows(bo, bm, 'care') + '</div>';
@@ -1687,18 +1818,21 @@ summary.lnk::-webkit-details-marker{display:none}
     var almHtml = al ? alRow('best', 'เหมาะ', al.yi) + alRow('care', 'ไม่เหมาะ', al.ji) + (al.moved.length ? alRow('mid', 'ไม่เหมาะกับคุณ', al.moved) : '') +
       '<span class="small">ปฏิทินจีนทั่วไปของวัน ไม่ได้ดูดวงเฉพาะคุณ' + (al.moved.length ? '<br>ข้อที่ปฏิทินว่าเหมาะ แต่ขัดกับดวงคุณวันนี้ อยู่แถว "ไม่เหมาะกับคุณ"' : '') + '</span>' : '';
     var col = ex.colors, hasPref = n.prefs.fav.length || n.prefs.unfav.length;
+    // the explanation of the colours is hidden behind "ดูเหตุผล" like in the other sections
+    var colorLines = col.base.concat(col.why);
+    if (col.indirect && col.indirect.length) colorLines.push('ธาตุ' + col.indirectEls.map(function (e) { return C.EL_TH[e]; }).join('และ') + 'ช่วยทางอ้อมและข่มตัวคุณจึงไม่แนะนำ (' + col.indirect.map(function (x) { return x.n; }).join(' ') + ')');
     var colorsHtml = hasPref ?
       (col.emph.length ? cgroup('ควรใช้วันนี้', 'rt-best', col.emph, false) : '') +
       (col.ok.length ? cgroup('ใช้ได้', '', col.ok, false) : '') +
       (col.avoid.length ? cgroup('ควรเลี่ยง' + (col.strong.length ? ' (เป็นพิเศษวันนี้: ' + col.strong.map(function (e) { return C.EL_TH[e]; }).join('และ') + ')' : ''), 'rt-care', col.avoid, true) : '') +
-      '<span class="small">' + col.why.join('<br>') + (col.why.length ? '<br>' : '') + 'ใช้กับเสื้อผ้า กระเป๋า หรือพื้นหลังหน้าจอ</span>' :
+      '<span class="small">ใช้กับเสื้อผ้า กระเป๋า หรือพื้นหลังหน้าจอ</span>' + traceHtml(colorLines) :
       '<p>ดวงของคุณค่อนข้างสมดุล ยังไม่มีธาตุที่ต้องเลี่ยงเป็นพิเศษ ถ้าต้องการสีมงคลให้ไปที่ กรอกดวง แล้วเลือกกรอกธาตุที่ชอบเอง</p>';
     return '<main class="page">' +
       '<header class="hero hero-day"><div class="nav"><button type="button" class="rb" aria-label="วันก่อนหน้า" data-act="dayshift" data-v="-1">‹</button>' +
       '<div class="ct"><span class="datepick"><span class="dt">' + dateTh(s.y, s.m, s.d, true) + ' <span class="caret" aria-hidden="true">▾</span></span><input id="jump" class="jumpin" type="date" min="1900-01-01" max="2100-12-31" value="' + s.y + '-' + pad(s.m) + '-' + pad(s.d) + '" aria-label="เลือกวันที่" data-act="pick"></span>' +
       '<div class="sub2"><span class="subt">ดวง: ' + profileLine() + '</span>' + (isToday ? '' : '<button type="button" class="tbtn" data-act="today">กลับวันนี้</button>') + '</div></div>' +
       '<button type="button" class="rb" aria-label="วันถัดไป" data-act="dayshift" data-v="1">›</button></div>' +
-      '<div class="trio">' + pc('วัน', tp.day, true) + pc('เดือน', tp.month, false) + pc('ปี', tp.year, false) + '</div></header>' +
+      '<div class="trio">' + pc('วัน', tp.day, true) + pc('เดือน', tp.month, false, toMonth, 'เปิดหน้ารายเดือน') + pc('ปี', tp.year, false, toYear, 'เปิดหน้ารายปี') + '</div></header>' +
       '<div class="stackv stackd">' +
       card1(ex.rate, RT[ex.rate], ex.summary,
         chipsHtml + daRows +
@@ -1717,7 +1851,7 @@ summary.lnk::-webkit-details-marker{display:none}
   function refItems(refs) {
     return (refs || []).map(function (r) {
       if (r.note) return '<li class="ref note">' + esc(r.t) + '</li>';
-      return '<li class="ref"><span class="rf">ตำรา</span> <b>' + esc(r.src) + '</b> · ' + esc(r.sec) + ' <span class="small">(' + esc(r.via) + ')</span><br>' + esc(r.t) + '</li>';
+      return '<li class="ref"><span class="rf">ตำรา</span> <b>' + esc(C.SRC_TH[r.src] ? C.SRC_TH[r.src] + ' (' + r.src + ')' : r.src) + '</b> · ' + esc(r.sec) + ' <span class="small">(' + esc(r.via) + ')</span><br>' + esc(r.t) + '</li>';
     }).join('');
   }
   function traceBlock(lines, refs) {
@@ -1765,7 +1899,7 @@ summary.lnk::-webkit-details-marker{display:none}
       '<div class="ct"><div class="dt">' + TH_MON_FULL[mo.m - 1] + ' ' + (mo.y + 543) + '</div>' +
       '<div class="sub2"><span class="subt">ดวง: ' + profileLine() + '</span>' + (curMonth ? '' : '<button type="button" class="tbtn" data-act="thismonth">กลับเดือนนี้</button>') + '</div></div>' +
       '<button type="button" class="rb" aria-label="เดือนถัดไป" data-act="monthshift" data-v="1">›</button></div>' +
-      '<div class="trio">' + miniP('เดือน', mp.month, true) + miniP('ปี', mp.year, false) + '</div></header>' +
+      '<div class="trio">' + miniP('เดือน', mp.month, true) + miniP('ปี', mp.year, false, 'data-to="year" data-yr="' + C.baziYearOf(mo.y, mo.m, 15) + '"', 'เปิดหน้ารายปี') + '</div></header>' +
       '<div class="stackv"><section class="card first"><div class="dow"><span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span></div>' +
       '<div class="cal">' + cells + '</div></section>' +
       '<section class="card"><h2 class="h2">วันที่ควรระวังเดือนนี้</h2>' + (list || '<p>เดือนนี้ไม่มีวันที่ต้องระวังเป็นพิเศษ</p>') +
@@ -1885,6 +2019,19 @@ summary.lnk::-webkit-details-marker{display:none}
     },
     yearshift: function (el) { state.yr += +el.getAttribute('data-v'); render(); },
     thisyear: function () { var t1 = todayObj(); state.yr = C.baziYearOf(t1.y, t1.m, t1.d); render(); },
+    fold: function (el) {
+      var k = el.getAttribute('data-k'); state.ui[k] = !state.ui[k]; saveUi();
+      var hid = !!state.ui[k], body = el.nextElementSibling;
+      if (body) body.hidden = hid;
+      el.parentNode.classList.toggle('open', !hid);
+      el.setAttribute('aria-expanded', hid ? 'false' : 'true');
+    },
+    gochip: function (el) {
+      var to = el.getAttribute('data-to');
+      if (to === 'month') state.mon = { y: +el.getAttribute('data-y'), m: +el.getAttribute('data-m') };
+      if (to === 'year') state.yr = +el.getAttribute('data-yr');
+      if (location.hash === '#' + to) render(); else location.hash = '#' + to;
+    },
     thismonth: function () { var t2 = todayObj(); state.mon = { y: t2.y, m: t2.m }; render(); },
     pickmonth: function (el) {
       state.mon = { y: +el.getAttribute('data-y'), m: +el.getAttribute('data-m') };
@@ -1902,6 +2049,16 @@ summary.lnk::-webkit-details-marker{display:none}
     if (a === 'unk') return; // handled by change
     if (H[a]) H[a](el, e);
   });
+  function clearFormError() {
+    state.err = '';
+    var er = document.querySelector('.form .err'); if (er && er.parentNode) er.parentNode.removeChild(er);
+  }
+  // the picker also reports each change while it is open (time wheels): keep the text field in step, without re-drawing
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t && t.id === 'tobpick' && /^\d{2}:\d{2}/.test(t.value)) { var te = document.getElementById('tob'); if (te) te.value = t.value.slice(0, 5); }
+    if (t && t.id === 'dobpick' && /^\d{4}-\d{2}-\d{2}$/.test(t.value)) { var de = document.getElementById('dob'); if (de) { var qq = t.value.split('-'); de.value = qq[2] + '/' + qq[1] + '/' + (state.draft.be ? +qq[0] + 543 : qq[0]); } }
+  });
   document.addEventListener('input', function (e) {
     var t = e.target;
     if (!t) return;
@@ -1910,16 +2067,20 @@ summary.lnk::-webkit-details-marker{display:none}
   });
   document.addEventListener('change', function (e) {
     var t = e.target;
+    // The native date / time picker stays open until the person confirms it. Re-drawing the page here would replace the
+    // picker's input and close it too early, so only the visible text field is updated, in place.
     if (t && t.id === 'dobpick' && /^\d{4}-\d{2}-\d{2}$/.test(t.value)) {
       readForm();
       var q = t.value.split('-');
       state.draft.dob = q[2] + '/' + q[1] + '/' + (state.draft.be ? +q[0] + 543 : q[0]);
-      render();
+      var dEl = document.getElementById('dob'); if (dEl) dEl.value = state.draft.dob;
+      clearFormError();
     }
     if (t && t.id === 'tobpick' && /^\d{2}:\d{2}/.test(t.value)) {
       readForm();
       state.draft.tob = t.value.slice(0, 5);
-      render();
+      var tEl = document.getElementById('tob'); if (tEl) tEl.value = state.draft.tob;
+      clearFormError();
     }
     if (t && t.id === 'unk') H.unk();
     if (t && t.id === 'jump' && /^\d{4}-\d{2}-\d{2}$/.test(t.value)) {
